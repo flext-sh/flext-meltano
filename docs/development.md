@@ -82,8 +82,8 @@ make lint type-check test
 
 ```bash
 # Pre-commit checks (must pass)
-make fix        # Repair findings
-make fmt        # Format sources and docs
+make check        # Repair findings
+make check        # Format sources and docs
 make check      # Complete validation pipeline
 make test       # Test suite execution
 ```

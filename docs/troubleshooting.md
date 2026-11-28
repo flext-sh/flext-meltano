@@ -130,7 +130,7 @@ make test
 ```bash
 # Reconcile declared dependency floors and regenerate consumers
 make deps
-make gen
+make check
 ```
 
 ### **Virtual Environment Issues**
@@ -189,8 +189,7 @@ make test
 
 ```bash
 # Fix auto-fixable issues
-make fix
-make fmt
+make check
 
 # Check remaining issues
 make check

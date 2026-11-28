@@ -160,7 +160,7 @@ declared dependency floors and regenerate consumers from the workspace root:
 
 ```bash
 make upg
-make gen
+make check
 ```
 
 ---
