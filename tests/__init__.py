@@ -12,16 +12,6 @@ from typing import TYPE_CHECKING
 from flext_core.lazy import install_lazy_exports
 
 if TYPE_CHECKING:
-    from examples import (
-        ExamplesFlextMeltanoConstants,
-        ExamplesFlextMeltanoModels,
-        ExamplesFlextMeltanoProtocols,
-        ExamplesFlextMeltanoSimple,
-        ExamplesFlextMeltanoTargetService,
-        ExamplesFlextMeltanoTargetSink,
-        ExamplesFlextMeltanoTypes,
-        ExamplesFlextMeltanoUtilities,
-    )
     from flext_tests import api, d, e, h, r, td, tf, tk, tm, x
 
     from flext_meltano import (
@@ -49,6 +39,15 @@ if TYPE_CHECKING:
         meltano,
         settings,
     )
+    from flext_meltano.services import (
+        FlextMeltanoDeclarativeTap,
+        FlextMeltanoExecutor,
+        FlextMeltanoExecutorBase,
+        FlextMeltanoPluginDiscovery,
+        FlextMeltanoProjectService,
+        FlextMeltanoService,
+    )
+    from flext_meltano.services.consumer_bases import FlextMeltanoConsumerBases
     from tests.base import TestsFlextMeltanoServiceBase, s
     from tests.constants import TestsFlextMeltanoConstants, c
     from tests.models import TestsFlextMeltanoModels, m
@@ -59,24 +58,23 @@ if TYPE_CHECKING:
 
 
 __all__: tuple[str, ...] = (
-    "ExamplesFlextMeltanoConstants",
-    "ExamplesFlextMeltanoModels",
-    "ExamplesFlextMeltanoProtocols",
-    "ExamplesFlextMeltanoSimple",
-    "ExamplesFlextMeltanoTargetService",
-    "ExamplesFlextMeltanoTargetSink",
-    "ExamplesFlextMeltanoTypes",
-    "ExamplesFlextMeltanoUtilities",
     "FlextMeltano",
     "FlextMeltanoAbstractions",
     "FlextMeltanoCli",
     "FlextMeltanoConfig",
     "FlextMeltanoConstants",
+    "FlextMeltanoConsumerBases",
     "FlextMeltanoDbtServiceBase",
+    "FlextMeltanoDeclarativeTap",
+    "FlextMeltanoExecutor",
+    "FlextMeltanoExecutorBase",
     "FlextMeltanoLibraryRunner",
     "FlextMeltanoModels",
     "FlextMeltanoPipelineManager",
+    "FlextMeltanoPluginDiscovery",
+    "FlextMeltanoProjectService",
     "FlextMeltanoProtocols",
+    "FlextMeltanoService",
     "FlextMeltanoServiceBase",
     "FlextMeltanoSettings",
     "FlextMeltanoSingerTapAdapter",
@@ -119,24 +117,23 @@ install_lazy_exports(
     __name__,
     globals(),
     {
-        "ExamplesFlextMeltanoConstants": "examples",
-        "ExamplesFlextMeltanoModels": "examples",
-        "ExamplesFlextMeltanoProtocols": "examples",
-        "ExamplesFlextMeltanoSimple": "examples",
-        "ExamplesFlextMeltanoTargetService": "examples",
-        "ExamplesFlextMeltanoTargetSink": "examples",
-        "ExamplesFlextMeltanoTypes": "examples",
-        "ExamplesFlextMeltanoUtilities": "examples",
         "FlextMeltano": "flext_meltano",
         "FlextMeltanoAbstractions": "flext_meltano",
         "FlextMeltanoCli": "flext_meltano",
         "FlextMeltanoConfig": "flext_meltano",
         "FlextMeltanoConstants": "flext_meltano",
+        "FlextMeltanoConsumerBases": "flext_meltano.services.consumer_bases",
         "FlextMeltanoDbtServiceBase": "flext_meltano",
+        "FlextMeltanoDeclarativeTap": "flext_meltano.services",
+        "FlextMeltanoExecutor": "flext_meltano.services",
+        "FlextMeltanoExecutorBase": "flext_meltano.services",
         "FlextMeltanoLibraryRunner": "flext_meltano",
         "FlextMeltanoModels": "flext_meltano",
         "FlextMeltanoPipelineManager": "flext_meltano",
+        "FlextMeltanoPluginDiscovery": "flext_meltano.services",
+        "FlextMeltanoProjectService": "flext_meltano.services",
         "FlextMeltanoProtocols": "flext_meltano",
+        "FlextMeltanoService": "flext_meltano.services",
         "FlextMeltanoServiceBase": "flext_meltano",
         "FlextMeltanoSettings": "flext_meltano",
         "FlextMeltanoSingerTapAdapter": "flext_meltano",

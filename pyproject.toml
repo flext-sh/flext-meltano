@@ -2,7 +2,7 @@
 # @flext-owner: flext-infra/config/codegen.yaml + flext-infra/src/flext_infra/templates/project/base/pyproject.toml.j2
 # @flext-adjust: MANAGED=conflict_sections + overwrite_project_keys. CUSTOM=preserve_project_keys and [tool.*] outside conflict_sections. Never edit this projection.
 # @flext-regenerate: make gen
-# @flext-rendered-by: flext-infra 0.12.1
+# @flext-rendered-by: flext-infra 0.12.3
 [build-system]
 build-backend = "hatchling.build"
 requires = ["hatchling"]
@@ -58,15 +58,13 @@ Repository = "https://github.com/flext-sh/flext"
 
 [dependency-groups]
 dev = [
-  "properdocs>=1.6.7",                                                        # flext: derived member environment
+  "properdocs>=1.6.7",                                # flext: derived member environment
   "types-networkx",
-  "flext-infra @ git+https://github.com/flext-sh/flext-infra.git@0.12.0-dev",
   "mkdocstrings-python>=2.0.9",
   "actionlint-py>=1.7.12.24",
   "bandit>=1.9.4",
   "deptry",
   "editables>=0.6",
-  "flext-tests @ git+https://github.com/flext-sh/flext-tests.git@0.12.0-dev",
   "hypothesis",
   "mkdocs-autorefs",
   "mkdocs-exclude>=1.0.2",
@@ -120,9 +118,7 @@ dev = [
   "vulture>=2.16",
   "yamlfix>=1.19.1",
 ]
-codegen = [
-  "flext-infra @ git+https://github.com/flext-sh/flext-infra.git@0.12.0-dev",
-]
+codegen = []
 
 [tool.flext.docs]
 package_name = "flext_meltano"
@@ -695,7 +691,7 @@ environments = ["sys_platform == 'linux'", "sys_platform == 'darwin'"]
 exclude-newer = "P10D"
 link-mode = "clone"
 override-dependencies = [
-  "rope @ git+https://github.com/marlon-costa-dc/rope.git@3a0cb69024fb5f17ba32064bf6c294d016c7d9d8",
+  "rope @ git+https://github.com/marlon-costa-dc/rope.git@ecdee0efcbfa1bbdbd070218de3c39716b0299aa",
 ]
 [[tool.uv.cache-keys]]
 file = "pyproject.toml"
