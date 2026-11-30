@@ -1,0 +1,84 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "flext-infra-check",
+          "informationUri": "https://github.com/flext-sh/flext-infra",
+          "rules": []
+        }
+      },
+      "results": []
+    }
+  ],
+  "properties": {
+    "phase": "complete",
+    "requested_gates": [
+      "lint",
+      "format"
+    ],
+    "pending_gates": [],
+    "targets": [
+      {
+        "name": "flext-meltano",
+        "path": "/home/marlonsc/flext/flext-meltano",
+        "applicable_gates": [
+          "lint",
+          "format"
+        ],
+        "source_identity": null
+      }
+    ],
+    "results": [
+      {
+        "project": "flext-meltano",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-meltano",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.222
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext/flext-meltano/.reports/check/47c6335f-3cc0-409c-b69f-5f07012c2ff3/flext-meltano/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "format": {
+            "result": {
+              "project": "flext-meltano",
+              "gate": "format",
+              "passed": true,
+              "errors": [],
+              "duration": 0.096
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext/flext-meltano/.reports/check/47c6335f-3cc0-409c-b69f-5f07012c2ff3/flext-meltano/format.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      }
+    ],
+    "selected_files": [
+      "/home/marlonsc/flext/flext-meltano/src/flext_meltano/_utilities/__init__.py"
+    ],
+    "global_targets": null
+  }
+}

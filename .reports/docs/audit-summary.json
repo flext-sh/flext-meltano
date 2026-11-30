@@ -1,0 +1,260 @@
+{
+  "summary": {
+    "scope": "flext-meltano",
+    "issues": 39,
+    "checks": [
+      "command-contract",
+      "docstrings",
+      "forbidden-terms",
+      "generated-ownership",
+      "links",
+      "machine-paths",
+      "placeholders",
+      "python-codeblocks",
+      "scope-boundary",
+      "stale-symbols"
+    ],
+    "report_dir": "/home/marlonsc/flext/flext-meltano/.reports/docs",
+    "docstring_coverage": {
+      "checked": 34,
+      "documented": 34,
+      "percent": 100.0
+    }
+  },
+  "issues": [
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 89: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 92: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 99: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 109: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 112: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 143: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 144: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 147: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 148: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 151: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 152: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 159: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 160: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 163: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 164: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 167: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 168: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 175: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 178: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 223: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 316: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 327: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-guide.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 424: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-quickstart.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 52: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-quickstart.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 55: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-quickstart.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 62: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-quickstart.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 65: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-quickstart.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 138: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-quickstart.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 141: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-quickstart.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 148: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-quickstart.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 184: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-quickstart.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 209: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-quickstart.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 222: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/maintenance-quickstart.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 244: Make verb `docs` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/phase_4_implementation_plan.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 180: Make verb `test` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/guides/phase_4_implementation_plan.md",
+      "issue_type": "command_contract",
+      "severity": "high",
+      "message": "line 578: Make verb `test` is not declared by the config SSOT"
+    },
+    {
+      "file": "docs/architecture/security-architecture.md",
+      "issue_type": "python_codeblock",
+      "severity": "medium",
+      "message": "block #0: unused-import: [*] `flext_meltano.p` imported but unused\n --> docs/architecture/security-architecture.md#block0.py:3:30\n  |\n1 | import secrets\n2 |\n3 | from flext_meltano import m, p\n  |                              ^\n4 |\n5 | secret = secrets.token_urlsafe(16)\n  |\nhelp: Remove unused import: `flext_meltano.p`\n  |\n2 |\n  - from flext_meltano import m, p\n3 + from flext_meltano import m\n4 |\n  |\n\nFound 1 error.\n[*] 1 fixable with `--fix`."
+    },
+    {
+      "file": "docs/configuration.md",
+      "issue_type": "python_codeblock",
+      "severity": "medium",
+      "message": "block #6: unused-import: [*] `flext_meltano.p` imported but unused\n --> docs/configuration.md#block6.py:1:30\n  |\n1 | from flext_meltano import m, p\n  |                              ^\n2 |\n3 | tap_config = m.Meltano.TapConfig.model_validate({\n  |\nhelp: Remove unused import: `flext_meltano.p`\n  |\n  - from flext_meltano import m, p\n1 + from flext_meltano import m\n2 |\n  |\n\nFound 1 error.\n[*] 1 fixable with `--fix`."
+    },
+    {
+      "file": "docs/configuration.md",
+      "issue_type": "python_codeblock",
+      "severity": "medium",
+      "message": "block #11: unused-import: [*] `flext_meltano.p` imported but unused\n --> docs/configuration.md#block11.py:1:30\n  |\n1 | from flext_meltano import m, p\n  |                              ^\n2 |\n3 | stream = m.Meltano.StreamDefinition.model_validate({\n  |\nhelp: Remove unused import: `flext_meltano.p`\n  |\n  - from flext_meltano import m, p\n1 + from flext_meltano import m\n2 |\n  |\n\nFound 1 error.\n[*] 1 fixable with `--fix`."
+    }
+  ]
+}

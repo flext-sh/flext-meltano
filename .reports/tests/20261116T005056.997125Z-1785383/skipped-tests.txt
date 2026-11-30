@@ -1,0 +1,2 @@
+tests.integration.test_docker_integration.TestsFlextMeltanoDockerIntegration::test_postgres_service_endpoint_is_published | External test endpoint is unreachable
+tests.integration.test_docker_integration.TestsFlextMeltanoDockerIntegration::test_redis_service_endpoint_is_published | External test endpoint is unreachable

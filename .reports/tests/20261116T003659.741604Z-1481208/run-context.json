@@ -1,0 +1,8 @@
+{
+  "execution_mode": "global-incremental",
+  "testmon_db": "/home/marlonsc/.cache/flext/infra/testmon/flext-meltano/.testmondata",
+  "testmon_lease_acquired": true,
+  "deadline_monotonic": 1066908.014810365,
+  "report_directory": "/home/marlonsc/flext/flext-meltano/.reports/tests/20261116T003659.741604Z-1481208",
+  "profile_sha256": null
+}

@@ -1,0 +1,3 @@
+2.005000s | tests.integration.test_docker_integration.TestsFlextMeltanoDockerIntegration::test_meltano_service_endpoint_has_valid_port
+0.024000s | tests.integration.test_docker_integration.TestsFlextMeltanoDockerIntegration::test_postgres_service_endpoint_is_published
+0.009000s | tests.integration.test_docker_integration.TestsFlextMeltanoDockerIntegration::test_redis_service_endpoint_is_published
