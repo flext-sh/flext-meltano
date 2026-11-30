@@ -1,0 +1,31 @@
+================================================= test session starts ==================================================
+platform linux -- Python 3.13.17, pytest-9.2.0, pluggy-1.7.0 -- /home/marlonsc/flext/.venv/bin/python
+cachedir: .pytest_cache
+benchmark: 5.3.1 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+Using --randomly-seed=3789406847
+testmon: selection deactivated, environment: toolchain-24179a752a3c-f1d89df7-5834a665
+hypothesis profile 'default'
+rootdir: /home/marlonsc/flext/flext-meltano
+configfile: pyproject.toml
+plugins: flext-tests-0.12.0, asyncio-1.4.1.post1, benchmark-5.3.1, cov-7.1.0, markdown-docs-0.9.2, randomly-5.0.0, reportlog-1.0.0, testmon-2.3.0, singer-sdk-0.54.9, timeout-2.4.0, xdist-3.8.0, hypothesis-6.170.14, anyio-4.16.0, platformdirs-4.14.5, flext-infra-0.12.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+timeout: 2.0s
+timeout method: signal
+timeout func_only: True
+collecting ... collected 182 items
+run-last-failure: rerun previous 1 failure first
+
+tests/integration/test_docker_integration.py::TestsFlextMeltanoDockerIntegration::test_postgres_service_endpoint_is_published SKIPPED [  0%]
+tests/integration/test_docker_integration.py::TestsFlextMeltanoDockerIntegration::test_redis_service_endpoint_is_published SKIPPED [  1%]
+
+--- generated xml file: /home/marlonsc/flext/flext-meltano/.reports/tests/20261116T005056.997125Z-1785383/junit.xml ----
+- generated report log file: /home/marlonsc/flext/flext-meltano/.reports/tests/20261116T005056.997125Z-1785383/events.jsonl -
+--------------------------------------------------- flext slow tests ---------------------------------------------------
+no test near the ordinary or slow limit
+================================================= slowest 25 durations =================================================
+
+(4 durations < 2s hidden.)
+=============================================== short test summary info ================================================
+SKIPPED [2] ../flext-tests/src/flext_tests/_fixtures/connectivity.py:248: External test endpoint is unreachable
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Interrupted: suite stop instant 1067685.765 reached !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+================================================== 2 skipped in 6.35s ==================================================

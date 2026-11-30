@@ -1,0 +1,141 @@
+=== ERROR: tests.unit.test_library_runner.TestsFlextMeltanoLibraryRunner::test_run_dbt_transformation_succeeds ===
+failed on setup with "sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) unable to open database file
+(Background on this error at: https://sqlalche.me/e/20/e3q8)"
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:149: in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:3335: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:448: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:1326: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:712: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/impl.py:307: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:389: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:674: in __init__
+    self.__connect()
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:921: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:917: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:667: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py:642: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   sqlite3.OperationalError: unable to open database file
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_library_runner.py:39: in dbt_result
+    return meltano.run_dbt_transformation(models=["model1"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/flext_meltano/services/library_runner.py:55: in run_dbt_transformation
+    return executor.execute_dbt_command(c.Meltano.DbtCommand.RUN, models)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/flext_meltano/services/executor_base.py:327: in execute_dbt_command
+    return self.execute_meltano_command(
+src/flext_meltano/services/executor_base.py:302: in execute_meltano_command
+    return _run_execute_meltano_command()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/flext_meltano/services/executor_base.py:254: in _run_execute_meltano_command
+    command_result = cli.execute_external_command(
+../flext-cli/src/flext_cli/services/_cli/flextcliservicecli_part_04.py:60: in execute_external_command
+    return u.Cli.framework_execute_external(command, prog_name=prog_name, args=args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../flext-cli/src/flext_cli/_utilities/framework.py:524: in framework_execute_external
+    exit_result = command.main(
+../.venv/lib/python3.13/site-packages/meltano/cli/cli.py:52: in main
+    return super().main(*args, windows_expand_args=False, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/click/core.py:1552: in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/meltano/cli/utils.py:583: in invoke
+    super().invoke(ctx)  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/click/core.py:2032: in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/meltano/cli/utils.py:661: in invoke
+    super().invoke(ctx)
+../.venv/lib/python3.13/site-packages/click/core.py:1415: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/click/core.py:910: in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/click/decorators.py:34: in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/meltano/cli/params.py:79: in decorate
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/meltano/cli/params.py:159: in decorate
+    engine, _ = project_engine(project, default=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/meltano/core/db.py:108: in project_engine
+    connect(
+../.venv/lib/python3.13/site-packages/meltano/core/db.py:147: in connect
+    return engine.connect()
+           ^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:3311: in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:151: in __init__
+    Connection._handle_dbapi_exception_noconnection(
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:2466: in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:149: in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:3335: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:448: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:1326: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:712: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/impl.py:307: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:389: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:674: in __init__
+    self.__connect()
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:921: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:917: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:667: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py:642: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) unable to open database file
+E   (Background on this error at: https://sqlalche.me/e/20/e3q8)

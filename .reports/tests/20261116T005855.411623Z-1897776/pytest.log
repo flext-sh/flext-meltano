@@ -1,0 +1,213 @@
+================================================= test session starts ==================================================
+platform linux -- Python 3.13.17, pytest-9.2.0, pluggy-1.7.0 -- /home/marlonsc/flext/.venv/bin/python
+cachedir: .pytest_cache
+benchmark: 5.3.1 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+Using --randomly-seed=3658001476
+testmon: selection deactivated, environment: toolchain-24179a752a3c-f1d89df7-5834a665
+hypothesis profile 'default'
+rootdir: /home/marlonsc/flext/flext-meltano
+configfile: pyproject.toml
+plugins: flext-tests-0.12.0, asyncio-1.4.1.post1, benchmark-5.3.1, cov-7.1.0, markdown-docs-0.9.2, randomly-5.0.0, reportlog-1.0.0, testmon-2.3.0, singer-sdk-0.54.9, timeout-2.4.0, xdist-3.8.0, hypothesis-6.170.14, anyio-4.16.0, platformdirs-4.14.5, flext-infra-0.12.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+timeout: 2.0s
+timeout method: signal
+timeout func_only: True
+collecting ... collected 180 items
+run-last-failure: rerun previous 1 failure first
+
+tests/unit/test_api.py::TestsFlextMeltanoApi::test_public_facade_contract PASSED                                 [  0%]
+tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[version] PASSED               [  1%]
+tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[service-name] PASSED          [  1%]
+tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[status] PASSED                [  2%]
+tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[handlers] PASSED              [  2%]
+tests/unit/test_api.py::TestsFlextMeltanoApi::test_discover_plugins_requires_active_project PASSED               [  3%]
+tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_version_command_succeeds_and_prints_version_string PASSED [  3%]
+tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_status_show_succeeds_with_ready_status_payload PASSED [  4%]
+tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_status_health_succeeds_with_status_key_in_payload PASSED [  5%]
+tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_unsupported_extractor_operation_reports_failure[tap] PASSED [  5%]
+tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_unsupported_extractor_operation_reports_failure[target] PASSED [  6%]
+tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_plugin_info_without_plugin_type_reports_failure PASSED [  6%]
+tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_plugin_install_is_unsupported_and_reports_failure PASSED [  7%]
+tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_dbt_help_option_succeeds_and_prints_dbt_help PASSED [  7%]
+tests/unit/test_connection_profile_protocol.py::TestsFlextMeltanoDbtConnectionProfile::test_dbt_connection_profile_accepts_typed_serializable_model PASSED [  8%]
+tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[EXTRACTORS-extractors] PASSED [  8%]
+tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[LOADERS-loaders] PASSED [  9%]
+tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[TRANSFORMS-transforms] PASSED [ 10%]
+tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[ORCHESTRATORS-orchestrators] PASSED [ 10%]
+tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_members_are_unique PASSED         [ 11%]
+tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_enum_is_immutable PASSED          [ 11%]
+tests/unit/test_declarative_tap.py::TestsFlextMeltanoDeclarativeTap::test_discover_emits_catalog_with_declared_stream PASSED [ 12%]
+tests/unit/test_declarative_tap.py::TestsFlextMeltanoDeclarativeTap::test_sync_emits_fetched_record PASSED       [ 12%]
+tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_public_fields_reflect_constructor_arguments[case0] PASSED [ 13%]
+tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_public_fields_reflect_constructor_arguments[case1] PASSED [ 13%]
+tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_public_fields_reflect_constructor_arguments[case2] PASSED [ 14%]
+tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_timestamp_is_populated_iso_string PASSED [ 15%]
+tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_model_dump_json_round_trips_through_public_schema[case0] PASSED [ 15%]
+tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_model_dump_json_round_trips_through_public_schema[case1] PASSED [ 16%]
+tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_model_dump_json_round_trips_through_public_schema[case2] PASSED [ 16%]
+tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_special_characters_survive_serialization PASSED [ 17%]
+tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_negative_execution_time_is_rejected PASSED [ 17%]
+tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_discovery_reads_real_project_plugins_without_resolving_parents PASSED [ 18%]
+tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_executor_initialization PASSED                    [ 18%]
+tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_health_and_execute_surfaces PASSED                [ 19%]
+tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_fetch_version_and_run_cli_surfaces PASSED         [ 20%]
+tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_execute_meltano_command_normalizes_runtime_commands PASSED [ 20%]
+tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_execute_meltano_command_rejects_empty_command PASSED [ 21%]
+tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_project_root_property_returns_path PASSED         [ 21%]
+tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_cli_run_version_returns_successful_result PASSED  [ 22%]
+tests/unit/test_library_runner.py::TestsFlextMeltanoLibraryRunner::test_run_dbt_transformation_succeeds ERROR    [ 22%]
+
+======================================================== ERRORS ========================================================
+________________ ERROR at setup of TestsFlextMeltanoLibraryRunner.test_run_dbt_transformation_succeeds _________________
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:149: in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:3335: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:448: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:1326: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:712: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/impl.py:307: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:389: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:674: in __init__
+    self.__connect()
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:921: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:917: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:667: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py:642: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   sqlite3.OperationalError: unable to open database file
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_library_runner.py:39: in dbt_result
+    return meltano.run_dbt_transformation(models=["model1"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/flext_meltano/services/library_runner.py:55: in run_dbt_transformation
+    return executor.execute_dbt_command(c.Meltano.DbtCommand.RUN, models)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/flext_meltano/services/executor_base.py:327: in execute_dbt_command
+    return self.execute_meltano_command(
+src/flext_meltano/services/executor_base.py:302: in execute_meltano_command
+    return _run_execute_meltano_command()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/flext_meltano/services/executor_base.py:254: in _run_execute_meltano_command
+    command_result = cli.execute_external_command(
+../flext-cli/src/flext_cli/services/_cli/flextcliservicecli_part_04.py:60: in execute_external_command
+    return u.Cli.framework_execute_external(command, prog_name=prog_name, args=args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../flext-cli/src/flext_cli/_utilities/framework.py:524: in framework_execute_external
+    exit_result = command.main(
+../.venv/lib/python3.13/site-packages/meltano/cli/cli.py:52: in main
+    return super().main(*args, windows_expand_args=False, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/click/core.py:1552: in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/meltano/cli/utils.py:583: in invoke
+    super().invoke(ctx)  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/click/core.py:2032: in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/meltano/cli/utils.py:661: in invoke
+    super().invoke(ctx)
+../.venv/lib/python3.13/site-packages/click/core.py:1415: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/click/core.py:910: in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/click/decorators.py:34: in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/meltano/cli/params.py:79: in decorate
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/meltano/cli/params.py:159: in decorate
+    engine, _ = project_engine(project, default=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/meltano/core/db.py:108: in project_engine
+    connect(
+../.venv/lib/python3.13/site-packages/meltano/core/db.py:147: in connect
+    return engine.connect()
+           ^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:3311: in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:151: in __init__
+    Connection._handle_dbapi_exception_noconnection(
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:2466: in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:149: in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:3335: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:448: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:1326: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:712: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/impl.py:307: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:389: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:674: in __init__
+    self.__connect()
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:921: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:917: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:667: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py:642: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) unable to open database file
+E   (Background on this error at: https://sqlalche.me/e/20/e3q8)
+------------------------------------------------ Captured stderr setup -------------------------------------------------
+2026-11-16T00:59:10.306292Z [info     ] Executing command              [flext_meltano.services.executor.FlextMeltanoExecutor] command="['--environment', <ProjectEnvironment.DEV: 'dev'>, '--cwd', '/home/marlonsc/flext/flext-meltano', 'invoke', 'dbt-postgres:run', 'model1']" cwd=/home/marlonsc/flext/flext-meltano timeout=300
+--- generated xml file: /home/marlonsc/flext/flext-meltano/.reports/tests/20261116T005855.411623Z-1897776/junit.xml ----
+- generated report log file: /home/marlonsc/flext/flext-meltano/.reports/tests/20261116T005855.411623Z-1897776/events.jsonl -
+--------------------------------------------------- flext slow tests ---------------------------------------------------
+no test near the ordinary or slow limit
+================================================= slowest 25 durations =================================================
+15.51s setup    tests/unit/test_library_runner.py::TestsFlextMeltanoLibraryRunner::test_run_dbt_transformation_succeeds
+
+(24 durations < 2s hidden.)
+=============================================== short test summary info ================================================
+ERROR tests/unit/test_library_runner.py::TestsFlextMeltanoLibraryRunner::test_run_dbt_transformation_succeeds - sqlal...
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================================= 40 passed, 1 error in 19.83s =============================================

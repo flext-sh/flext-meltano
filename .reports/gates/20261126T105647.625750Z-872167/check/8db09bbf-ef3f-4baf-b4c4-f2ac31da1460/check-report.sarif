@@ -1,0 +1,190 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "flext-infra-check",
+          "informationUri": "https://github.com/flext-sh/flext-infra",
+          "rules": []
+        }
+      },
+      "results": []
+    }
+  ],
+  "properties": {
+    "phase": "complete",
+    "requested_gates": [
+      "lint",
+      "format",
+      "markdown",
+      "markdown-format",
+      "markdown-code",
+      "conflict-markers"
+    ],
+    "pending_gates": [],
+    "targets": [
+      {
+        "name": "flext-meltano",
+        "path": "/home/marlonsc/flext/flext-meltano",
+        "applicable_gates": [
+          "lint",
+          "format",
+          "markdown",
+          "markdown-format",
+          "markdown-code",
+          "conflict-markers"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext/flext-meltano",
+          "primary_root": "/home/marlonsc/flext/flext-meltano",
+          "head_oid": "1dd4a8179e7ee525dd096f62bd2f532a97e83812",
+          "porcelain": "M  src/flext_meltano/_constants/base.py",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/modules/flext-meltano",
+          "common_dir": "/home/marlonsc/flext/.git/modules/flext-meltano",
+          "branch": "fix/retire-operation-errors-alias-20261126",
+          "origin_remote": "https://github.com/flext-sh/flext-meltano.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext",
+          "requested_path": "/home/marlonsc/flext/flext-meltano",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      }
+    ],
+    "results": [
+      {
+        "project": "flext-meltano",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-meltano",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.188
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext/flext-meltano/.reports/gates/20261126T105647.625750Z-872167/check/8db09bbf-ef3f-4baf-b4c4-f2ac31da1460/flext-meltano/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "format": {
+            "result": {
+              "project": "flext-meltano",
+              "gate": "format",
+              "passed": true,
+              "errors": [],
+              "duration": 1.558
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext/flext-meltano/.reports/gates/20261126T105647.625750Z-872167/check/8db09bbf-ef3f-4baf-b4c4-f2ac31da1460/flext-meltano/format.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "markdown": {
+            "result": {
+              "project": "flext-meltano",
+              "gate": "markdown",
+              "passed": true,
+              "errors": [],
+              "duration": 1.607
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext/flext-meltano/.reports/gates/20261126T105647.625750Z-872167/check/8db09bbf-ef3f-4baf-b4c4-f2ac31da1460/flext-meltano/markdown.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "markdown-format": {
+            "result": {
+              "project": "flext-meltano",
+              "gate": "markdown-format",
+              "passed": true,
+              "errors": [],
+              "duration": 1.912
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext/flext-meltano/.reports/gates/20261126T105647.625750Z-872167/check/8db09bbf-ef3f-4baf-b4c4-f2ac31da1460/flext-meltano/markdown-format.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "markdown-code": {
+            "result": {
+              "project": "flext-meltano",
+              "gate": "markdown-code",
+              "passed": true,
+              "errors": [],
+              "duration": 2.114
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext/flext-meltano/.reports/gates/20261126T105647.625750Z-872167/check/8db09bbf-ef3f-4baf-b4c4-f2ac31da1460/flext-meltano/markdown-code.raw.log",
+            "outcome": "clean",
+            "process": null,
+            "components": {},
+            "requested_components": []
+          },
+          "conflict-markers": {
+            "result": {
+              "project": "flext-meltano",
+              "gate": "conflict-markers",
+              "passed": true,
+              "errors": [],
+              "duration": 2.001
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext/flext-meltano/.reports/gates/20261126T105647.625750Z-872167/check/8db09bbf-ef3f-4baf-b4c4-f2ac31da1460/flext-meltano/conflict-markers.raw.log",
+            "outcome": "clean",
+            "process": null,
+            "components": {},
+            "requested_components": []
+          }
+        }
+      }
+    ],
+    "selected_files": [],
+    "global_targets": [
+      {
+        "name": "flext-meltano",
+        "path": "/home/marlonsc/flext/flext-meltano",
+        "applicable_gates": [
+          "lint",
+          "format",
+          "markdown",
+          "markdown-format",
+          "markdown-code",
+          "conflict-markers"
+        ],
+        "source_identity": null
+      }
+    ]
+  }
+}
