@@ -1,0 +1,170 @@
+INFO: check: registry initialization start
+INFO: check: registry initialization complete
+INFO: check: selection start phase=complete
+INFO: check: selection complete projects=1 gates=20
+INFO: check: preparation start identity=True
+INFO: check: preparation complete projects=1
+INFO: check: prerequisite planning start projects=1
+INFO: check: prerequisite planning complete gates=2
+INFO: check: prerequisite wave start gate=lint jobs=1
+INFO: gate_executed project=flext-meltano gate=lint passed=True elapsed=0.314
+2026-11-26T02:14:33.132023Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=328.4 failed=0 skipped=0 total_stages=1
+INFO: check: prerequisite wave complete gate=lint
+    [OK] lint           0 errors  (0.31s)
+INFO: check: prerequisite wave start gate=pyrefly jobs=1
+INFO: gate_executed project=flext-meltano gate=pyrefly passed=True elapsed=3.907
+2026-11-26T02:14:37.058414Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=3907.56 failed=0 skipped=0 total_stages=1
+INFO: check: prerequisite wave complete gate=pyrefly
+    [OK] pyrefly        0 errors  (3.91s)
+[1/1] flext-meltano check ...
+INFO: rope: opening workspace at /home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano
+INFO: gate_executed project=flext-meltano gate=format passed=True elapsed=4.317
+2026-11-26T02:14:43.763434Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=4317.67 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-meltano gate=loc-cap passed=True elapsed=5.462
+2026-11-26T02:14:44.957279Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=5467.81 failed=0 skipped=0 total_stages=1
+INFO: fresh-import: running 2 probes with 3 workers
+INFO: fresh-import: probe 0 start flext_meltano: console_scripts/flext-meltano=flext_meltano.cli:main
+INFO: fresh-import: probe 1 start flext_meltano
+INFO: gate_executed project=flext-meltano gate=markdown passed=True elapsed=7.195
+2026-11-26T02:14:46.648500Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=7200.8 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-meltano gate=security passed=True elapsed=7.292
+2026-11-26T02:14:46.739014Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=7292.65 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-meltano gate=index-declarations passed=True elapsed=0.305
+INFO: gate_executed project=flext-meltano gate=markdown-format passed=True elapsed=7.592
+2026-11-26T02:14:47.039903Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=315.42 failed=0 skipped=0 total_stages=1
+2026-11-26T02:14:47.041933Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=7593.16 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-meltano gate=direnv passed=True elapsed=2.197
+2026-11-26T02:14:49.335706Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=2281.19 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-meltano gate=layout passed=True elapsed=3.194
+2026-11-26T02:14:50.241746Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=3194.95 failed=0 skipped=0 total_stages=1
+INFO: rope: workspace ready in 12.44s
+INFO: gate_executed project=flext-meltano gate=markdown-code passed=True elapsed=12.872
+2026-11-26T02:14:52.323571Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=12873.51 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-meltano gate=enforcement-catalog passed=True elapsed=17.359
+2026-11-26T02:14:56.850591Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=17359.76 failed=0 skipped=0 total_stages=1
+INFO: fresh-import: probe 0 end success=True
+INFO: environment python=/home/marlonsc/flext/worktrees/lanes-20261125/.venv/bin/python prefix=/home/marlonsc/flext/worktrees/lanes-20261125/.venv metadata_paths=(PosixPath('/home/marlonsc/flext/worktrees/lanes-20261125/.venv/lib/python3.13/site-packages'),)
+INFO: fresh-import: probe 1 end success=True
+INFO: gate_executed project=flext-meltano gate=fresh-import passed=True elapsed=16.565
+2026-11-26T02:15:00.502566Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=16565.11 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-meltano gate=runtime-integrity passed=False elapsed=24.879
+2026-11-26T02:15:04.326799Z [error    ] stage_failed                   [flext_cli.api.FlextCli] error='runtime-integrity failed for flext-meltano with 1 findings' stage_id=runtime-integrity
+2026-11-26T02:15:04.341302Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=24897.09 failed=1 skipped=0 total_stages=1
+INFO: mod: producer start name=codemod_file_scopes project=flext-meltano
+INFO: gate_executed project=flext-meltano gate=conflict-markers passed=True elapsed=27.033
+2026-11-26T02:15:07.374021Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=27904.56 failed=0 skipped=0 total_stages=1
+INFO: mod: import graph start
+INFO: mod: import graph modules=0 file=src/flext_meltano/__init__.py
+INFO: mod: import graph finish modules=111
+INFO: mod: producer stop name=codemod_file_scopes completed=True duration=4.54s
+INFO: mod: producer start name=codemod_layout_scopes project=flext-meltano
+INFO: mod: producer stop name=codemod_layout_scopes completed=True duration=8.03s
+INFO: mod: producer start name=codemod_declaration_scopes project=flext-meltano
+INFO: mod: producer stop name=codemod_declaration_scopes completed=True duration=6.33s
+INFO: mod: producer start name=codemod_implementation_scopes project=flext-meltano
+INFO: mod: producer stop name=codemod_implementation_scopes completed=True duration=4.61s
+INFO: mod: producer start name=codemod_import_header_rules project=flext-meltano
+INFO: mod: runtime distributions start requirements=4
+INFO: mod: runtime distributions finish distributions=275
+INFO: mod: runtime dependency closure start
+INFO: mod: runtime dependency closure finish distributions=79
+INFO: mod: runtime import package metadata finish packages=263
+INFO: mod: runtime imports package=1/263 module=aiosignal selected=0
+INFO: mod: runtime imports finish modules=83
+INFO: gate_executed project=flext-meltano gate=pydantic-census passed=True elapsed=55.757
+2026-11-26T02:15:35.251657Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=55758.1 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-meltano gate=deps passed=True elapsed=51.797
+2026-11-26T02:15:37.119249Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=52160.01 failed=0 skipped=0 total_stages=1
+INFO: mod: producer stop name=codemod_import_header_rules completed=True duration=7.73s
+INFO: mod: producer start name=codemod_module_member_rules project=flext-meltano
+INFO: mod: producer stop name=codemod_module_member_rules completed=True duration=0.05s
+INFO: mod: producer start name=codemod_type_set_rules project=flext-meltano
+INFO: mod: producer stop name=codemod_type_set_rules completed=True duration=0.01s
+INFO: mod: producer start name=codemod_compat_rules project=flext-meltano
+INFO: mod: producer stop name=codemod_compat_rules completed=True duration=0.09s
+INFO: mod: producer start name=codemod_layer_zero_rules project=flext-meltano
+INFO: mod: producer stop name=codemod_layer_zero_rules completed=True duration=0.10s
+INFO: mod: producer start name=codemod_external_import_rules project=flext-meltano
+INFO: mod: producer stop name=codemod_external_import_rules completed=True duration=0.15s
+INFO: mod: producer start name=codemod_library_type_rules project=flext-meltano
+INFO: mod: producer stop name=codemod_library_type_rules completed=True duration=0.13s
+INFO: mod: producer start name=codemod_ambient_environ_rules project=flext-meltano
+INFO: mod: producer stop name=codemod_ambient_environ_rules completed=True duration=0.10s
+INFO: mod: producer start name=codemod_facade_member_rules project=flext-meltano
+INFO: mod: producer stop name=codemod_facade_member_rules completed=True duration=6.09s
+INFO: mod: producer start name=codemod_facade_component_rules project=flext-meltano
+INFO: mod: producer stop name=codemod_facade_component_rules completed=True duration=0.03s
+INFO: mod: producer start name=codemod_library_member_name_rules project=flext-meltano
+INFO: mod: producer stop name=codemod_library_member_name_rules completed=True duration=0.08s
+INFO: mod: producer start name=codemod_composition_root_collision_rules project=flext-meltano
+INFO: mod: producer stop name=codemod_composition_root_collision_rules completed=True duration=0.40s
+INFO: mod: producer start name=codemod_facade_member_ownership_rules project=flext-meltano
+INFO: mod: producer stop name=codemod_facade_member_ownership_rules completed=True duration=0.09s
+INFO: mod: producer start name=codemod_partitioned_rules project=flext-meltano
+INFO: mod: producer stop name=codemod_partitioned_rules completed=True duration=0.21s
+INFO: mod: producer start name=codemod_reverse_import_rules project=flext-meltano
+INFO: mod: producer stop name=codemod_reverse_import_rules completed=True duration=0.91s
+INFO: mod: producer start name=codemod_own_package_utilities project=flext-meltano
+INFO: mod: producer stop name=codemod_own_package_utilities completed=True duration=0.02s
+INFO: mod: producer start name=codemod_stdlib_module_utilities project=flext-meltano
+INFO: mod: producer stop name=codemod_stdlib_module_utilities completed=True duration=0.00s
+INFO: mod: producer start name=codemod_runtime_package_utilities project=flext-meltano
+INFO: mod: producer stop name=codemod_runtime_package_utilities completed=True duration=0.03s
+INFO: mod: producer start name=codemod_generated_module_utilities project=flext-meltano
+INFO: mod: producer stop name=codemod_generated_module_utilities completed=True duration=0.00s
+INFO: mod: producer start name=codemod_package_export_utilities project=flext-meltano
+INFO: mod: producer stop name=codemod_package_export_utilities completed=True duration=0.05s
+INFO: mod: producer start name=codemod_facade_family_package_utilities project=flext-meltano
+INFO: mod: producer stop name=codemod_facade_family_package_utilities completed=True duration=0.00s
+INFO: mod: producer start name=codemod_facade_package_utilities project=flext-meltano
+INFO: mod: producer stop name=codemod_facade_package_utilities completed=True duration=0.00s
+INFO: mod: producer start name=codemod_alias_utilities project=flext-meltano
+INFO: mod: producer stop name=codemod_alias_utilities completed=True duration=0.02s
+INFO: mod: producer start name=codemod_imported_export_utilities project=flext-meltano
+INFO: mod: producer stop name=codemod_imported_export_utilities completed=True duration=0.04s
+INFO: mod: producer start name=codemod_compose_module_utilities project=flext-meltano
+INFO: mod: producer stop name=codemod_compose_module_utilities completed=True duration=0.06s
+INFO: mod: producer start name=codemod_requested_utilities project=flext-meltano
+INFO: mod: producer stop name=codemod_requested_utilities completed=True duration=2.48s
+mod: ast-grep project=flext-meltano provider=flext-infra,generated rules=564
+mod: ast-grep cache hit=0 miss=112
+mod: start ast-grep scan args=71
+mod: finish ast-grep exit=1 duration=1.46s stdout_file=/home/marlonsc/tmp/mod-native-clye26wj/0-scanned
+mod: start ast-grep scan args=55
+mod: finish ast-grep exit=1 duration=1.86s stdout_file=/home/marlonsc/tmp/mod-native-clye26wj/64-scanned
+mod: native findings=624
+INFO: mod: import graph start
+INFO: mod: import graph modules=0 file=src/flext_meltano/__init__.py
+INFO: mod: import graph finish modules=111
+INFO: gate_executed project=flext-meltano gate=codemod passed=False elapsed=73.729
+2026-11-26T02:16:05.786003Z [error    ] stage_failed                   [flext_cli.api.FlextCli] error='codemod failed for flext-meltano with 624 findings' stage_id=codemod
+2026-11-26T02:16:05.786986Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=79036.72 failed=1 skipped=0 total_stages=1
+    [FAIL] runtime-integrity     1 errors  (24.88s)
+INFO: runtime-integrity: error; Native output receipt: /home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/runtime-integrity.raw.log
+    [OK] format         0 errors  (4.32s)
+    [OK] security       0 errors  (7.29s)
+    [OK] markdown       0 errors  (7.20s)
+    [OK] markdown-format     0 errors  (7.59s)
+    [OK] markdown-code     0 errors  (12.87s)
+    [OK] conflict-markers     0 errors  (27.03s)
+    [OK] loc-cap        0 errors  (5.46s)
+    [OK] enforcement-catalog     0 errors  (17.36s)
+    [OK] pydantic-census     0 errors  (55.76s)
+    [OK] fresh-import     0 errors  (16.57s)
+    [OK] deps           0 errors  (51.80s)
+    [OK] index-declarations     0 errors  (0.30s)
+    [FAIL] codemod      624 errors  (73.73s)
+INFO: codemod: findings; Native output receipt: /home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/codemod.raw.log
+    [OK] layout         0 errors  (3.19s)
+    [OK] direnv         0 errors  (2.20s)
+  [FAIL] check    flext-meltano            86.68s
+
+-- check summary --
+Total: 1  Success: 0  Failed: 1  Skipped: 0  (90.98s)
+INFO: Execution INCOMPLETE: 1/1 projects reached; see the requested gate inventory in the reports
+INFO: NOT EXECUTED: duplication, smells
+INFO: Reports: /home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/check-report.md
+INFO:          /home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/check-report.sarif
+INFO: Findings by project (see reports for detail):
+INFO: flext-meltano                     625  (runtime-integrity=1, codemod=624)
+❌ quality check target accounting is incomplete

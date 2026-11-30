@@ -1,0 +1,4 @@
+❌ failed (1): /home/marlonsc/.local/share/mise/installs/uv/0.13.7/uv-x86_64-unknown-linux-gnu/uv lock --check --project /home/marlonsc/flext/worktrees/lanes-20261125 --python /home/marlonsc/flext/worktrees/lanes-20261125/.venv/bin/python --no-python-downloads: timed_out=False, forwarded_signal=None: Resolved 275 packages in 11.01s
+error: The lockfile at `uv.lock` needs to be updated, but `--check` was provided.
+
+hint: To update the lockfile, run `uv lock`.

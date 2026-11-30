@@ -1,0 +1,10 @@
+outcome=interrupted
+phase=selection
+suite=not_executed
+executed=0
+inventory_complete=unknown
+diagnostics=incomplete
+exit=-15
+timed_out=False
+forwarded_signal=15
+raw_log=/home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/tests/20261126T021615.088174Z-2657488/testmon-selection.log

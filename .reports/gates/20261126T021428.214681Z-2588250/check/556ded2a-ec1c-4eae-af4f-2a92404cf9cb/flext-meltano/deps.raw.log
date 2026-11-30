@@ -1,0 +1,11 @@
+cwd=/home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano report=/home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/flext-meltano-deps-f9ff6b2d450a49689b914a5a55a7608b/deptry.json
+return-code=0
+stdout:
+
+stderr:
+Scanning 69 files...
+
+Success! No dependency issues found.
+
+retained-by-declared-usage=0
+report-sha256=4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945

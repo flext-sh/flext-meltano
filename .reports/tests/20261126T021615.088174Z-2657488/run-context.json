@@ -1,0 +1,7 @@
+{
+  "execution_mode": "global-incremental",
+  "testmon_db": "/home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.testmondata",
+  "deadline_monotonic": 272951.006275582,
+  "report_directory": "/home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/tests/20261126T021615.088174Z-2657488",
+  "profile_sha256": null
+}

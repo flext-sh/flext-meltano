@@ -1,0 +1,691 @@
+# Workspace Check Report
+
+Generated: 2026-11-26 02:16:06 UTC
+Check phase: complete
+Execution: INCOMPLETE
+Projects reached: 1/1
+
+## Summary
+
+| Project | Status | Findings |
+| --- |---:|---:|
+| flext-meltano | INCOMPLETE | 625 |
+
+## Details
+
+### flext-meltano
+Root: `/home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano`
+- runtime-integrity: FAIL (1 issues)
+  - /home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano:1:1 [error] lock-freshness exited with code 1: ❌ failed (1): /home/marlonsc/.local/share/mise/installs/uv/0.13.7/uv-x86_64-unknown-linux-gnu/uv lock --check --project /home/marlonsc/flext/worktrees/lanes-20261125 --python /home/marlonsc/flext/worktrees/lanes-20261125/.venv/bin/python --no-python-downloads: timed_out=False, forwarded_signal=None: Resolved 275 packages in 11.01s
+error: The lockfile at `uv.lock` needs to be updated, but `--check` was provided.
+
+hint: To update the lockfile, run `uv lock`.
+  - Native output receipt: [runtime-integrity.raw.log](file:///home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/runtime-integrity.raw.log)
+- lint: PASS (0 issues)
+  - Native output receipt: [lint.raw.log](file:///home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/lint.raw.log)
+- format: PASS (0 issues)
+  - Native output receipt: [format.raw.log](file:///home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/format.raw.log)
+- security: PASS (0 issues)
+  - Native output receipt: [security.raw.log](file:///home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/security.raw.log)
+- markdown: PASS (0 issues)
+  - Native output receipt: [markdown.raw.log](file:///home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/markdown.raw.log)
+- markdown-format: PASS (0 issues)
+  - Native output receipt: [markdown-format.raw.log](file:///home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/markdown-format.raw.log)
+- markdown-code: PASS (0 issues)
+  - Native output receipt: [markdown-code.raw.log](file:///home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/markdown-code.raw.log)
+- duplication: NOT COMPLETED (no completed execution receipt)
+- pyrefly: PASS (0 issues)
+  - Native output receipt: [pyrefly.raw.log](file:///home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/pyrefly.raw.log)
+- conflict-markers: PASS (0 issues)
+  - Native output receipt: [conflict-markers.raw.log](file:///home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/conflict-markers.raw.log)
+- loc-cap: PASS (0 issues)
+  - Native output receipt: [loc-cap.raw.log](file:///home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/loc-cap.raw.log)
+- enforcement-catalog: PASS (0 issues)
+  - Native output receipt: [enforcement-catalog.raw.log](file:///home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/enforcement-catalog.raw.log)
+- pydantic-census: PASS (0 issues)
+  - Native output receipt: [pydantic-census.raw.log](file:///home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/pydantic-census.raw.log)
+- fresh-import: PASS (0 issues)
+  - Native output receipt: [fresh-import.raw.log](file:///home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/fresh-import.raw.log)
+- deps: PASS (0 issues)
+  - Native output receipt: [deps.raw.log](file:///home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/deps.raw.log)
+- index-declarations: PASS (0 issues)
+  - Native output receipt: [index-declarations.raw.log](file:///home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/index-declarations.raw.log)
+- smells: NOT COMPLETED (no completed execution receipt)
+- codemod: FAIL (624 issues)
+  - examples/simple_working.py:117:21 [ban-cast-outside-core] `cast()` outside flext-core asserts an unproven type: narrow through the result contract or an explicit isinstance guard. Detection only: removing the cast loses the asserted type; the narrowing owner is a typed decision.
+  - examples/simple_working.py:12:1 [ban-type-cast] `cast` asserts a type the declarations do not prove. Declare the real type in `t`/`p`/`m` and let the checker prove it; no cast is allowed.
+  - examples/simple_working.py:117:21 [ban-type-cast] `cast` asserts a type the declarations do not prove. Declare the real type in `t`/`p`/`m` and let the checker prove it; no cast is allowed.
+  - examples/simple_working.py:14:6 [ban-external-import-outside-facade-family--flext_meltano] `jsonschema` is a third-party library imported outside the c/t/p/m/u facade families.
+  - examples/simple_working.py:47:15 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - examples/simple_working.py:51:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - examples/simple_working.py:106:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - examples/simple_working.py:165:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - examples/simple_working.py:166:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - examples/target_service.py:27:28 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - examples/target_sink.py:31:39 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - examples/target_sink.py:35:26 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - examples/target_sink.py:45:32 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - examples/target_sink.py:55:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - examples/target_sink.py:56:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_config.py:14:1 [namespace-constant-classvar-import] Modules declaring FlextTestsConstants.Tests constants bind ClassVar at module level.
+  - src/flext_meltano/_config.py:16:39 [import-header--foreign-origin--flext_meltano--last] Outside the families, `flext_meltano` binds every letter from its own root, never from another package.
+  - src/flext_meltano/_config.py:25:37 [ban-relaxed-model-extra] Relaxed model extra `"allow"` admits unvalidated keys: inherit a forbidding `m.*` preset, or a dynamic-payload preset when relaxed extra is the contract. Detection only: forbidding extra rejects payloads accepted today.
+  - src/flext_meltano/_config.py:25:9 [pydantic-model-config-m-configdict-classvar] Declare model_config as ClassVar[t.ConfigDict] or ClassVar[t.SettingsConfigDict], retaining the matching m constructor.
+  - src/flext_meltano/_constants/base.py:13:1 [ban-family-base-own-import] Family base.py imports `flext_meltano._constants` from its own namespace: a family base is a leaf and imports neither other own modules nor settings/config (its family's public compose module is the one sanctioned static surface).
+  - src/flext_meltano/_models/cli_inputs.py:18:5 [require-model-extra-forbid] Model `PipelineCreateInput` extends the raw pydantic base without an extra policy: inherit an `m.*` preset or declare `extra="forbid"`. Detection only: forbidding extra rejects payloads accepted today.
+  - src/flext_meltano/_models/cli_inputs.py:33:5 [require-model-extra-forbid] Model `PipelineRunInput` extends the raw pydantic base without an extra policy: inherit an `m.*` preset or declare `extra="forbid"`. Detection only: forbidding extra rejects payloads accepted today.
+  - src/flext_meltano/_models/cli_inputs.py:50:5 [require-model-extra-forbid] Model `PipelineNameInput` extends the raw pydantic base without an extra policy: inherit an `m.*` preset or declare `extra="forbid"`. Detection only: forbidding extra rejects payloads accepted today.
+  - src/flext_meltano/_models/cli_inputs.py:55:5 [require-model-extra-forbid] Model `PipelineListInput` extends the raw pydantic base without an extra policy: inherit an `m.*` preset or declare `extra="forbid"`. Detection only: forbidding extra rejects payloads accepted today.
+  - src/flext_meltano/_models/cli_inputs.py:58:5 [require-model-extra-forbid] Model `PluginListInput` extends the raw pydantic base without an extra policy: inherit an `m.*` preset or declare `extra="forbid"`. Detection only: forbidding extra rejects payloads accepted today.
+  - src/flext_meltano/_models/cli_inputs.py:69:5 [require-model-extra-forbid] Model `PluginInfoInput` extends the raw pydantic base without an extra policy: inherit an `m.*` preset or declare `extra="forbid"`. Detection only: forbidding extra rejects payloads accepted today.
+  - src/flext_meltano/_models/cli_inputs.py:78:5 [require-model-extra-forbid] Model `PluginInstallInput` extends the raw pydantic base without an extra policy: inherit an `m.*` preset or declare `extra="forbid"`. Detection only: forbidding extra rejects payloads accepted today.
+  - src/flext_meltano/_models/cli_inputs.py:83:5 [require-model-extra-forbid] Model `StatusShowInput` extends the raw pydantic base without an extra policy: inherit an `m.*` preset or declare `extra="forbid"`. Detection only: forbidding extra rejects payloads accepted today.
+  - src/flext_meltano/_models/cli_inputs.py:86:5 [require-model-extra-forbid] Model `StatusHealthInput` extends the raw pydantic base without an extra policy: inherit an `m.*` preset or declare `extra="forbid"`. Detection only: forbidding extra rejects payloads accepted today.
+  - src/flext_meltano/_models/cli_inputs.py:89:5 [require-model-extra-forbid] Model `DbtInput` extends the raw pydantic base without an extra policy: inherit an `m.*` preset or declare `extra="forbid"`. Detection only: forbidding extra rejects payloads accepted today.
+  - src/flext_meltano/_models/cli_inputs.py:104:5 [require-model-extra-forbid] Model `TapInput` extends the raw pydantic base without an extra policy: inherit an `m.*` preset or declare `extra="forbid"`. Detection only: forbidding extra rejects payloads accepted today.
+  - src/flext_meltano/_models/cli_inputs.py:119:5 [require-model-extra-forbid] Model `TargetInput` extends the raw pydantic base without an extra policy: inherit an `m.*` preset or declare `extra="forbid"`. Detection only: forbidding extra rejects payloads accepted today.
+  - src/flext_meltano/_models/cli_inputs.py:134:5 [require-model-extra-forbid] Model `VersionInput` extends the raw pydantic base without an extra policy: inherit an `m.*` preset or declare `extra="forbid"`. Detection only: forbidding extra rejects payloads accepted today.
+  - src/flext_meltano/_models/cli_inputs.py:42:9 [pydantic-annotated-field-default-factory-assignment] Declare a pydantic field default factory by assignment (`name: Annotated[T, m.Field(...)] = m.Field(default_factory=...)`), never inside the Annotated metadata, so type checkers see the field as optional.
+  - src/flext_meltano/_models/cli_inputs.py:45:17 [rewire-subscripted-default-factory] A subscripted builtin `tuple[str, ...]` as default_factory evaluates its type arguments at runtime. Pass the bare builtin; the element types stay in the field annotation.
+  - src/flext_meltano/_models/cli_inputs.py:96:9 [pydantic-annotated-field-default-assignment] Declare a pydantic field default by assignment (`name: Annotated[T, m.Field(...)] = default`), never inside the Annotated metadata, so type checkers see the field as optional.
+  - src/flext_meltano/_models/cli_inputs.py:111:9 [pydantic-annotated-field-default-assignment] Declare a pydantic field default by assignment (`name: Annotated[T, m.Field(...)] = default`), never inside the Annotated metadata, so type checkers see the field as optional.
+  - src/flext_meltano/_models/cli_inputs.py:126:9 [pydantic-annotated-field-default-assignment] Declare a pydantic field default by assignment (`name: Annotated[T, m.Field(...)] = default`), never inside the Annotated metadata, so type checkers see the field as optional.
+  - src/flext_meltano/_models/config.py:18:9 [pydantic-model-config-m-configdict-classvar] Declare model_config as ClassVar[t.ConfigDict] or ClassVar[t.SettingsConfigDict], retaining the matching m constructor.
+  - src/flext_meltano/_models/config.py:18:37 [ban-relaxed-model-extra] Relaxed model extra `"allow"` admits unvalidated keys: inherit a forbidding `m.*` preset, or a dynamic-payload preset when relaxed extra is the contract. Detection only: forbidding extra rejects payloads accepted today.
+  - src/flext_meltano/_models/config.py:7:1 [namespace-constant-classvar-import-new] Modules declaring FlextTestsConstants.Tests constants bind ClassVar at module level.
+  - src/flext_meltano/_models/core.py:22:16 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/core.py:115:41 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/core.py:122:16 [ban-inline-type-set-outside-constants] Inline type set in an isinstance/issubclass check: a `*_TYPES` constant the constants family owns is being declared implicitly here.
+  - src/flext_meltano/_models/core.py:109:13 [rewire-subscripted-default-factory] A subscripted builtin `tuple[str, ...]` as default_factory evaluates its type arguments at runtime. Pass the bare builtin; the element types stay in the field annotation.
+  - src/flext_meltano/_models/core.py:21:5 [ban-behavior-in-declaration-layer] Behavior `normalize_json_mapping` declared inside a declaration-layer class.
+  - src/flext_meltano/_models/core.py:38:5 [ban-behavior-in-declaration-layer] Behavior `protect_sensitive_config` declared inside a declaration-layer class.
+  - src/flext_meltano/_models/discovery.py:101:9 [ban-behavior-in-declaration-layer] Behavior `_plugins_default` declared inside a declaration-layer class.
+  - src/flext_meltano/_models/discovery.py:41:49 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/discovery.py:54:20 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/discovery.py:134:20 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/discovery.py:103:13 [model-signature-names-protocol] A model-module signature names the protocol mirror p.<Family>.<Member>; the values it receives are the protocol contracts the fields hand out.
+  - src/flext_meltano/_models/discovery.py:148:33 [model-signature-names-protocol] A model-module signature names the protocol mirror p.<Family>.<Member>; the values it receives are the protocol contracts the fields hand out.
+  - src/flext_meltano/_models/discovery.py:149:27 [model-signature-names-protocol] A model-module signature names the protocol mirror p.<Family>.<Member>; the values it receives are the protocol contracts the fields hand out.
+  - src/flext_meltano/_models/discovery.py:123:31 [ban-enclosing-family-field-reference] Field annotation names a sibling through its own enclosing family `FlextMeltanoModelsDiscovery`, so the model is incomplete at import.
+  - src/flext_meltano/_models/instances.py:10:1 [namespace-constant-classvar-import] Modules declaring FlextTestsConstants.Tests constants bind ClassVar at module level.
+  - src/flext_meltano/_models/instances.py:36:13 [rewire-subscripted-default-factory] A subscripted builtin `tuple[str, ...]` as default_factory evaluates its type arguments at runtime. Pass the bare builtin; the element types stay in the field annotation.
+  - src/flext_meltano/_models/instances.py:50:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/instances.py:53:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/instances.py:79:35 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/instances.py:80:59 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/instances.py:112:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/instances.py:115:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/instances.py:87:9 [pydantic-model-config-m-configdict-classvar] Declare model_config as ClassVar[t.ConfigDict] or ClassVar[t.SettingsConfigDict], retaining the matching m constructor.
+  - src/flext_meltano/_models/instances.py:106:19 [ban-enclosing-family-field-reference] Field annotation names a sibling through its own enclosing family `FlextMeltanoModelsInstances`, so the model is incomplete at import.
+  - src/flext_meltano/_models/instances.py:94:9 [pydantic-annotated-field-assignment-metadata] Declare Pydantic field metadata that controls aliases, serialization, exclusion, or mutability by assignment (`name: T = m.Field(...)`), not in `Annotated[...]`, so static model constructors retain the field contract.
+  - src/flext_meltano/_models/payloads_data.py:32:42 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/payloads_data.py:64:40 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/singer.py:164:19 [ban-enclosing-family-field-reference] Field annotation names a sibling through its own enclosing family `FlextMeltanoModelsSinger`, so the model is incomplete at import.
+  - src/flext_meltano/_models/singer.py:45:13 [rewire-subscripted-default-factory] A subscripted builtin `tuple[str, ...]` as default_factory evaluates its type arguments at runtime. Pass the bare builtin; the element types stay in the field annotation.
+  - src/flext_meltano/_models/singer.py:52:13 [rewire-subscripted-default-factory] A subscripted builtin `tuple[str, ...]` as default_factory evaluates its type arguments at runtime. Pass the bare builtin; the element types stay in the field annotation.
+  - src/flext_meltano/_models/singer.py:58:17 [rewire-subscripted-default-factory] A subscripted builtin `tuple[str, ...]` as default_factory evaluates its type arguments at runtime. Pass the bare builtin; the element types stay in the field annotation.
+  - src/flext_meltano/_models/singer.py:62:13 [rewire-subscripted-default-factory] A subscripted builtin `tuple[str, ...]` as default_factory evaluates its type arguments at runtime. Pass the bare builtin; the element types stay in the field annotation.
+  - src/flext_meltano/_models/singer.py:147:13 [rewire-subscripted-default-factory] A subscripted builtin `tuple[str, ...]` as default_factory evaluates its type arguments at runtime. Pass the bare builtin; the element types stay in the field annotation.
+  - src/flext_meltano/_models/singer.py:198:13 [rewire-subscripted-default-factory] A subscripted builtin `tuple[t.JsonMapping, ...]` as default_factory evaluates its type arguments at runtime. Pass the bare builtin; the element types stay in the field annotation.
+  - src/flext_meltano/_models/singer.py:32:9 [pydantic-annotated-field-assignment-metadata] Declare Pydantic field metadata that controls aliases, serialization, exclusion, or mutability by assignment (`name: T = m.Field(...)`), not in `Annotated[...]`, so static model constructors retain the field contract.
+  - src/flext_meltano/_models/singer.py:25:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/singer.py:27:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/singer.py:30:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/singer.py:70:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/singer.py:72:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/singer.py:75:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/singer.py:100:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/singer.py:102:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/singer.py:105:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/singer.py:123:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/singer.py:125:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/singer.py:128:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/singer_catalog.py:76:19 [ban-enclosing-family-field-reference] Field annotation names a sibling through its own enclosing family `FlextMeltanoModelsSingerCatalog`, so the model is incomplete at import.
+  - src/flext_meltano/_models/singer_catalog.py:122:19 [ban-enclosing-family-field-reference] Field annotation names a sibling through its own enclosing family `FlextMeltanoModelsSingerCatalog`, so the model is incomplete at import.
+  - src/flext_meltano/_models/singer_catalog.py:62:9 [pydantic-annotated-field-assignment-metadata] Declare Pydantic field metadata that controls aliases, serialization, exclusion, or mutability by assignment (`name: T = m.Field(...)`), not in `Annotated[...]`, so static model constructors retain the field contract.
+  - src/flext_meltano/_models/singer_catalog.py:115:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/singer_catalog.py:117:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/singer_catalog.py:120:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/singer_catalog.py:24:13 [rewire-subscripted-default-factory] A subscripted builtin `tuple[str, ...]` as default_factory evaluates its type arguments at runtime. Pass the bare builtin; the element types stay in the field annotation.
+  - src/flext_meltano/_models/singer_catalog.py:80:13 [rewire-subscripted-default-factory] A subscripted builtin `tuple[str, ...]` as default_factory evaluates its type arguments at runtime. Pass the bare builtin; the element types stay in the field annotation.
+  - src/flext_meltano/_models/sources_params.py:34:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/sources_params.py:37:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/sources_params.py:80:30 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/sources_params.py:81:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_models/sources_params.py:82:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_protocols/base.py:15:1 [ban-family-base-own-import] Family base.py imports `flext_meltano` from its own namespace: a family base is a leaf and imports neither other own modules nor settings/config (its family's public compose module is the one sanctioned static surface).
+  - src/flext_meltano/_protocols/base.py:16:1 [ban-family-base-own-import] Family base.py imports `flext_meltano._protocols` from its own namespace: a family base is a leaf and imports neither other own modules nor settings/config (its family's public compose module is the one sanctioned static surface).
+  - src/flext_meltano/_protocols/cli_inputs.py:14:1 [ban-concrete-flext-cli-import] Concrete flext-cli classes stay behind its facades: import cli, c, m, p, t, u or s from flext_cli instead.
+  - src/flext_meltano/_protocols/core.py:13:1 [ban-concrete-flext-cli-import] Concrete flext-cli classes stay behind its facades: import cli, c, m, p, t, u or s from flext_cli instead.
+  - src/flext_meltano/_protocols/discovery.py:14:1 [ban-concrete-flext-cli-import] Concrete flext-cli classes stay behind its facades: import cli, c, m, p, t, u or s from flext_cli instead.
+  - src/flext_meltano/_protocols/instances.py:15:1 [ban-concrete-flext-cli-import] Concrete flext-cli classes stay behind its facades: import cli, c, m, p, t, u or s from flext_cli instead.
+  - src/flext_meltano/_protocols/payloads_data.py:14:1 [ban-concrete-flext-cli-import] Concrete flext-cli classes stay behind its facades: import cli, c, m, p, t, u or s from flext_cli instead.
+  - src/flext_meltano/_protocols/results_dbt.py:14:1 [ban-concrete-flext-cli-import] Concrete flext-cli classes stay behind its facades: import cli, c, m, p, t, u or s from flext_cli instead.
+  - src/flext_meltano/_protocols/singer.py:59:34 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_protocols/singer.py:63:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_protocols/singer.py:70:21 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_protocols/singer.py:71:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_protocols/singer.py:125:15 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_protocols/singer.py:136:15 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_protocols/singer.py:146:15 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_protocols/singer.py:153:15 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_protocols/singer.py:13:1 [ban-concrete-flext-cli-import] Concrete flext-cli classes stay behind its facades: import cli, c, m, p, t, u or s from flext_cli instead.
+  - src/flext_meltano/_protocols/singer_catalog.py:56:15 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_protocols/singer_catalog.py:13:1 [ban-concrete-flext-cli-import] Concrete flext-cli classes stay behind its facades: import cli, c, m, p, t, u or s from flext_cli instead.
+  - src/flext_meltano/_protocols/sources.py:15:1 [ban-concrete-flext-cli-import] Concrete flext-cli classes stay behind its facades: import cli, c, m, p, t, u or s from flext_cli instead.
+  - src/flext_meltano/_protocols/sources_params.py:15:1 [ban-concrete-flext-cli-import] Concrete flext-cli classes stay behind its facades: import cli, c, m, p, t, u or s from flext_cli instead.
+  - src/flext_meltano/_settings.py:17:1 [import-header--foreign-origin--flext_meltano--statement] Outside the families, `flext_meltano` binds every letter from its own root, never from another package.
+  - src/flext_meltano/_settings.py:18:39 [import-header--foreign-origin--flext_meltano--last] Outside the families, `flext_meltano` binds every letter from its own root, never from another package.
+  - src/flext_meltano/_settings.py:50:5 [require-model-extra-forbid] Model `_Meltano` extends the raw pydantic base without an extra policy: inherit an `m.*` preset or declare `extra="forbid"`. Detection only: forbidding extra rejects payloads accepted today.
+  - src/flext_meltano/_settings.py:44:5 [pydantic-model-config-m-configdict-classvar] Declare model_config as ClassVar[t.ConfigDict] or ClassVar[t.SettingsConfigDict], retaining the matching m constructor.
+  - src/flext_meltano/_utilities/runtime.py:92:14 [ban-inline-type-set-outside-constants] Inline type set in an isinstance/issubclass check: a `*_TYPES` constant the constants family owns is being declared implicitly here.
+  - src/flext_meltano/_utilities/runtime.py:44:44 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/runtime.py:50:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/runtime.py:52:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/runtime.py:67:20 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/runtime.py:75:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/runtime.py:76:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/runtime.py:101:20 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/runtime.py:117:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/runtime.py:132:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/runtime.py:133:16 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/runtime.py:210:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/runtime.py:227:16 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:26:32 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:46:16 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:52:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:72:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:81:24 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:83:24 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:85:24 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:92:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:100:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:113:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:121:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:134:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:142:21 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:156:19 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:175:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:177:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:180:30 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:188:21 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:197:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:198:16 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/_utilities/singer.py:202:31 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/api.py:32:5 [ban-api-local-methods] api.py must be a pure MRO facade — no local method definitions allowed.
+    Move handlers to services/*.py and compose via MRO.
+    See: ADR-014, flext-family-shape (api.py canonical form)
+  - src/flext_meltano/api.py:46:5 [ban-api-local-methods] api.py must be a pure MRO facade — no local method definitions allowed.
+    Move handlers to services/*.py and compose via MRO.
+    See: ADR-014, flext-family-shape (api.py canonical form)
+  - src/flext_meltano/api.py:60:5 [ban-api-local-methods] api.py must be a pure MRO facade — no local method definitions allowed.
+    Move handlers to services/*.py and compose via MRO.
+    See: ADR-014, flext-family-shape (api.py canonical form)
+  - src/flext_meltano/api.py:75:5 [ban-api-local-methods] api.py must be a pure MRO facade — no local method definitions allowed.
+    Move handlers to services/*.py and compose via MRO.
+    See: ADR-014, flext-family-shape (api.py canonical form)
+  - src/flext_meltano/api.py:22:1 [ban-composition-root-member-collision--flext_meltano--FlextMeltano] Facade composition declares 'service_name' in unrelated parts ['FlextMeltanoAbstractions', 'FlextMeltanoExecutorBase']; rename one of them or let one part extend the other
+  - src/flext_meltano/api.py:83:42 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/base.py:50:21 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/base.py:53:9 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:355:1 [ban-loose-module-object] Loose object at module level: nest `main` inside the module's single facade class. Only that class, its canonical published bindings, __all__ and imports live at module level in every Python file of the repository; the sole exceptions are a guarded executable `main()`, generator-emitted dunders and, in conftest.py and tests/fixtures/** only, pytest fixtures and hooks.
+  - src/flext_meltano/cli.py:215:26 [rewire-cli-json-list-adapter] Use the original JSON list adapter factory on the utilities facade.
+  - src/flext_meltano/cli.py:56:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:58:27 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:63:39 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:68:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:76:27 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:83:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:85:27 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:89:39 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:91:43 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:100:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:112:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:114:27 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:120:28 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:121:39 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:122:30 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:129:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:131:27 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:137:31 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:138:39 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:139:30 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:146:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:148:27 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:153:34 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:154:12 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:155:30 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:165:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:171:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:173:27 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:180:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:182:27 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:189:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:191:27 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:195:39 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:197:42 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:199:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:220:42 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:221:23 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:232:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:238:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:244:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:246:27 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:253:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:255:27 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:262:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:264:27 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:271:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:273:27 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:280:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:282:27 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:289:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:291:27 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:297:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:303:16 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:313:34 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:324:43 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:330:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:338:16 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:344:16 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/cli.py:350:16 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/pipeline_mgr.py:55:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/pipeline_mgr.py:61:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/pipeline_mgr.py:79:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/pipeline_mgr.py:85:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/pipeline_mgr.py:100:30 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/pipeline_mgr.py:122:19 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/pipeline_mgr.py:187:30 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/service_bases.py:12:6 [ban-reverse-runtime-import--flext_meltano--other] Reverse runtime import: lazy exports and compose modules do not change layer ownership. Move runtime behavior to its owning layer; TYPE_CHECKING is only valid when the dependency is exclusively an annotation.
+  - src/flext_meltano/service_bases.py:18:6 [ban-reverse-runtime-import--flext_meltano--other] Reverse runtime import: lazy exports and compose modules do not change layer ownership. Move runtime behavior to its owning layer; TYPE_CHECKING is only valid when the dependency is exclusively an annotation.
+  - src/flext_meltano/services/abstractions.py:59:30 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/abstractions.py:65:20 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/abstractions.py:95:19 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/abstractions.py:105:29 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/abstractions.py:110:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/abstractions.py:112:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/abstractions.py:121:27 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/abstractions.py:123:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/abstractions.py:153:23 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/abstractions.py:162:23 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/abstractions.py:173:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/abstractions.py:175:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/abstractions.py:176:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/abstractions.py:185:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/abstractions.py:186:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/abstractions.py:188:36 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/abstractions.py:195:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/abstractions.py:199:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/dbt_service_base.py:37:9 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/dbt_service_base.py:39:16 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/dbt_service_base.py:39:16 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/dbt_service_base.py:49:37 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/dbt_service_base.py:64:19 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/dbt_service_base.py:82:26 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/dbt_service_base.py:87:26 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/dbt_service_base.py:138:19 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/dbt_service_base.py:156:19 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/dbt_service_base.py:163:34 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/dbt_service_base.py:168:19 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/dbt_service_base.py:175:34 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/dbt_service_base.py:180:19 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/dbt_service_base.py:187:34 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/dbt_service_base.py:189:41 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/dbt_service_base.py:197:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/dbt_service_base.py:198:29 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/dbt_service_base.py:212:21 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/tap_service_base.py:42:20 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/tap_service_base.py:55:10 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/tap_service_base.py:89:37 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/tap_service_base.py:102:15 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/tap_service_base.py:103:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/tap_service_base.py:104:10 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/target_service_base.py:36:28 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/target_service_base.py:38:33 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/target_service_base.py:39:35 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/target_service_base.py:62:24 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/target_service_base.py:72:38 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/target_service_base.py:87:38 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/target_service_base.py:96:37 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/target_service_base.py:114:19 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/target_service_base.py:123:26 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/target_service_base.py:131:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/target_service_base.py:133:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/consumer_bases/target_service_base.py:39:9 [rewire-subscripted-default-factory] A subscripted builtin `dict[str, p.Meltano.SingerDrainSink]` as default_factory evaluates its type arguments at runtime. Pass the bare builtin; the element types stay in the field annotation.
+  - src/flext_meltano/services/declarative_tap.py:118:26 [model-annotation-to-protocol] An instance annotation names the model class; annotate the structural protocol p.<Ns>.<Name> (a model is never a type).
+  - src/flext_meltano/services/declarative_tap.py:118:26 [consumer-annotation-names-protocol] A consumer annotation names the protocol mirror p.<Family>.<Member>, not the concrete model.
+  - src/flext_meltano/services/declarative_tap.py:119:37 [ban-broad-annotation] Broad annotation: type through the `t` aliases and `p` protocols (no Any, Optional, object or bare dict; a parameterized `dict[K, V]` is legal).
+  - src/flext_meltano/services/declarative_tap.py:19:6 [ban-external-import-outside-facade-family--flext_meltano] `singer_sdk` is a third-party library imported outside the c/t/p/m/u facade families.
+  - src/flext_meltano/services/declarative_tap.py:67:15 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/declarative_tap.py:68:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/declarative_tap.py:69:10 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/declarative_tap.py:79:30 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/declarative_tap.py:118:26 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/declarative_tap.py:121:27 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/declarative_tap.py:17:1 [ban-any-type] `Any` erases the typed contract. Declare the concrete type in `t`/`p`/`m` and use it; no `Any` is allowed.
+  - src/flext_meltano/services/declarative_tap.py:119:18 [ban-any-type] `Any` erases the typed contract. Declare the concrete type in `t`/`p`/`m` and use it; no `Any` is allowed.
+  - src/flext_meltano/services/declarative_tap.py:119:27 [ban-any-type] `Any` erases the typed contract. Declare the concrete type in `t`/`p`/`m` and use it; no `Any` is allowed.
+  - src/flext_meltano/services/declarative_tap.py:119:37 [ban-any-type] `Any` erases the typed contract. Declare the concrete type in `t`/`p`/`m` and use it; no `Any` is allowed.
+  - src/flext_meltano/services/executor.py:23:48 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor.py:26:27 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor.py:28:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor.py:45:23 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:57:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:89:27 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:95:20 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:130:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:134:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:165:32 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:169:21 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:172:21 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:178:21 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:179:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:190:23 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:201:24 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:203:19 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:211:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:216:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:220:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:223:26 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:227:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:228:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:231:19 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:236:21 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:257:35 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:291:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:299:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:313:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:319:19 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:328:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:331:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/executor_base.py:75:28 [ban-facade-letter-local-binding] [ban-facade-letter-local-binding] A local variable named like a facade letter shadows the facade binding — fix: rename the variable after the value it holds (for example `entry`, `subject`, `probe`) · ref: ENFORCE-051
+  - src/flext_meltano/services/executor_base.py:119:28 [ban-facade-letter-local-binding] [ban-facade-letter-local-binding] A local variable named like a facade letter shadows the facade binding — fix: rename the variable after the value it holds (for example `entry`, `subject`, `probe`) · ref: ENFORCE-051
+  - src/flext_meltano/services/executor_base.py:19:6 [ban-external-import-outside-facade-family--flext_meltano] `meltano.cli.cli` is a third-party library imported outside the c/t/p/m/u facade families.
+  - src/flext_meltano/services/executor_base.py:20:6 [ban-external-import-outside-facade-family--flext_meltano] `meltano.cli.utils` is a third-party library imported outside the c/t/p/m/u facade families.
+  - src/flext_meltano/services/executor_base.py:21:6 [ban-external-import-outside-facade-family--flext_meltano] `meltano.core.error` is a third-party library imported outside the c/t/p/m/u facade families.
+  - src/flext_meltano/services/executor_base.py:22:6 [ban-external-import-outside-facade-family--flext_meltano] `meltano.core.project` is a third-party library imported outside the c/t/p/m/u facade families.
+  - src/flext_meltano/services/executor_base.py:216:13 [consumer-annotation-names-protocol] A consumer annotation names the protocol mirror p.<Family>.<Member>, not the concrete model.
+  - src/flext_meltano/services/executor_base.py:216:13 [model-annotation-to-protocol] An instance annotation names the model class; annotate the structural protocol p.<Ns>.<Name> (a model is never a type).
+  - src/flext_meltano/services/library_runner.py:25:20 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/library_runner.py:25:20 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/library_runner.py:33:19 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/library_runner.py:55:45 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/meltano_plugin_discovery.py:19:36 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/meltano_plugin_discovery.py:42:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/meltano_plugin_discovery.py:43:16 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/meltano_plugin_discovery.py:57:24 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/meltano_plugin_discovery.py:65:23 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/meltano_plugin_discovery.py:74:34 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/meltano_plugin_discovery.py:91:34 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/meltano_plugin_discovery.py:100:42 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/meltano_plugin_discovery.py:119:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/meltano_plugin_discovery.py:130:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/project_service.py:45:19 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/project_service.py:54:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/project_service.py:60:37 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/project_service.py:61:40 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/project_service.py:65:33 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/project_service.py:76:39 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/project_service.py:79:26 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/project_service.py:84:31 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/project_service.py:89:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/project_service.py:91:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/service.py:61:47 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - src/flext_meltano/services/service.py:10:1 [ban-type-cast] `cast` asserts a type the declarations do not prove. Declare the real type in `t`/`p`/`m` and let the checker prove it; no cast is allowed.
+  - src/flext_meltano/services/service.py:82:20 [ban-type-cast] `cast` asserts a type the declarations do not prove. Declare the real type in `t`/`p`/`m` and let the checker prove it; no cast is allowed.
+  - src/flext_meltano/services/service.py:82:20 [ban-cast-outside-core] `cast()` outside flext-core asserts an unproven type: narrow through the result contract or an explicit isinstance guard. Detection only: removing the cast loses the asserted type; the narrowing owner is a typed decision.
+  - src/flext_meltano/utilities.py:25:5 [require-facade-mro-completeness--flext_meltano--Meltano] Facade namespace `Meltano` does not compose every class its family package declares: add the missing mixins to its bases.
+  - tests/base.py:27:1 [ban-subdirectory-short-alias] A subdirectory module declares no short alias: the letter belongs to the namespace-root facade module that composes this class.
+  - tests/base.py:29:55 [ban-subdirectory-short-alias-export-last] A subdirectory module exports no short alias: its namespace root publishes the letter.
+  - tests/conftest.py:27:34 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/conftest.py:28:31 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/conftest.py:32:51 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/conftest.py:27:34 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/conftest.py:28:31 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/conftest.py:32:51 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/constants.py:50:9 [ban-core-tests-namespace-declaration-mixed] This nested `class Tests` cannot be flattened mechanically: its owner declares other members, its base is not composed by the facade, it holds a multi-line data string, or another `Tests` owner shares the facade. Merge them into one flat `class Tests` in the facade class.
+  - tests/integration/test_docker_integration.py:19:1 [ban-test-import-outside-test-namespace] Authored test imports a first-party namespace directly. Import the public name from the generated `tests` namespace instead; `tests/_<base>/*.py` is the only test-only implementation layer allowed to read first-party namespaces.
+  - tests/integration/test_docker_integration.py:36:18 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/integration/test_docker_integration.py:37:18 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/integration/test_docker_integration.py:38:22 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/integration/test_docker_integration.py:39:18 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/integration/test_docker_integration.py:40:22 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/integration/test_docker_integration.py:53:18 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/integration/test_docker_integration.py:54:18 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/integration/test_docker_integration.py:65:55 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/integration/test_docker_integration.py:72:52 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/integration/test_docker_integration.py:82:26 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/integration/test_docker_integration.py:92:53 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/integration/test_docker_integration.py:93:50 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/integration/test_docker_integration.py:113:56 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/integration/test_docker_integration.py:28:32 [ban-library-type-reference-outside-typings--flext_meltano] `psycopg2` library type named inline: alias it once in the typings family and reference it as `t.<Domain>.<Name>`.
+  - tests/integration/test_docker_integration.py:45:29 [ban-library-type-reference-outside-typings--flext_meltano] `redis` library type named inline: alias it once in the typings family and reference it as `t.<Domain>.<Name>`.
+  - tests/integration/test_docker_integration.py:128:15 [ban-library-type-reference-outside-typings--flext_meltano] `psycopg2` library type named inline: alias it once in the typings family and reference it as `t.<Domain>.<Name>`.
+  - tests/integration/test_docker_integration.py:155:17 [ban-library-type-reference-outside-typings--flext_meltano] `redis` library type named inline: alias it once in the typings family and reference it as `t.<Domain>.<Name>`.
+  - tests/integration/test_docker_integration.py:16:8 [ban-external-import-outside-facade-family--flext_meltano] `psycopg2` is a third-party library imported outside the c/t/p/m/u facade families.
+  - tests/integration/test_docker_integration.py:17:8 [ban-external-import-outside-facade-family--flext_meltano] `pytest` is a third-party library imported outside the c/t/p/m/u facade families.
+  - tests/integration/test_docker_integration.py:18:8 [ban-external-import-outside-facade-family--flext_meltano] `redis` is a third-party library imported outside the c/t/p/m/u facade families.
+  - tests/integration/test_docker_integration.py:36:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/integration/test_docker_integration.py:37:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/integration/test_docker_integration.py:38:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/integration/test_docker_integration.py:39:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/integration/test_docker_integration.py:40:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/integration/test_docker_integration.py:53:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/integration/test_docker_integration.py:54:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/integration/test_docker_integration.py:65:55 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/integration/test_docker_integration.py:72:52 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/integration/test_docker_integration.py:82:26 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/integration/test_docker_integration.py:92:53 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/integration/test_docker_integration.py:93:50 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/integration/test_docker_integration.py:113:56 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/models.py:30:5 [ban-core-tests-namespace-declaration] `class <Project>: class Tests` nests the test namespace under a second owner: declare `class Tests` directly in the facade class.
+  - tests/protocols.py:17:5 [ban-core-tests-namespace-declaration] `class <Project>: class Tests` nests the test namespace under a second owner: declare `class Tests` directly in the facade class.
+  - tests/typings.py:32:9 [ban-core-tests-namespace-declaration-mixed] This nested `class Tests` cannot be flattened mechanically: its owner declares other members, its base is not composed by the facade, it holds a multi-line data string, or another `Tests` owner shares the facade. Merge them into one flat `class Tests` in the facade class.
+  - tests/unit/_constants.py:12:1 [declare-single-class-export--flext_meltano--TestsFlextMeltano] Declare the canonical source class in __all__ before generating its lazy package export. Preserve the class and consume it through its owning package.
+  - tests/unit/fixtures.py:186:9 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/unit/fixtures.py:189:21 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/unit/fixtures.py:190:18 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/unit/fixtures.py:191:18 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/unit/fixtures.py:237:15 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/unit/fixtures.py:250:9 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/unit/fixtures.py:263:52 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/unit/fixtures.py:274:49 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/unit/fixtures.py:277:41 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/unit/fixtures.py:280:49 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/unit/fixtures.py:283:15 [ban-core-tests-namespace-reference] `<facade>.<Project>.Tests` is the deprecated nested test namespace: read the flat `<facade>.Tests` member.
+  - tests/unit/fixtures.py:13:8 [ban-external-import-outside-facade-family--flext_meltano] `pytest` is a third-party library imported outside the c/t/p/m/u facade families.
+  - tests/unit/fixtures.py:14:1 [ban-test-import-outside-test-namespace] Authored test imports a first-party namespace directly. Import the public name from the generated `tests` namespace instead; `tests/_<base>/*.py` is the only test-only implementation layer allowed to read first-party namespaces.
+  - tests/unit/fixtures.py:21:1 [ban-loose-module-object] Loose object at module level: nest `MELTANO_COMPONENT_CASES` inside the module's single facade class. Only that class, its canonical published bindings, __all__ and imports live at module level in every Python file of the repository; the sole exceptions are a guarded executable `main()`, generator-emitted dunders and, in conftest.py and tests/fixtures/** only, pytest fixtures and hooks.
+  - tests/unit/fixtures.py:27:1 [ban-loose-module-object] Loose object at module level: nest `MELTANO_COMPONENT_IDS` inside the module's single facade class. Only that class, its canonical published bindings, __all__ and imports live at module level in every Python file of the repository; the sole exceptions are a guarded executable `main()`, generator-emitted dunders and, in conftest.py and tests/fixtures/** only, pytest fixtures and hooks.
+  - tests/unit/fixtures.py:34:1 [ban-loose-module-object] Loose object at module level: nest `meltano_component_case` inside the module's single facade class. Only that class, its canonical published bindings, __all__ and imports live at module level in every Python file of the repository; the sole exceptions are a guarded executable `main()`, generator-emitted dunders and, in conftest.py and tests/fixtures/** only, pytest fixtures and hooks.
+  - tests/unit/fixtures.py:50:1 [ban-loose-module-object] Loose object at module level: nest `meltano_execute_field` inside the module's single facade class. Only that class, its canonical published bindings, __all__ and imports live at module level in every Python file of the repository; the sole exceptions are a guarded executable `main()`, generator-emitted dunders and, in conftest.py and tests/fixtures/** only, pytest fixtures and hooks.
+  - tests/unit/fixtures.py:56:1 [ban-loose-module-object] Loose object at module level: nest `meltano_project_dir` inside the module's single facade class. Only that class, its canonical published bindings, __all__ and imports live at module level in every Python file of the repository; the sole exceptions are a guarded executable `main()`, generator-emitted dunders and, in conftest.py and tests/fixtures/** only, pytest fixtures and hooks.
+  - tests/unit/fixtures.py:70:1 [ban-loose-module-object] Loose object at module level: nest `meltano_yml_config` inside the module's single facade class. Only that class, its canonical published bindings, __all__ and imports live at module level in every Python file of the repository; the sole exceptions are a guarded executable `main()`, generator-emitted dunders and, in conftest.py and tests/fixtures/** only, pytest fixtures and hooks.
+  - tests/unit/fixtures.py:134:1 [ban-loose-module-object] Loose object at module level: nest `meltano_project` inside the module's single facade class. Only that class, its canonical published bindings, __all__ and imports live at module level in every Python file of the repository; the sole exceptions are a guarded executable `main()`, generator-emitted dunders and, in conftest.py and tests/fixtures/** only, pytest fixtures and hooks.
+  - tests/unit/fixtures.py:157:1 [ban-loose-module-object] Loose object at module level: nest `singer_state` inside the module's single facade class. Only that class, its canonical published bindings, __all__ and imports live at module level in every Python file of the repository; the sole exceptions are a guarded executable `main()`, generator-emitted dunders and, in conftest.py and tests/fixtures/** only, pytest fixtures and hooks.
+  - tests/unit/fixtures.py:178:1 [ban-loose-module-object] Loose object at module level: nest `docker_manager` inside the module's single facade class. Only that class, its canonical published bindings, __all__ and imports live at module level in every Python file of the repository; the sole exceptions are a guarded executable `main()`, generator-emitted dunders and, in conftest.py and tests/fixtures/** only, pytest fixtures and hooks.
+  - tests/unit/fixtures.py:197:1 [ban-loose-module-object] Loose object at module level: nest `_DOCKER_MANAGER_KEY` inside the module's single facade class. Only that class, its canonical published bindings, __all__ and imports live at module level in every Python file of the repository; the sole exceptions are a guarded executable `main()`, generator-emitted dunders and, in conftest.py and tests/fixtures/** only, pytest fixtures and hooks.
+  - tests/unit/fixtures.py:201:1 [ban-loose-module-object] Loose object at module level: nest `_docker_stack_release` inside the module's single facade class. Only that class, its canonical published bindings, __all__ and imports live at module level in every Python file of the repository; the sole exceptions are a guarded executable `main()`, generator-emitted dunders and, in conftest.py and tests/fixtures/** only, pytest fixtures and hooks.
+  - tests/unit/fixtures.py:210:1 [ban-loose-module-object] Loose object at module level: nest `docker_services` inside the module's single facade class. Only that class, its canonical published bindings, __all__ and imports live at module level in every Python file of the repository; the sole exceptions are a guarded executable `main()`, generator-emitted dunders and, in conftest.py and tests/fixtures/** only, pytest fixtures and hooks.
+  - tests/unit/fixtures.py:228:1 [ban-loose-module-object] Loose object at module level: nest `require_docker_service` inside the module's single facade class. Only that class, its canonical published bindings, __all__ and imports live at module level in every Python file of the repository; the sole exceptions are a guarded executable `main()`, generator-emitted dunders and, in conftest.py and tests/fixtures/** only, pytest fixtures and hooks.
+  - tests/unit/fixtures.py:241:1 [ban-loose-module-object] Loose object at module level: nest `postgres_service` inside the module's single facade class. Only that class, its canonical published bindings, __all__ and imports live at module level in every Python file of the repository; the sole exceptions are a guarded executable `main()`, generator-emitted dunders and, in conftest.py and tests/fixtures/** only, pytest fixtures and hooks.
+  - tests/unit/fixtures.py:256:1 [ban-loose-module-object] Loose object at module level: nest `redis_service` inside the module's single facade class. Only that class, its canonical published bindings, __all__ and imports live at module level in every Python file of the repository; the sole exceptions are a guarded executable `main()`, generator-emitted dunders and, in conftest.py and tests/fixtures/** only, pytest fixtures and hooks.
+  - tests/unit/fixtures.py:267:1 [ban-loose-module-object] Loose object at module level: nest `meltano_service` inside the module's single facade class. Only that class, its canonical published bindings, __all__ and imports live at module level in every Python file of the repository; the sole exceptions are a guarded executable `main()`, generator-emitted dunders and, in conftest.py and tests/fixtures/** only, pytest fixtures and hooks.
+  - tests/unit/fixtures.py:21:32 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/fixtures.py:34:64 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/fixtures.py:78:29 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/fixtures.py:137:6 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/fixtures.py:186:9 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/fixtures.py:189:21 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/fixtures.py:190:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/fixtures.py:191:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/fixtures.py:237:15 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/fixtures.py:250:9 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/fixtures.py:263:52 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/fixtures.py:274:49 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/fixtures.py:277:41 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/fixtures.py:280:49 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/fixtures.py:283:15 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_cli_small_managers.py:14:1 [ban-test-import-outside-test-namespace] Authored test imports a first-party namespace directly. Import the public name from the generated `tests` namespace instead; `tests/_<base>/*.py` is the only test-only implementation layer allowed to read first-party namespaces.
+  - tests/unit/test_cli_small_managers.py:38:35 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_cli_small_managers.py:49:35 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_cli_small_managers.py:54:43 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_cli_small_managers.py:63:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_cli_small_managers.py:64:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_cli_small_managers.py:75:10 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_cli_small_managers.py:75:36 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_cli_small_managers.py:92:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_cli_small_managers.py:93:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_cli_small_managers.py:104:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_cli_small_managers.py:105:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_cli_small_managers.py:119:35 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_cli_small_managers.py:119:61 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_connection_profile_protocol.py:23:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_connection_profile_protocol.py:24:10 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_constants.py:36:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_constants.py:43:46 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_constants.py:50:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_declarative_tap.py:68:20 [module-member--flext_meltano] Import the member from its package, not through a `flext_meltano` module object.
+  - tests/unit/test_declarative_tap.py:14:1 [ban-test-import-outside-test-namespace] Authored test imports a first-party namespace directly. Import the public name from the generated `tests` namespace instead; `tests/_<base>/*.py` is the only test-only implementation layer allowed to read first-party namespaces.
+  - tests/unit/test_declarative_tap.py:26:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_declarative_tap.py:27:23 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_declarative_tap.py:33:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_declarative_tap.py:33:48 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_declarative_tap.py:36:20 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_declarative_tap.py:37:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_declarative_tap.py:49:16 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_declarative_tap.py:61:16 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_execution_result.py:22:5 [require-model-extra-forbid] Model `ExecutionResultJsonFixture` extends the raw pydantic base without an extra policy: inherit an `m.*` preset or declare `extra="forbid"`. Detection only: forbidding extra rejects payloads accepted today.
+  - tests/unit/test_execution_result.py:36:10 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_execution_result.py:44:16 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_execution_result.py:92:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_execution_result.py:161:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_execution_result.py:180:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_executors.py:11:1 [ban-test-import-outside-test-namespace] Authored test imports a first-party namespace directly. Import the public name from the generated `tests` namespace instead; `tests/_<base>/*.py` is the only test-only implementation layer allowed to read first-party namespaces.
+  - tests/unit/test_executors.py:25:38 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_executors.py:37:14 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_executors.py:38:14 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_library_runner.py:32:34 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_library_runner.py:43:30 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_library_runner.py:51:30 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_library_runner.py:59:30 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_meltano_service_settings_contract.py:11:1 [ban-test-import-outside-test-namespace] Authored test imports a first-party namespace directly. Import the public name from the generated `tests` namespace instead; `tests/_<base>/*.py` is the only test-only implementation layer allowed to read first-party namespaces.
+  - tests/unit/test_meltano_service_settings_contract.py:13:1 [ban-test-import-outside-test-namespace] Authored test imports a first-party namespace directly. Import the public name from the generated `tests` namespace instead; `tests/_<base>/*.py` is the only test-only implementation layer allowed to read first-party namespaces.
+  - tests/unit/test_models.py:14:6 [ban-external-import-outside-facade-family--flext_meltano] `jsonschema` is a third-party library imported outside the c/t/p/m/u facade families.
+  - tests/unit/test_models.py:38:23 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:53:24 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:62:20 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:68:24 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:90:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:102:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:108:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:119:24 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:124:20 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:128:20 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:132:20 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:138:24 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:159:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:165:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:176:26 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:180:29 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:201:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:205:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:253:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:278:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:284:26 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:301:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:333:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:340:39 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:348:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:365:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:378:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:390:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:401:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_models.py:145:33 [test-secret-literal] Test credentials are generated (`secrets.token_urlsafe()`), never literals.
+  - tests/unit/test_plugin_protocols.py:25:19 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_plugin_protocols.py:42:19 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_plugin_protocols.py:49:19 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_plugin_protocols.py:69:19 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_plugin_protocols.py:78:19 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_plugin_protocols.py:93:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_plugin_protocols.py:121:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_plugin_protocols.py:122:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_plugin_protocols.py:131:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_plugin_protocols.py:145:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_plugin_protocols.py:154:16 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_plugin_protocols.py:174:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_plugin_protocols.py:204:33 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_services.py:43:45 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_singer_sdk_adapter.py:14:1 [ban-test-import-outside-test-namespace] Authored test imports a first-party namespace directly. Import the public name from the generated `tests` namespace instead; `tests/_<base>/*.py` is the only test-only implementation layer allowed to read first-party namespaces.
+  - tests/unit/test_singer_types.py:35:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_singer_types.py:36:29 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_singer_types.py:41:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_singer_types.py:47:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_singer_types.py:56:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_singer_types.py:65:21 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_singer_types.py:65:55 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_tap_abstractions.py:12:1 [ban-test-import-outside-test-namespace] Authored test imports a first-party namespace directly. Import the public name from the generated `tests` namespace instead; `tests/_<base>/*.py` is the only test-only implementation layer allowed to read first-party namespaces.
+  - tests/unit/test_tap_abstractions.py:34:18 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_tap_abstractions.py:51:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_tap_abstractions.py:66:22 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_tap_abstractions.py:70:28 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_tap_abstractions.py:76:21 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_target_service_base.py:13:1 [ban-test-import-outside-test-namespace] Authored test imports a first-party namespace directly. Import the public name from the generated `tests` namespace instead; `tests/_<base>/*.py` is the only test-only implementation layer allowed to read first-party namespaces.
+  - tests/unit/test_typings.py:28:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_typings.py:29:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_typings.py:46:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_typings.py:52:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_typings.py:53:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_typings.py:64:29 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_typings.py:92:29 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_typings.py:101:29 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_typings.py:112:25 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_typings.py:113:29 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_typings.py:118:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_typings.py:124:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_typings.py:130:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_typings.py:142:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_typings.py:149:20 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/test_typings.py:158:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:38:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:39:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:63:40 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:64:20 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:72:28 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:74:20 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:105:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:106:13 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:111:29 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:112:29 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:113:29 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:114:29 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:115:29 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:116:29 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:132:15 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:144:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:145:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:149:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:150:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:156:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:157:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:164:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:165:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:180:26 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:201:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:202:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:227:15 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:247:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:248:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:254:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:255:17 [ban-library-named-facade-member--flext_meltano] Facade member prefixed by a library name: export it under its capability prefix instead.
+  - tests/unit/tests_pipeline_cli_managers.py:15:1 [ban-test-import-outside-test-namespace] Authored test imports a first-party namespace directly. Import the public name from the generated `tests` namespace instead; `tests/_<base>/*.py` is the only test-only implementation layer allowed to read first-party namespaces.
+  - tests/unit/tests_pipeline_cli_managers.py:17:1 [ban-test-import-outside-test-namespace] Authored test imports a first-party namespace directly. Import the public name from the generated `tests` namespace instead; `tests/_<base>/*.py` is the only test-only implementation layer allowed to read first-party namespaces.
+  - tests/unit/tests_pipeline_cli_managers.py:63:25 [ban-ambient-environ-read--flext_meltano] Ambient os.environ/os.getenv read outside the typed settings boundary: read the value through config.<Ns>.* or settings.<Ns>.* (owned by settings.py / _settings/) instead of the raw process environment.
+  - tests/unit/tests_pipeline_cli_managers.py:64:9 [ban-ambient-environ-read--flext_meltano] Ambient os.environ/os.getenv read outside the typed settings boundary: read the value through config.<Ns>.* or settings.<Ns>.* (owned by settings.py / _settings/) instead of the raw process environment.
+  - tests/unit/tests_pipeline_cli_managers.py:74:9 [ban-ambient-environ-read--flext_meltano] Ambient os.environ/os.getenv read outside the typed settings boundary: read the value through config.<Ns>.* or settings.<Ns>.* (owned by settings.py / _settings/) instead of the raw process environment.
+  - tests/utilities.py:19:5 [ban-core-tests-namespace-declaration] `class <Project>: class Tests` nests the test namespace under a second owner: declare `class Tests` directly in the facade class.
+  - Native output receipt: [codemod.raw.log](file:///home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/codemod.raw.log)
+- layout: PASS (0 issues)
+  - Native output receipt: [layout.raw.log](file:///home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/layout.raw.log)
+- direnv: PASS (0 issues)
+  - Native output receipt: [direnv.raw.log](file:///home/marlonsc/flext/worktrees/lanes-20261125/flext-meltano/.reports/gates/20261126T021428.214681Z-2588250/check/556ded2a-ec1c-4eae-af4f-2a92404cf9cb/flext-meltano/direnv.raw.log)
