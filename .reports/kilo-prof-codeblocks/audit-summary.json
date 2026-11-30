@@ -1,0 +1,30 @@
+{
+  "summary": {
+    "scope": "flext-meltano",
+    "issues": 3,
+    "checks": [
+      "python-codeblocks"
+    ],
+    "report_dir": "/home/marlonsc/flext/flext-meltano/.reports/kilo-prof-codeblocks"
+  },
+  "issues": [
+    {
+      "file": "docs/architecture/security-architecture.md",
+      "issue_type": "python_codeblock",
+      "severity": "medium",
+      "message": "block #0: unused-import: [*] `flext_meltano.p` imported but unused\n --> docs/architecture/security-architecture.md#block0.py:3:30\n  |\n1 | import secrets\n2 |\n3 | from flext_meltano import m, p\n  |                              ^\n4 |\n5 | secret = secrets.token_urlsafe(16)\n  |\nhelp: Remove unused import: `flext_meltano.p`\n  |\n2 |\n  - from flext_meltano import m, p\n3 + from flext_meltano import m\n4 |\n  |\n\nFound 1 error.\n[*] 1 fixable with `--fix`."
+    },
+    {
+      "file": "docs/configuration.md",
+      "issue_type": "python_codeblock",
+      "severity": "medium",
+      "message": "block #6: unused-import: [*] `flext_meltano.p` imported but unused\n --> docs/configuration.md#block6.py:1:30\n  |\n1 | from flext_meltano import m, p\n  |                              ^\n2 |\n3 | tap_config = m.Meltano.TapConfig.model_validate({\n  |\nhelp: Remove unused import: `flext_meltano.p`\n  |\n  - from flext_meltano import m, p\n1 + from flext_meltano import m\n2 |\n  |\n\nFound 1 error.\n[*] 1 fixable with `--fix`."
+    },
+    {
+      "file": "docs/configuration.md",
+      "issue_type": "python_codeblock",
+      "severity": "medium",
+      "message": "block #11: unused-import: [*] `flext_meltano.p` imported but unused\n --> docs/configuration.md#block11.py:1:30\n  |\n1 | from flext_meltano import m, p\n  |                              ^\n2 |\n3 | stream = m.Meltano.StreamDefinition.model_validate({\n  |\nhelp: Remove unused import: `flext_meltano.p`\n  |\n  - from flext_meltano import m, p\n1 + from flext_meltano import m\n2 |\n  |\n\nFound 1 error.\n[*] 1 fixable with `--fix`."
+    }
+  ]
+}

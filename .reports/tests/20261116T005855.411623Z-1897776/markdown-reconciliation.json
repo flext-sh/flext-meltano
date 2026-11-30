@@ -1,0 +1,726 @@
+{
+  "eligible": [],
+  "selected": [],
+  "deselected": [],
+  "diagnostics": {
+    "failed_count": 0,
+    "error_count": 1,
+    "warning_count": 0,
+    "skipped_count": 0,
+    "connectivity_skip_cases": [],
+    "collection_failed_count": 0,
+    "collection_skipped_count": 0,
+    "collection_failed_cases": [],
+    "collection_skip_cases": [],
+    "reported_node_ids": [
+      "tests/unit/test_api.py::TestsFlextMeltanoApi::test_discover_plugins_requires_active_project",
+      "tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[handlers]",
+      "tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[service-name]",
+      "tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[status]",
+      "tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[version]",
+      "tests/unit/test_api.py::TestsFlextMeltanoApi::test_public_facade_contract",
+      "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_dbt_help_option_succeeds_and_prints_dbt_help",
+      "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_plugin_info_without_plugin_type_reports_failure",
+      "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_plugin_install_is_unsupported_and_reports_failure",
+      "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_status_health_succeeds_with_status_key_in_payload",
+      "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_status_show_succeeds_with_ready_status_payload",
+      "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_unsupported_extractor_operation_reports_failure[tap]",
+      "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_unsupported_extractor_operation_reports_failure[target]",
+      "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_version_command_succeeds_and_prints_version_string",
+      "tests/unit/test_connection_profile_protocol.py::TestsFlextMeltanoDbtConnectionProfile::test_dbt_connection_profile_accepts_typed_serializable_model",
+      "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_enum_is_immutable",
+      "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[EXTRACTORS-extractors]",
+      "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[LOADERS-loaders]",
+      "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[ORCHESTRATORS-orchestrators]",
+      "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[TRANSFORMS-transforms]",
+      "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_members_are_unique",
+      "tests/unit/test_declarative_tap.py::TestsFlextMeltanoDeclarativeTap::test_discover_emits_catalog_with_declared_stream",
+      "tests/unit/test_declarative_tap.py::TestsFlextMeltanoDeclarativeTap::test_sync_emits_fetched_record",
+      "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_model_dump_json_round_trips_through_public_schema[case0]",
+      "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_model_dump_json_round_trips_through_public_schema[case1]",
+      "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_model_dump_json_round_trips_through_public_schema[case2]",
+      "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_negative_execution_time_is_rejected",
+      "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_public_fields_reflect_constructor_arguments[case0]",
+      "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_public_fields_reflect_constructor_arguments[case1]",
+      "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_public_fields_reflect_constructor_arguments[case2]",
+      "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_special_characters_survive_serialization",
+      "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_timestamp_is_populated_iso_string",
+      "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_cli_run_version_returns_successful_result",
+      "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_discovery_reads_real_project_plugins_without_resolving_parents",
+      "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_execute_meltano_command_normalizes_runtime_commands",
+      "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_execute_meltano_command_rejects_empty_command",
+      "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_executor_initialization",
+      "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_fetch_version_and_run_cli_surfaces",
+      "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_health_and_execute_surfaces",
+      "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_project_root_property_returns_path",
+      "tests/unit/test_library_runner.py::TestsFlextMeltanoLibraryRunner::test_run_dbt_transformation_succeeds"
+    ],
+    "phase_outcomes": [
+      {
+        "node_id": "tests/unit/test_api.py::TestsFlextMeltanoApi::test_discover_plugins_requires_active_project",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_api.py::TestsFlextMeltanoApi::test_discover_plugins_requires_active_project",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_api.py::TestsFlextMeltanoApi::test_discover_plugins_requires_active_project",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[handlers]",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[handlers]",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[handlers]",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[service-name]",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[service-name]",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[service-name]",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[status]",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[status]",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[status]",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[version]",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[version]",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_api.py::TestsFlextMeltanoApi::test_execute_returns_success_payload[version]",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_api.py::TestsFlextMeltanoApi::test_public_facade_contract",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_api.py::TestsFlextMeltanoApi::test_public_facade_contract",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_api.py::TestsFlextMeltanoApi::test_public_facade_contract",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_dbt_help_option_succeeds_and_prints_dbt_help",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_dbt_help_option_succeeds_and_prints_dbt_help",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_dbt_help_option_succeeds_and_prints_dbt_help",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_plugin_info_without_plugin_type_reports_failure",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_plugin_info_without_plugin_type_reports_failure",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_plugin_info_without_plugin_type_reports_failure",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_plugin_install_is_unsupported_and_reports_failure",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_plugin_install_is_unsupported_and_reports_failure",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_plugin_install_is_unsupported_and_reports_failure",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_status_health_succeeds_with_status_key_in_payload",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_status_health_succeeds_with_status_key_in_payload",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_status_health_succeeds_with_status_key_in_payload",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_status_show_succeeds_with_ready_status_payload",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_status_show_succeeds_with_ready_status_payload",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_status_show_succeeds_with_ready_status_payload",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_unsupported_extractor_operation_reports_failure[tap]",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_unsupported_extractor_operation_reports_failure[tap]",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_unsupported_extractor_operation_reports_failure[tap]",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_unsupported_extractor_operation_reports_failure[target]",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_unsupported_extractor_operation_reports_failure[target]",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_unsupported_extractor_operation_reports_failure[target]",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_version_command_succeeds_and_prints_version_string",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_version_command_succeeds_and_prints_version_string",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_cli_small_managers.py::TestsFlextMeltanoCliSmallManagers::test_version_command_succeeds_and_prints_version_string",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_connection_profile_protocol.py::TestsFlextMeltanoDbtConnectionProfile::test_dbt_connection_profile_accepts_typed_serializable_model",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_connection_profile_protocol.py::TestsFlextMeltanoDbtConnectionProfile::test_dbt_connection_profile_accepts_typed_serializable_model",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_connection_profile_protocol.py::TestsFlextMeltanoDbtConnectionProfile::test_dbt_connection_profile_accepts_typed_serializable_model",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_enum_is_immutable",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_enum_is_immutable",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_enum_is_immutable",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[EXTRACTORS-extractors]",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[EXTRACTORS-extractors]",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[EXTRACTORS-extractors]",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[LOADERS-loaders]",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[LOADERS-loaders]",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[LOADERS-loaders]",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[ORCHESTRATORS-orchestrators]",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[ORCHESTRATORS-orchestrators]",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[ORCHESTRATORS-orchestrators]",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[TRANSFORMS-transforms]",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[TRANSFORMS-transforms]",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[TRANSFORMS-transforms]",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_members_are_unique",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_members_are_unique",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_constants.py::TestsFlextMeltanoConstantsUnit::test_plugin_type_members_are_unique",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_declarative_tap.py::TestsFlextMeltanoDeclarativeTap::test_discover_emits_catalog_with_declared_stream",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_declarative_tap.py::TestsFlextMeltanoDeclarativeTap::test_discover_emits_catalog_with_declared_stream",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_declarative_tap.py::TestsFlextMeltanoDeclarativeTap::test_discover_emits_catalog_with_declared_stream",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_declarative_tap.py::TestsFlextMeltanoDeclarativeTap::test_sync_emits_fetched_record",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_declarative_tap.py::TestsFlextMeltanoDeclarativeTap::test_sync_emits_fetched_record",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_declarative_tap.py::TestsFlextMeltanoDeclarativeTap::test_sync_emits_fetched_record",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_model_dump_json_round_trips_through_public_schema[case0]",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_model_dump_json_round_trips_through_public_schema[case0]",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_model_dump_json_round_trips_through_public_schema[case0]",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_model_dump_json_round_trips_through_public_schema[case1]",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_model_dump_json_round_trips_through_public_schema[case1]",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_model_dump_json_round_trips_through_public_schema[case1]",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_model_dump_json_round_trips_through_public_schema[case2]",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_model_dump_json_round_trips_through_public_schema[case2]",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_model_dump_json_round_trips_through_public_schema[case2]",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_negative_execution_time_is_rejected",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_negative_execution_time_is_rejected",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_negative_execution_time_is_rejected",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_public_fields_reflect_constructor_arguments[case0]",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_public_fields_reflect_constructor_arguments[case0]",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_public_fields_reflect_constructor_arguments[case0]",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_public_fields_reflect_constructor_arguments[case1]",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_public_fields_reflect_constructor_arguments[case1]",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_public_fields_reflect_constructor_arguments[case1]",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_public_fields_reflect_constructor_arguments[case2]",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_public_fields_reflect_constructor_arguments[case2]",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_public_fields_reflect_constructor_arguments[case2]",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_special_characters_survive_serialization",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_special_characters_survive_serialization",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_special_characters_survive_serialization",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_timestamp_is_populated_iso_string",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_timestamp_is_populated_iso_string",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_execution_result.py::TestsFlextMeltanoExecutionResult::test_timestamp_is_populated_iso_string",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_cli_run_version_returns_successful_result",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_cli_run_version_returns_successful_result",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_cli_run_version_returns_successful_result",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_discovery_reads_real_project_plugins_without_resolving_parents",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_discovery_reads_real_project_plugins_without_resolving_parents",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_discovery_reads_real_project_plugins_without_resolving_parents",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_execute_meltano_command_normalizes_runtime_commands",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_execute_meltano_command_normalizes_runtime_commands",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_execute_meltano_command_normalizes_runtime_commands",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_execute_meltano_command_rejects_empty_command",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_execute_meltano_command_rejects_empty_command",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_execute_meltano_command_rejects_empty_command",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_executor_initialization",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_executor_initialization",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_executor_initialization",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_fetch_version_and_run_cli_surfaces",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_fetch_version_and_run_cli_surfaces",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_fetch_version_and_run_cli_surfaces",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_health_and_execute_surfaces",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_health_and_execute_surfaces",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_health_and_execute_surfaces",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_project_root_property_returns_path",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_project_root_property_returns_path",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_executors.py::TestsFlextMeltanoExecutors::test_project_root_property_returns_path",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/test_library_runner.py::TestsFlextMeltanoLibraryRunner::test_run_dbt_transformation_succeeds",
+        "phase": "setup",
+        "outcome": "failed"
+      },
+      {
+        "node_id": "tests/unit/test_library_runner.py::TestsFlextMeltanoLibraryRunner::test_run_dbt_transformation_succeeds",
+        "phase": "teardown",
+        "outcome": "passed"
+      }
+    ],
+    "markdown_attempts": [],
+    "markdown_items": [],
+    "failed_cases": [],
+    "error_traces": [
+      "=== ERROR: tests.unit.test_library_runner.TestsFlextMeltanoLibraryRunner::test_run_dbt_transformation_succeeds ===\nfailed on setup with \"sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) unable to open database file\n(Background on this error at: https://sqlalche.me/e/20/e3q8)\"\n../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:149: in __init__\n    self._dbapi_connection = engine.raw_connection()\n                             ^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:3335: in raw_connection\n    return self.pool.connect()\n           ^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:448: in connect\n    return _ConnectionFairy._checkout(self)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:1326: in _checkout\n    fairy = _ConnectionRecord.checkout(pool)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:712: in checkout\n    rec = pool._do_get()\n          ^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/pool/impl.py:307: in _do_get\n    return self._create_connection()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:389: in _create_connection\n    return _ConnectionRecord(self)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:674: in __init__\n    self.__connect()\n../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:921: in __connect\n    with util.safe_reraise():\n         ^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__\n    raise exc_value.with_traceback(exc_tb)\n../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:917: in __connect\n    self.dbapi_connection = connection = pool._invoke_creator(self)\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:667: in connect\n    return dialect.connect(*cargs_tup, **cparams)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py:642: in connect\n    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   sqlite3.OperationalError: unable to open database file\n\nThe above exception was the direct cause of the following exception:\ntests/unit/test_library_runner.py:39: in dbt_result\n    return meltano.run_dbt_transformation(models=[\"model1\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/flext_meltano/services/library_runner.py:55: in run_dbt_transformation\n    return executor.execute_dbt_command(c.Meltano.DbtCommand.RUN, models)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/flext_meltano/services/executor_base.py:327: in execute_dbt_command\n    return self.execute_meltano_command(\nsrc/flext_meltano/services/executor_base.py:302: in execute_meltano_command\n    return _run_execute_meltano_command()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/flext_meltano/services/executor_base.py:254: in _run_execute_meltano_command\n    command_result = cli.execute_external_command(\n../flext-cli/src/flext_cli/services/_cli/flextcliservicecli_part_04.py:60: in execute_external_command\n    return u.Cli.framework_execute_external(command, prog_name=prog_name, args=args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../flext-cli/src/flext_cli/_utilities/framework.py:524: in framework_execute_external\n    exit_result = command.main(\n../.venv/lib/python3.13/site-packages/meltano/cli/cli.py:52: in main\n    return super().main(*args, windows_expand_args=False, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/click/core.py:1552: in main\n    rv = self.invoke(ctx)\n         ^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/meltano/cli/utils.py:583: in invoke\n    super().invoke(ctx)  # type: ignore[misc]\n    ^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/click/core.py:2032: in invoke\n    return _process_result(sub_ctx.command.invoke(sub_ctx))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/meltano/cli/utils.py:661: in invoke\n    super().invoke(ctx)\n../.venv/lib/python3.13/site-packages/click/core.py:1415: in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/click/core.py:910: in invoke\n    return callback(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/click/decorators.py:34: in new_func\n    return f(get_current_context(), *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/meltano/cli/params.py:79: in decorate\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/meltano/cli/params.py:159: in decorate\n    engine, _ = project_engine(project, default=True)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/meltano/core/db.py:108: in project_engine\n    connect(\n../.venv/lib/python3.13/site-packages/meltano/core/db.py:147: in connect\n    return engine.connect()\n           ^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:3311: in connect\n    return self._connection_cls(self)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:151: in __init__\n    Connection._handle_dbapi_exception_noconnection(\n../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:2466: in _handle_dbapi_exception_noconnection\n    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e\n../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:149: in __init__\n    self._dbapi_connection = engine.raw_connection()\n                             ^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:3335: in raw_connection\n    return self.pool.connect()\n           ^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:448: in connect\n    return _ConnectionFairy._checkout(self)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:1326: in _checkout\n    fairy = _ConnectionRecord.checkout(pool)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:712: in checkout\n    rec = pool._do_get()\n          ^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/pool/impl.py:307: in _do_get\n    return self._create_connection()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:389: in _create_connection\n    return _ConnectionRecord(self)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:674: in __init__\n    self.__connect()\n../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:921: in __connect\n    with util.safe_reraise():\n         ^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__\n    raise exc_value.with_traceback(exc_tb)\n../.venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py:917: in __connect\n    self.dbapi_connection = connection = pool._invoke_creator(self)\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/engine/create.py:667: in connect\n    return dialect.connect(*cargs_tup, **cparams)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../.venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py:642: in connect\n    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) unable to open database file\nE   (Background on this error at: https://sqlalche.me/e/20/e3q8)"
+    ],
+    "warning_lines": [],
+    "skip_cases": [],
+    "slow_entries": [
+      "15.514000s | tests.unit.test_library_runner.TestsFlextMeltanoLibraryRunner::test_run_dbt_transformation_succeeds",
+      "0.236000s | tests.unit.test_cli_small_managers.TestsFlextMeltanoCliSmallManagers::test_unsupported_extractor_operation_reports_failure[tap]",
+      "0.182000s | tests.unit.test_api.TestsFlextMeltanoApi::test_discover_plugins_requires_active_project",
+      "0.133000s | tests.unit.test_cli_small_managers.TestsFlextMeltanoCliSmallManagers::test_version_command_succeeds_and_prints_version_string",
+      "0.121000s | tests.unit.test_executors.TestsFlextMeltanoExecutors::test_discovery_reads_real_project_plugins_without_resolving_parents",
+      "0.079000s | tests.unit.test_cli_small_managers.TestsFlextMeltanoCliSmallManagers::test_dbt_help_option_succeeds_and_prints_dbt_help",
+      "0.060000s | tests.unit.test_api.TestsFlextMeltanoApi::test_public_facade_contract",
+      "0.045000s | tests.unit.test_cli_small_managers.TestsFlextMeltanoCliSmallManagers::test_plugin_info_without_plugin_type_reports_failure",
+      "0.044000s | tests.unit.test_cli_small_managers.TestsFlextMeltanoCliSmallManagers::test_status_show_succeeds_with_ready_status_payload",
+      "0.043000s | tests.unit.test_cli_small_managers.TestsFlextMeltanoCliSmallManagers::test_status_health_succeeds_with_status_key_in_payload",
+      "0.041000s | tests.unit.test_declarative_tap.TestsFlextMeltanoDeclarativeTap::test_discover_emits_catalog_with_declared_stream",
+      "0.038000s | tests.unit.test_cli_small_managers.TestsFlextMeltanoCliSmallManagers::test_unsupported_extractor_operation_reports_failure[target]",
+      "0.037000s | tests.unit.test_cli_small_managers.TestsFlextMeltanoCliSmallManagers::test_plugin_install_is_unsupported_and_reports_failure",
+      "0.032000s | tests.unit.test_declarative_tap.TestsFlextMeltanoDeclarativeTap::test_sync_emits_fetched_record",
+      "0.022000s | tests.unit.test_api.TestsFlextMeltanoApi::test_execute_returns_success_payload[version]",
+      "0.020000s | tests.unit.test_executors.TestsFlextMeltanoExecutors::test_cli_run_version_returns_successful_result",
+      "0.019000s | tests.unit.test_executors.TestsFlextMeltanoExecutors::test_execute_meltano_command_normalizes_runtime_commands",
+      "0.017000s | tests.unit.test_constants.TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[TRANSFORMS-transforms]",
+      "0.016000s | tests.unit.test_connection_profile_protocol.TestsFlextMeltanoDbtConnectionProfile::test_dbt_connection_profile_accepts_typed_serializable_model",
+      "0.015000s | tests.unit.test_constants.TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[ORCHESTRATORS-orchestrators]",
+      "0.015000s | tests.unit.test_constants.TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[LOADERS-loaders]",
+      "0.015000s | tests.unit.test_constants.TestsFlextMeltanoConstantsUnit::test_plugin_type_member_exposes_expected_value[EXTRACTORS-extractors]",
+      "0.012000s | tests.unit.test_api.TestsFlextMeltanoApi::test_execute_returns_success_payload[service-name]",
+      "0.011000s | tests.unit.test_api.TestsFlextMeltanoApi::test_execute_returns_success_payload[status]",
+      "0.011000s | tests.unit.test_api.TestsFlextMeltanoApi::test_execute_returns_success_payload[handlers]",
+      "0.010000s | tests.unit.test_execution_result.TestsFlextMeltanoExecutionResult::test_public_fields_reflect_constructor_arguments[case0]",
+      "0.010000s | tests.unit.test_constants.TestsFlextMeltanoConstantsUnit::test_plugin_type_members_are_unique",
+      "0.010000s | tests.unit.test_constants.TestsFlextMeltanoConstantsUnit::test_plugin_type_enum_is_immutable",
+      "0.009000s | tests.unit.test_executors.TestsFlextMeltanoExecutors::test_health_and_execute_surfaces",
+      "0.009000s | tests.unit.test_executors.TestsFlextMeltanoExecutors::test_execute_meltano_command_rejects_empty_command",
+      "0.009000s | tests.unit.test_execution_result.TestsFlextMeltanoExecutionResult::test_negative_execution_time_is_rejected",
+      "0.009000s | tests.unit.test_execution_result.TestsFlextMeltanoExecutionResult::test_model_dump_json_round_trips_through_public_schema[case0]",
+      "0.008000s | tests.unit.test_executors.TestsFlextMeltanoExecutors::test_project_root_property_returns_path",
+      "0.008000s | tests.unit.test_executors.TestsFlextMeltanoExecutors::test_fetch_version_and_run_cli_surfaces",
+      "0.008000s | tests.unit.test_execution_result.TestsFlextMeltanoExecutionResult::test_public_fields_reflect_constructor_arguments[case2]",
+      "0.008000s | tests.unit.test_execution_result.TestsFlextMeltanoExecutionResult::test_public_fields_reflect_constructor_arguments[case1]",
+      "0.008000s | tests.unit.test_execution_result.TestsFlextMeltanoExecutionResult::test_model_dump_json_round_trips_through_public_schema[case2]",
+      "0.007000s | tests.unit.test_executors.TestsFlextMeltanoExecutors::test_executor_initialization",
+      "0.007000s | tests.unit.test_execution_result.TestsFlextMeltanoExecutionResult::test_timestamp_is_populated_iso_string",
+      "0.007000s | tests.unit.test_execution_result.TestsFlextMeltanoExecutionResult::test_special_characters_survive_serialization",
+      "0.007000s | tests.unit.test_execution_result.TestsFlextMeltanoExecutionResult::test_model_dump_json_round_trips_through_public_schema[case1]"
+    ]
+  },
+  "cache_hit": false,
+  "violations": [
+    "selected node IDs differ from executed node IDs"
+  ]
+}

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="2" tests="3" time="3.137" timestamp="2026-11-15T21:37:05.512363-03:00" hostname="tungs"><testcase classname="tests.integration.test_docker_integration.TestsFlextMeltanoDockerIntegration" name="test_postgres_service_endpoint_is_published" time="0.024"><properties><property name="flext_connectivity_prerequisite" value="External test endpoint is unreachable" /><property name="flext_connectivity_prerequisite_phase" value="setup" /><property name="flext_connectivity_prerequisite_capability" value="connectivity" /><property name="flext_connectivity_prerequisite_node" value="tests/integration/test_docker_integration.py::TestsFlextMeltanoDockerIntegration::test_postgres_service_endpoint_is_published" /></properties><skipped type="pytest.skip" message="External test endpoint is unreachable">/home/marlonsc/flext/flext-tests/src/flext_tests/_fixtures/connectivity.py:248: External test endpoint is unreachable</skipped></testcase><testcase classname="tests.integration.test_docker_integration.TestsFlextMeltanoDockerIntegration" name="test_redis_service_endpoint_is_published" time="0.009"><properties><property name="flext_connectivity_prerequisite" value="External test endpoint is unreachable" /><property name="flext_connectivity_prerequisite_phase" value="setup" /><property name="flext_connectivity_prerequisite_capability" value="connectivity" /><property name="flext_connectivity_prerequisite_node" value="tests/integration/test_docker_integration.py::TestsFlextMeltanoDockerIntegration::test_redis_service_endpoint_is_published" /></properties><skipped type="pytest.skip" message="External test endpoint is unreachable">/home/marlonsc/flext/flext-tests/src/flext_tests/_fixtures/connectivity.py:248: External test endpoint is unreachable</skipped></testcase><testcase classname="tests.integration.test_docker_integration.TestsFlextMeltanoDockerIntegration" name="test_meltano_service_endpoint_has_valid_port" time="2.005"><error message="failed on setup with &quot;Failed: Timeout (&gt;2.0s) from pytest-timeout.&quot;">../.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:925: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+tests/unit/fixtures.py:221: in docker_services
+    result = docker_manager.execute()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+../flext-tests/src/flext_tests/docker.py:414: in execute
+    return self._ensure_present(target, initializer, environment).flat_map(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../flext-tests/src/flext_tests/docker.py:442: in _ensure_present
+    fetched = self._create_selected(target, initializer, environment)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../flext-tests/src/flext_tests/docker.py:473: in _create_selected
+    created = u.Tests.docker_compose_up(target, env_files)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../flext-tests/src/flext_tests/_utilities/docker_client.py:200: in docker_compose_up
+    client.compose.up(
+../.venv/lib/python3.13/site-packages/python_on_whales/components/compose/cli_wrapper.py:1110: in up
+    run(full_cmd, capture_stdout=quiet, capture_stderr=quiet)
+../.venv/lib/python3.13/site-packages/python_on_whales/utils.py:187: in run
+    completed_process = subprocess.run(
+../../.local/share/mise/installs/python/3.13.17/lib/python3.13/subprocess.py:557: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.local/share/mise/installs/python/3.13.17/lib/python3.13/subprocess.py:1223: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.local/share/mise/installs/python/3.13.17/lib/python3.13/subprocess.py:2155: in _communicate
+    ready = selector.select(timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+../../.local/share/mise/installs/python/3.13.17/lib/python3.13/selectors.py:398: in select
+    fd_event_list = self._selector.poll(timeout)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: Timeout (&gt;2.0s) from pytest-timeout.</error></testcase></testsuite></testsuites>
