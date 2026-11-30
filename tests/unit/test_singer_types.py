@@ -1,8 +1,9 @@
 """FLEXT Meltano Singer Types Tests - behavioral contract of the type namespace.
 
 Asserts the OBSERVABLE public contract of the Meltano Singer typing surface
-exposed through ``t`` (``TestsFlextMeltanoTypes``): the exposed ``t.Meltano``
-type aliases, their resolved values, and stable/idempotent access.
+exposed through ``t`` (``TestsFlextMeltanoTypes``): production aliases on
+``t.Meltano``, test-only aliases on ``t.Tests``, their resolved values, and
+stable/idempotent access.
 No private access, no mocks, no I/O.
 
 Copyright (c) 2026 FLEXT Team. All rights reserved.
@@ -36,9 +37,11 @@ class TestsFlextMeltanoTypesSinger:
         tm.that(not hasattr(t.Meltano, "SingerArrayType"), truth=True)
 
     @staticmethod
-    def test_meltano_namespace_exposes_tests_subnamespace() -> None:
-        """Meltano namespace exposes the nested Tests type namespace."""
-        tm.that(hasattr(t.Meltano, "Tests"), truth=True)
+    def test_facade_exposes_tests_namespace_alongside_meltano() -> None:
+        """Test aliases live on t.Tests without nesting under t.Meltano."""
+        tm.that(hasattr(t.Tests, "ComponentCase"), truth=True)
+        tm.that(hasattr(t.Tests, "ProjectEnv"), truth=True)
+        tm.that(hasattr(t.Meltano, "Tests"), truth=False)
 
     @staticmethod
     @c.Tests.MARK.parametrize("alias_name", [n for n, _ in _MELTANO_TYPE_ALIASES])
