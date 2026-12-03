@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """FLEXT pipeline models.
 
 Provides Pydantic models for data pipeline operations.
