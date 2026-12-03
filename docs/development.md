@@ -71,7 +71,8 @@ source ../.venv/bin/activate
 make setup
 
 # Verify setup
-make lint type-check test
+make lints
+make tests
 ```
 
 ---
@@ -82,10 +83,9 @@ make lint type-check test
 
 ```bash
 # Pre-commit checks (must pass)
-make fix        # Repair findings
-make fmt        # Format sources and docs
-make check      # Complete validation pipeline
-make test       # Test suite execution
+make lints       # Fast read-only lint, format and type check between edits
+make check       # Converge generation, repair and formatting, then validate (once)
+make tests       # Incremental test suite
 ```
 
 ### **Code Standards**
@@ -155,7 +155,7 @@ tests/
 
 ```bash
 # All tests
-make test
+make tests
 
 # Specific categories
 pytest tests/unit/ -v
@@ -172,19 +172,18 @@ pytest --cov=src --cov-report=html
 ### **Common Issues**
 
 - **Import Errors**: Ensure PYTHONPATH includes src directory
-- **Type Errors**: Run `make type-check` for detailed MyPy output
+- **Type Errors**: Run `make lints` for the Pyrefly type report
 - **Test Failures**: Check test isolation and fixture setup
 
 ### **Development Tools**
 
 ```bash
-# Format code
-make format
+# Fast read-only lint, format and type check
+make lints
 
-# Quick checks
-make l # lint
-make t # test
-make c # type-check
+# Converge and validate once, then run the incremental tests
+make check
+make tests
 ```
 
 ---
