@@ -71,7 +71,8 @@ source ../.venv/bin/activate
 make setup
 
 # Verify setup
-make lint type-check test
+make lints
+make tests
 ```
 
 ---
@@ -82,10 +83,9 @@ make lint type-check test
 
 ```bash
 # Pre-commit checks (must pass)
-make fix        # Repair findings
-make fmt        # Format sources and docs
-make check      # Complete validation pipeline
-make test       # Test suite execution
+make lints       # Fast read-only lint, format and type check between edits
+make check       # Converge generation, repair and formatting, then validate (once)
+make tests       # Incremental test suite
 ```
 
 ### **Code Standards**
@@ -155,7 +155,7 @@ tests/
 
 ```bash
 # All tests
-make test
+make tests
 
 # Specific categories
 pytest tests/unit/ -v

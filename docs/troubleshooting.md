@@ -110,7 +110,7 @@ def process_data(data: dict) -> p.Result[Optional[p.Dict]]:
 
 ```bash
 # Run the workspace test lifecycle from its root
-make test
+make tests
 ```
 
 **Solution**: Common test issues
@@ -129,8 +129,8 @@ make test
 
 ```bash
 # Reconcile declared dependency floors and regenerate consumers
-make deps
-make gen
+make upg
+make check
 ```
 
 ### **Virtual Environment Issues**
@@ -158,7 +158,7 @@ cd flext-meltano
 
 ```bash
 # Run tests using the configured coverage policy
-make test
+make tests
 
 # View HTML report
 open htmlcov/index.html
@@ -176,7 +176,7 @@ open htmlcov/index.html
 
 ```bash
 # Run the complete suite with the configured test-selection policy
-make test
+make tests
 ```
 
 ---
@@ -188,11 +188,7 @@ make test
 **Problem**: Ruff linting failures
 
 ```bash
-# Fix auto-fixable issues
-make fix
-make fmt
-
-# Check remaining issues
+# Repair, format and validate (converges in one run)
 make check
 ```
 
