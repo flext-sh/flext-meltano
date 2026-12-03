@@ -172,19 +172,18 @@ pytest --cov=src --cov-report=html
 ### **Common Issues**
 
 - **Import Errors**: Ensure PYTHONPATH includes src directory
-- **Type Errors**: Run `make type-check` for detailed MyPy output
+- **Type Errors**: Run `make lints` for the Pyrefly type report
 - **Test Failures**: Check test isolation and fixture setup
 
 ### **Development Tools**
 
 ```bash
-# Format code
-make format
+# Fast read-only lint, format and type check
+make lints
 
-# Quick checks
-make l # lint
-make t # test
-make c # type-check
+# Converge and validate once, then run the incremental tests
+make check
+make tests
 ```
 
 ---

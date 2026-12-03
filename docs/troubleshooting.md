@@ -128,8 +128,9 @@ make tests
 **Problem**: Dependency version conflicts
 
 ```bash
-# Reconcile declared dependency floors and regenerate consumers
+# Resolve and publish dependency updates and locks, install them, then converge and validate
 make upg
+make setup
 make check
 ```
 
