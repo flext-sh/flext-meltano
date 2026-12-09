@@ -1,5 +1,8 @@
 # Triagem SonarCloud — flext-sh/flext-meltano
 
+<!-- Revision 2026-12-08.1; Marlon Costa <marlon.costa@datacosmos.com.br>;
+Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Resumo](#resumo)
@@ -409,7 +412,7 @@ padrão.
 **Local**: `src/flext_meltano/_models/singer_sdk.py:31` · **Effort**: 2min
 
 > Rename this field "SingerTapBase" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        27      the canonical m.Meltano.Singer* namespace. Consumers subclass these
@@ -430,7 +433,7 @@ padrão.
 **Local**: `src/flext_meltano/_models/singer_sdk.py:32` · **Effort**: 2min
 
 > Rename this field "SingerSinkBase" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        28      instead of importing singer_sdk directly.
@@ -451,7 +454,7 @@ padrão.
 **Local**: `src/flext_meltano/_models/singer_sdk.py:33` · **Effort**: 2min
 
 > Rename this field "SingerStreamBase" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        29      """
@@ -472,7 +475,7 @@ padrão.
 **Local**: `src/flext_meltano/_models/singer_sdk.py:34` · **Effort**: 2min
 
 > Rename this field "SingerTargetBase" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        30
@@ -493,7 +496,7 @@ padrão.
 **Local**: `src/flext_meltano/_models/singer_sdk.py:35` · **Effort**: 2min
 
 > Rename this field "SingerContext" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        31      SingerTapBase = Tap
@@ -513,7 +516,7 @@ padrão.
 
 **Local**: `src/flext_meltano/_models/singer_sdk.py:36` · **Effort**: 2min
 
-> Rename this field "SingerRecord" to match the regular expression ^[\_a-z][_a-z0-9]\*$.
+> Rename this field "SingerRecord" to match the regular expression `^[_a-z][_a-z0-9]*$`.
 
 ```text
        32      SingerSinkBase = Sink
@@ -534,7 +537,7 @@ padrão.
 **Local**: `src/flext_meltano/_models/singer_sdk.py:37` · **Effort**: 2min
 
 > Rename this field "SingerArrayType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        33      SingerStreamBase = Stream
@@ -555,7 +558,7 @@ padrão.
 **Local**: `src/flext_meltano/_models/singer_sdk.py:38` · **Effort**: 2min
 
 > Rename this field "SingerBooleanType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        34      SingerTargetBase = Target
@@ -576,7 +579,7 @@ padrão.
 **Local**: `src/flext_meltano/_models/singer_sdk.py:39` · **Effort**: 2min
 
 > Rename this field "SingerCustomType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        35      SingerContext = Context
@@ -597,7 +600,7 @@ padrão.
 **Local**: `src/flext_meltano/_models/singer_sdk.py:40` · **Effort**: 2min
 
 > Rename this field "SingerDateTimeType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        36      SingerRecord = Record
@@ -618,7 +621,7 @@ padrão.
 **Local**: `src/flext_meltano/_models/singer_sdk.py:41` · **Effort**: 2min
 
 > Rename this field "SingerDateType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        37      SingerArrayType = singer_sdk_typing.ArrayType
@@ -639,7 +642,7 @@ padrão.
 **Local**: `src/flext_meltano/_models/singer_sdk.py:42` · **Effort**: 2min
 
 > Rename this field "SingerDurationType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        38      SingerBooleanType = singer_sdk_typing.BooleanType
@@ -660,7 +663,7 @@ padrão.
 **Local**: `src/flext_meltano/_models/singer_sdk.py:43` · **Effort**: 2min
 
 > Rename this field "SingerIntegerType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        39      SingerCustomType = singer_sdk_typing.CustomType
@@ -681,7 +684,7 @@ padrão.
 **Local**: `src/flext_meltano/_models/singer_sdk.py:44` · **Effort**: 2min
 
 > Rename this field "SingerNumberType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        40      SingerDateTimeType = singer_sdk_typing.DateTimeType
@@ -702,7 +705,7 @@ padrão.
 **Local**: `src/flext_meltano/_models/singer_sdk.py:45` · **Effort**: 2min
 
 > Rename this field "SingerObjectType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        41      SingerDateType = singer_sdk_typing.DateType
@@ -723,7 +726,7 @@ padrão.
 **Local**: `src/flext_meltano/_models/singer_sdk.py:46` · **Effort**: 2min
 
 > Rename this field "SingerPropertiesList" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        42      SingerDurationType = singer_sdk_typing.DurationType
@@ -743,7 +746,7 @@ padrão.
 **Local**: `src/flext_meltano/_models/singer_sdk.py:47` · **Effort**: 2min
 
 > Rename this field "SingerProperty" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        43      SingerIntegerType = singer_sdk_typing.IntegerType
@@ -762,7 +765,7 @@ padrão.
 **Local**: `src/flext_meltano/_models/singer_sdk.py:48` · **Effort**: 2min
 
 > Rename this field "SingerStringType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        44      SingerNumberType = singer_sdk_typing.NumberType
@@ -780,7 +783,7 @@ padrão.
 **Local**: `src/flext_meltano/_models/singer_sdk.py:49` · **Effort**: 2min
 
 > Rename this field "SingerTimeType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        45      SingerObjectType = singer_sdk_typing.ObjectType
@@ -797,7 +800,7 @@ padrão.
 **Local**: `src/flext_meltano/_models/sources.py:17` · **Effort**: 2min
 
 > Rename this field "StreamDefinition" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        13
@@ -818,7 +821,7 @@ padrão.
 **Local**: `src/flext_meltano/_protocols/singer.py:210` · **Effort**: 2min
 
 > Rename this field "SingerTapSdkBackend" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
       206          def sync_all(self) -> None:
@@ -839,7 +842,7 @@ padrão.
 **Local**: `src/flext_meltano/_protocols/singer.py:211` · **Effort**: 2min
 
 > Rename this field "SingerTapSettingsBackend" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
       207              """Execute sync for all selected streams."""
@@ -859,7 +862,7 @@ padrão.
 
 **Local**: `src/flext_meltano/_typings/base.py:32` · **Effort**: 2min
 
-> Rename this field "PluginType" to match the regular expression ^[\_a-z][_a-z0-9]\*$.
+> Rename this field "PluginType" to match the regular expression `^[_a-z][_a-z0-9]*$`.
 
 ```text
        28      )
@@ -880,7 +883,7 @@ padrão.
 **Local**: `src/flext_meltano/_typings/singer.py:23` · **Effort**: 2min
 
 > Rename this field "SingerReplicationMethod" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        19      External library wrappers (singer_sdk.typing) are kept to prevent
@@ -901,7 +904,7 @@ padrão.
 **Local**: `src/flext_meltano/_typings/singer.py:26` · **Effort**: 2min
 
 > Rename this field "SingerArrayType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        22
@@ -922,7 +925,7 @@ padrão.
 **Local**: `src/flext_meltano/_typings/singer.py:27` · **Effort**: 2min
 
 > Rename this field "SingerBooleanType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        23      SingerReplicationMethod = c.Meltano.SingerReplicationMethod
@@ -943,7 +946,7 @@ padrão.
 **Local**: `src/flext_meltano/_typings/singer.py:28` · **Effort**: 2min
 
 > Rename this field "SingerCustomType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        24
@@ -964,7 +967,7 @@ padrão.
 **Local**: `src/flext_meltano/_typings/singer.py:29` · **Effort**: 2min
 
 > Rename this field "SingerDateTimeType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        25      # Singer SDK typing wrappers — prevents direct ``singer_sdk.typing`` imports
@@ -985,7 +988,7 @@ padrão.
 **Local**: `src/flext_meltano/_typings/singer.py:30` · **Effort**: 2min
 
 > Rename this field "SingerDateType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        26      SingerArrayType = singer_sdk_typing.ArrayType
@@ -1006,7 +1009,7 @@ padrão.
 **Local**: `src/flext_meltano/_typings/singer.py:31` · **Effort**: 2min
 
 > Rename this field "SingerDurationType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        27      SingerBooleanType = singer_sdk_typing.BooleanType
@@ -1027,7 +1030,7 @@ padrão.
 **Local**: `src/flext_meltano/_typings/singer.py:32` · **Effort**: 2min
 
 > Rename this field "SingerIntegerType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        28      SingerCustomType = singer_sdk_typing.CustomType
@@ -1048,7 +1051,7 @@ padrão.
 **Local**: `src/flext_meltano/_typings/singer.py:33` · **Effort**: 2min
 
 > Rename this field "SingerNumberType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        29      SingerDateTimeType = singer_sdk_typing.DateTimeType
@@ -1068,7 +1071,7 @@ padrão.
 **Local**: `src/flext_meltano/_typings/singer.py:34` · **Effort**: 2min
 
 > Rename this field "SingerObjectType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        30      SingerDateType = singer_sdk_typing.DateType
@@ -1087,7 +1090,7 @@ padrão.
 **Local**: `src/flext_meltano/_typings/singer.py:35` · **Effort**: 2min
 
 > Rename this field "SingerPropertiesList" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        31      SingerDurationType = singer_sdk_typing.DurationType
@@ -1105,7 +1108,7 @@ padrão.
 **Local**: `src/flext_meltano/_typings/singer.py:36` · **Effort**: 2min
 
 > Rename this field "SingerTimeType" to match the regular expression
-> ^[\_a-z][_a-z0-9]\*$.
+> `^[_a-z][_a-z0-9]*$`.
 
 ```text
        32      SingerIntegerType = singer_sdk_typing.IntegerType
