@@ -15,7 +15,7 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING, Annotated, ClassVar
 
 from flext_cli import c
-from flext_core import FlextSettings, m
+from flext_core import FlextSettings, m, SettingsConfigDict
 
 
 class FlextMeltanoSettings(FlextSettings):
@@ -41,7 +41,7 @@ class FlextMeltanoSettings(FlextSettings):
     # Why: pydantic_settings is owned by flext-core; route SettingsConfigDict
     # through the m facade instead of importing the third-party package
     # directly (ENFORCE-070).
-    model_config = m.SettingsConfigDict(
+    model_config = SettingsConfigDict(
         env_prefix="FLEXT_MELTANO_",
         env_nested_delimiter="__",
         extra="ignore",
