@@ -15,7 +15,8 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING, Annotated, ClassVar
 
 from flext_cli import c
-from flext_core import u, FlextSettings, m
+from flext_core import FlextSettings, m
+from pydantic_settings import SettingsConfigDict
 
 
 class FlextMeltanoSettings(FlextSettings):
