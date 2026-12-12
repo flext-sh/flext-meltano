@@ -96,6 +96,8 @@ drivers over these bases (ADR-006):
 - `FlextMeltanoTapServiceBase` — implement `create_tap_instance()`; the base
   provides `cli_main()` and `build_declarative_tap(spec, fetcher)`, which turns
   an `m.Meltano.TapSpec` plus a `p.Meltano.RecordFetcher` into a real Singer tap.
+  Pass `package_name` when the tap alias differs from the installed distribution.
+  Singer uses that distribution to report the version in `--about` and `--version`.
 - `FlextMeltanoTargetServiceBase` — declare `sink_factory:
   ClassVar[p.Meltano.SinkFactory]` bound to the member's stateless
   `u.<Namespace>.create_sink` (no method in `api.py`); the base drains

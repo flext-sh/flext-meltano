@@ -11,7 +11,7 @@ import io
 import signal
 from pathlib import Path
 
-from flext_meltano import services
+from flext_meltano import FlextMeltanoTapServiceBase, __title__, __version__, services
 from tests import m, p, r, t, tm, u
 
 
@@ -102,6 +102,22 @@ class TestsFlextMeltanoDeclarativeTap:
         tm.that(stream["tap_stream_id"], eq="users")
         tm.that(stream["key_properties"], eq=["dn"])
         tm.that(stream["replication_key"], eq="updated_at")
+
+    def test_about_reports_the_installed_distribution_version(self) -> None:
+        """Resolve the version by package name while retaining the tap alias."""
+        instance = FlextMeltanoTapServiceBase.build_declarative_tap(
+            self._spec(),
+            self._Fetcher(),
+            package_name=__title__,
+        )
+        buffer = io.StringIO()
+        with contextlib.redirect_stdout(buffer):
+            exit_code = instance.run_cli(["--about", "--format", "json"], "tap-sample")
+
+        metadata = u.json_dict_adapter().validate_json(buffer.getvalue())
+        tm.that(exit_code, eq=0)
+        tm.that(metadata["name"], eq="tap-sample")
+        tm.that(metadata["version"], eq=__version__)
 
     def test_sync_emits_fetched_record(self, tmp_path: Path) -> None:
         """A flat ``--config`` run emits the fetcher's validated Singer record."""

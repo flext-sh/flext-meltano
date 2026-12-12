@@ -101,19 +101,26 @@ class FlextMeltanoTapServiceBase(FlextMeltanoServiceBase, ABC):
     def build_declarative_tap(
         spec: p.Meltano.TapSpec,
         fetcher: p.Meltano.RecordFetcher,
+        *,
+        package_name: str | None = None,
     ) -> p.Meltano.SingerTapInstance:
         """Build a flat-CLI Singer tap from declarative specs (no singer_sdk here).
 
         Declarative consumer taps override ``create_tap_instance`` with a single
         call to this helper, passing their ``m.Meltano.TapSpec`` and a
         ``p.Meltano.RecordFetcher``. ``flext-meltano`` owns every ``singer_sdk``
-        detail behind ``FlextMeltanoDeclarativeTap``.
+        detail behind ``FlextMeltanoDeclarativeTap``. Supply ``package_name``
+        when the installed distribution has a different name than the tap.
 
         Returns:
             The resulting ``p.Meltano.SingerTapInstance``.
 
         """
-        return FlextMeltanoDeclarativeTap.build(spec, fetcher)
+        return FlextMeltanoDeclarativeTap.build(
+            spec,
+            fetcher,
+            package_name=package_name,
+        )
 
     @override
     def execute(self) -> p.Result[t.JsonMapping]:
