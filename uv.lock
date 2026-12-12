@@ -465,7 +465,7 @@ wheels = [
 [[package]]
 name = "flext-cli"
 version = "0.12.1"
-source = { git = "https://github.com/flext-sh/flext-cli.git?rev=0.12.0-dev#3d3a47d384a734b5efc86d196b8365dc90aa6b8a" }
+source = { git = "https://github.com/flext-sh/flext-cli.git?rev=0.12.0-dev#59178385266baf95a8f1a24d4ffd4d93080d960f" }
 dependencies = [
     { name = "click" },
     { name = "defusedxml" },
@@ -488,7 +488,7 @@ dependencies = [
 [[package]]
 name = "flext-core"
 version = "0.12.1"
-source = { git = "https://github.com/flext-sh/flext-core.git?rev=0.12.0-dev#e4a02ee8f5c28793ef2e1610129b621a4c3d4318" }
+source = { git = "https://github.com/flext-sh/flext-core.git?rev=0.12.0-dev#a140686a41e57e537fffb5d65f1e0eb872fd2ec9" }
 dependencies = [
     { name = "annotated-types" },
     { name = "packaging" },
