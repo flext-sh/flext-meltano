@@ -116,7 +116,11 @@ class FlextMeltanoTapServiceBase(FlextMeltanoServiceBase, ABC):
             The resulting ``p.Meltano.SingerTapInstance``.
 
         """
-        return FlextMeltanoDeclarativeTap.build(spec, fetcher, package_name=package_name)
+        return FlextMeltanoDeclarativeTap.build(
+            spec,
+            fetcher,
+            package_name=package_name,
+        )
 
     @override
     def execute(self) -> p.Result[t.JsonMapping]:
