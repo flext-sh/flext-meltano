@@ -6,7 +6,9 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from tests import m, p, tm
+from typing import override
+
+from tests import FlextMeltanoDbtServiceBase, m, p, t, tm
 
 
 class TestsFlextMeltanoDbtConnectionProfile:
@@ -41,3 +43,35 @@ class TestsFlextMeltanoDbtConnectionProfile:
         accepted = TestsFlextMeltanoDbtConnectionProfile._accept_profile(profile)
 
         tm.that(accepted.model_dump(), eq={"type": "test", "project": "dbt-test"})
+
+    class DbtServiceFixture(FlextMeltanoDbtServiceBase):
+        """A concrete dbt consumer with a typed profile."""
+
+        @property
+        @override
+        def connection_profile(self) -> p.Meltano.DbtConnectionProfile:
+            """Return the fixture profile.
+
+            Returns:
+                The declared dbt connection profile.
+
+            """
+            return TestsFlextMeltanoDbtConnectionProfile.ProfileModelFixture(
+                type="test",
+                project="dbt-test",
+            )
+
+    @staticmethod
+    def test_dbt_cli_help_prints_usage_and_succeeds(
+        capsys: t.Tests.CaptureFixture[str],
+    ) -> None:
+        """The consumer console documents its commands without running dbt."""
+        service = TestsFlextMeltanoDbtConnectionProfile.DbtServiceFixture()
+        for args in ([], ["-h"], ["--help"]):
+            tm.that(service.cli_main(args), eq=0)
+            captured = capsys.readouterr()
+            tm.that(
+                captured.out,
+                eq="Usage: dbt {run,test,compile,docs} [models ...]\n",
+            )
+            tm.that(captured.err, eq="")
