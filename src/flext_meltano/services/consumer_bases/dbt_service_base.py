@@ -14,7 +14,7 @@ from abc import ABC, abstractmethod
 from collections.abc import Sequence
 from typing import Annotated, override
 
-from flext_meltano import FlextMeltanoServiceBase, c, m, p, r, t
+from flext_meltano import FlextMeltanoServiceBase, c, m, p, r, t, u
 from flext_meltano.services import FlextMeltanoExecutor
 
 
@@ -115,9 +115,15 @@ class FlextMeltanoDbtServiceBase(FlextMeltanoServiceBase, ABC):
 
         """
         try:
-            command_args = list(args) if args else sys.argv[1:]
-            if not command_args:
-                self.logger.info("dbt CLI: no arguments, showing help")
+            command_args = sys.argv[1:] if args is None else list(args)
+            if not command_args or command_args[0] in {
+                c.Meltano.CMD_HELP_OPTION,
+                c.Meltano.CMD_SHORT_HELP_OPTION,
+            }:
+                u.Cli.emit_raw(
+                    f"Usage: {self.dbt_project_name} "
+                    "{run,test,compile,docs} [models ...]\n"
+                )
                 return 0
             subcommand = command_args[0]
             result = self._dispatch_dbt_subcommand(subcommand, command_args[1:])
