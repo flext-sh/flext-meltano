@@ -66,8 +66,14 @@ class FlextMeltanoDeclarativeTap:
         cls,
         spec: p.Meltano.TapSpec,
         fetcher: p.Meltano.RecordFetcher,
+        *,
+        package_name: str | None = None,
     ) -> p.Meltano.SingerTapInstance:
-        """Return a Singer tap instance driven by ``spec`` and ``fetcher``."""
+        """Return a Singer tap instance driven by ``spec`` and ``fetcher``.
+
+        Singer resolves distribution metadata from ``package_name`` and
+        defaults to the tap name when the distribution shares its name.
+        """
         stream_specs = tuple(spec.streams)
 
         class _DeclarativeStream(Stream):
@@ -143,6 +149,7 @@ class FlextMeltanoDeclarativeTap:
                 ]
 
         _DeclarativeTap.name = spec.tap_name
+        _DeclarativeTap.package_name = package_name
         _DeclarativeTap.config_jsonschema = dict(spec.config_jsonschema)
         return cls.Instance(_DeclarativeTap)
 
