@@ -18,6 +18,7 @@ sourced from code and docstrings.
 - [Getting started](getting-started.md)
 - [Implementation_status](implementation_status.md)
 - [Integration](integration.md)
+- [Lazy adapter pattern](lazy-adapter-pattern.md)
 - [Maintenance guide](maintenance-guide.md)
 - [Maintenance quickstart](maintenance-quickstart.md)
 - [Make commands](make-commands.md)

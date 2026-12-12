@@ -21,6 +21,7 @@ dependencies = [
   "flext-cli @ git+https://github.com/flext-sh/flext-cli.git@0.12.0-dev",
   "flext-core @ git+https://github.com/flext-sh/flext-core.git@0.12.0-dev",
   "meltano>=4.4.1",
+  "pydantic-settings",
   "singer-sdk>=0.54.8",
 ]
 description = "FLEXT Meltano - Enterprise Data Integration Platform"
@@ -83,7 +84,6 @@ dev = [
   "pytest-markdown-docs",
   "pytest-randomly>=4.1.0",
   "pytest-reportlog",
-  "pytest-testmon>=2.2.0",
   "pytest-timeout",
   "pytest-xdist",
   "platformdirs>=4.12.0",
@@ -106,6 +106,7 @@ dev = [
   "yamlfix>=1.19.1",
   "flext-infra @ git+https://github.com/flext-sh/flext-infra.git@0.12.0-dev",
   "flext-tests @ git+https://github.com/flext-sh/flext-tests.git@0.12.0-dev",
+  "pytest-testmon>=2.2.0",
   "psycopg2-binary",
   "redis",
   "types-cachetools>=7.0.0.20260713",

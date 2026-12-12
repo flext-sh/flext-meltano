@@ -18,14 +18,13 @@
   Python Modules, Typing :: Typed
 - Project class: `domain`
 - Keywords: `data-integration`, `enterprise`, `etl`, `flext`, `meltano`, `typed`
-- Main facades: `FlextMeltano`, `FlextMeltanoAbstractions`, `FlextMeltanoCli`,
-  `FlextMeltanoConfig`, `FlextMeltanoConstants`, `FlextMeltanoDbtServiceBase`,
-  `FlextMeltanoLibraryRunner`, `FlextMeltanoModels` (+11 more)
-- Alias exports: `c`, `d`, `e`, `h`, `m`, `p`, `r`, `s`, `t`, `u`, `x`
-- Public symbol exports: `FlextMeltano`, `FlextMeltanoAbstractions`, `FlextMeltanoCli`,
-  `FlextMeltanoConfig`, `FlextMeltanoConstants`, `FlextMeltanoDbtServiceBase`,
-  `FlextMeltanoLibraryRunner`, `FlextMeltanoModels`, `FlextMeltanoPipelineManager`,
-  `FlextMeltanoProtocols` (+13 more)
+- Main facades: `FlextMeltanoVersion`, `FlextMeltanoConfig`, `FlextMeltanoSettings`,
+  `FlextMeltano`, `FlextMeltanoServiceBase`, `FlextMeltanoCli`, `FlextMeltanoConstants`,
+  `FlextMeltanoModels` (+11 more)
+- Alias exports: `s`, `c`, `m`, `p`, `t`, `u`, `d`, `e`, `h`, `r`, `x`
+- Public symbol exports: `FlextMeltanoVersion`, `FlextMeltanoConfig`, `config`,
+  `FlextMeltanoSettings`, `settings`, `FlextMeltano`, `meltano`,
+  `FlextMeltanoServiceBase`, `FlextMeltanoCli`, `main` (+13 more)
 - Exported module shortcuts: *none*
 - Generated module pages: `10`
 

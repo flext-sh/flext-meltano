@@ -41,52 +41,132 @@ class FlextMeltanoCli:
         return cli.execute_app(self._app, prog_name=self.app_name, args=args)
 
     def _register_commands(self) -> None:
-        self._register_version_command()
-        self._register_status_commands()
-        self._register_tap_command()
-        self._register_target_command()
-        self._register_dbt_command()
-        self._register_plugin_commands()
-        self._register_pipeline_commands()
-
-    def _register_version_command(self) -> None:
-        cli.register_result_command(
+        cli.register_result_routes(
             self._app,
-            route=m.Cli.ResultCommandRoute(
-                name=c.Meltano.CliCommand.VERSION,
-                help_text="Show the FLEXT Meltano version",
-                model_cls=m.Meltano.VersionInput,
-                handler=self._handle_version,
+            (
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.CliCommand.VERSION,
+                    help_text="Show the FLEXT Meltano version",
+                    model_cls=m.Meltano.VersionInput,
+                    handler=self._handle_version,
+                ),
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.CliCommand.TAP,
+                    help_text="Tap operations",
+                    model_cls=m.Meltano.TapInput,
+                    handler=self._handle_tap,
+                ),
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.CliCommand.TARGET,
+                    help_text="Target operations",
+                    model_cls=m.Meltano.TargetInput,
+                    handler=self._handle_target,
+                ),
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.CliCommand.DBT,
+                    help_text="Run DBT subcommands",
+                    model_cls=m.Meltano.DbtInput,
+                    handler=self._handle_dbt,
+                ),
             ),
         )
+        self._register_group(
+            c.Meltano.CliCommand.STATUS,
+            "Meltano status operations",
+            (
+                m.Cli.ResultCommandRoute(
+                    name="show",
+                    help_text="Show Meltano runtime status",
+                    model_cls=m.Meltano.StatusShowInput,
+                    handler=self._handle_status_show,
+                ),
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.ExecutorCommand.HEALTH,
+                    help_text="Check Meltano service health",
+                    model_cls=m.Meltano.StatusHealthInput,
+                    handler=self._handle_status_health,
+                ),
+            ),
+        )
+        self._register_group(
+            c.Meltano.CliCommand.PLUGIN,
+            "Meltano plugin operations",
+            (
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.ExecutorCommand.LIST,
+                    help_text="List discovered plugins",
+                    model_cls=m.Meltano.PluginListInput,
+                    handler=self._handle_plugin_list,
+                ),
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.ExecutorCommand.INFO,
+                    help_text="Fetch information about a plugin",
+                    model_cls=m.Meltano.PluginInfoInput,
+                    handler=self._handle_plugin_info,
+                ),
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.ExecutorCommand.INSTALL,
+                    help_text="Install a plugin",
+                    model_cls=m.Meltano.PluginInstallInput,
+                    handler=self._handle_plugin_install,
+                ),
+            ),
+        )
+        self._register_group(
+            c.Meltano.CliCommand.PIPELINE,
+            "Pipeline operations",
+            (
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.PipelineCommand.CREATE,
+                    help_text="Create a persisted pipeline",
+                    model_cls=m.Meltano.PipelineCreateInput,
+                    handler=self._handle_pipeline_create,
+                ),
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.PipelineCommand.RUN,
+                    help_text="Run a persisted pipeline",
+                    model_cls=m.Meltano.PipelineRunInput,
+                    handler=self._handle_pipeline_run,
+                ),
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.PipelineCommand.LIST,
+                    help_text="List persisted pipelines",
+                    model_cls=m.Meltano.PipelineListInput,
+                    handler=self._handle_pipeline_list,
+                ),
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.PipelineCommand.STATUS,
+                    help_text="Show pipeline status",
+                    model_cls=m.Meltano.PipelineNameInput,
+                    handler=self._handle_pipeline_status,
+                ),
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.PipelineCommand.STOP,
+                    help_text="Stop a running pipeline",
+                    model_cls=m.Meltano.PipelineNameInput,
+                    handler=self._handle_pipeline_stop,
+                ),
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.PipelineCommand.DELETE,
+                    help_text="Delete a persisted pipeline",
+                    model_cls=m.Meltano.PipelineNameInput,
+                    handler=self._handle_pipeline_delete,
+                ),
+            ),
+        )
+
+    def _register_group(
+        self,
+        name: str,
+        help_text: str,
+        routes: Sequence[p.Cli.ResultCommandRoute],
+    ) -> None:
+        group = cli.create_group(name=name, help_text=help_text)
+        cli.register_result_routes(group, routes)
+        cli.add_group(self._app, name=name, group=group)
 
     def _handle_version(self, _model: p.Meltano.VersionInput) -> p.Result[str]:
         return self._service.fetch_version()
-
-    def _register_status_commands(self) -> None:
-        status_group = cli.create_group(
-            name=c.Meltano.CliCommand.STATUS,
-            help_text="Meltano status operations",
-        )
-        cli.register_result_command(
-            status_group,
-            route=m.Cli.ResultCommandRoute(
-                name="show",
-                help_text="Show Meltano runtime status",
-                model_cls=m.Meltano.StatusShowInput,
-                handler=self._handle_status_show,
-            ),
-        )
-        cli.register_result_command(
-            status_group,
-            route=m.Cli.ResultCommandRoute(
-                name=c.Meltano.ExecutorCommand.HEALTH,
-                help_text="Check Meltano service health",
-                model_cls=m.Meltano.StatusHealthInput,
-                handler=self._handle_status_health,
-            ),
-        )
-        cli.add_group(self._app, name=c.Meltano.CliCommand.STATUS, group=status_group)
 
     def _handle_status_show(self, _model: p.Meltano.StatusShowInput) -> p.Result[str]:
         return self._service.run_cli().flat_map(
@@ -105,50 +185,19 @@ class FlextMeltanoCli:
             ),
         )
 
-    def _register_tap_command(self) -> None:
-        cli.register_result_command(
-            self._app,
-            route=m.Cli.ResultCommandRoute(
-                name=c.Meltano.CliCommand.TAP,
-                help_text="Tap operations",
-                model_cls=m.Meltano.TapInput,
-                handler=self._handle_tap,
-            ),
-        )
-
     @staticmethod
     def _handle_tap(model: p.Meltano.TapInput) -> p.Result[str]:
-        if model.operation is None or u.Meltano.requests_help([model.operation]):
-            return r[str].ok(c.Meltano.ExecutorCommand.HELP.value)
-        return r[str].fail(f"Tap operation '{model.operation}' is not supported")
-
-    def _register_target_command(self) -> None:
-        cli.register_result_command(
-            self._app,
-            route=m.Cli.ResultCommandRoute(
-                name=c.Meltano.CliCommand.TARGET,
-                help_text="Target operations",
-                model_cls=m.Meltano.TargetInput,
-                handler=self._handle_target,
-            ),
-        )
+        return FlextMeltanoCli._operation_help("Tap", model.operation)
 
     @staticmethod
     def _handle_target(model: p.Meltano.TargetInput) -> p.Result[str]:
-        if model.operation is None or u.Meltano.requests_help([model.operation]):
-            return r[str].ok(c.Meltano.ExecutorCommand.HELP.value)
-        return r[str].fail(f"Target operation '{model.operation}' is not supported")
+        return FlextMeltanoCli._operation_help("Target", model.operation)
 
-    def _register_dbt_command(self) -> None:
-        cli.register_result_command(
-            self._app,
-            route=m.Cli.ResultCommandRoute(
-                name=c.Meltano.CliCommand.DBT,
-                help_text="Run DBT subcommands",
-                model_cls=m.Meltano.DbtInput,
-                handler=self._handle_dbt,
-            ),
-        )
+    @staticmethod
+    def _operation_help(kind: str, operation: str | None) -> p.Result[str]:
+        if operation is None or u.Meltano.requests_help([operation]):
+            return r[str].ok(c.Meltano.ExecutorCommand.HELP.value)
+        return r[str].fail(f"{kind} operation '{operation}' is not supported")
 
     def _handle_dbt(self, model: p.Meltano.DbtInput) -> p.Result[str]:
         if u.Meltano.requests_help([model.subcommand]):
@@ -159,40 +208,6 @@ class FlextMeltanoCli:
         if not result.value.success:
             return r[str].fail(result.value.error or result.value.output)
         return r[str].ok(result.value.output)
-
-    def _register_plugin_commands(self) -> None:
-        plugin_group = cli.create_group(
-            name=c.Meltano.CliCommand.PLUGIN,
-            help_text="Meltano plugin operations",
-        )
-        cli.register_result_command(
-            plugin_group,
-            route=m.Cli.ResultCommandRoute(
-                name=c.Meltano.ExecutorCommand.LIST,
-                help_text="List discovered plugins",
-                model_cls=m.Meltano.PluginListInput,
-                handler=self._handle_plugin_list,
-            ),
-        )
-        cli.register_result_command(
-            plugin_group,
-            route=m.Cli.ResultCommandRoute(
-                name=c.Meltano.ExecutorCommand.INFO,
-                help_text="Fetch information about a plugin",
-                model_cls=m.Meltano.PluginInfoInput,
-                handler=self._handle_plugin_info,
-            ),
-        )
-        cli.register_result_command(
-            plugin_group,
-            route=m.Cli.ResultCommandRoute(
-                name=c.Meltano.ExecutorCommand.INSTALL,
-                help_text="Install a plugin",
-                model_cls=m.Meltano.PluginInstallInput,
-                handler=self._handle_plugin_install,
-            ),
-        )
-        cli.add_group(self._app, name=c.Meltano.CliCommand.PLUGIN, group=plugin_group)
 
     def _handle_plugin_list(self, model: p.Meltano.PluginListInput) -> p.Result[str]:
         plugin_type = (
@@ -232,71 +247,6 @@ class FlextMeltanoCli:
         _model: p.Meltano.PluginInstallInput,
     ) -> p.Result[str]:
         return r[str].fail("Plugin install is not supported by this CLI")
-
-    def _register_pipeline_commands(self) -> None:
-        pipeline_group = cli.create_group(
-            name=c.Meltano.CliCommand.PIPELINE,
-            help_text="Pipeline operations",
-        )
-        cli.register_result_command(
-            pipeline_group,
-            route=m.Cli.ResultCommandRoute(
-                name=c.Meltano.PipelineCommand.CREATE,
-                help_text="Create a persisted pipeline",
-                model_cls=m.Meltano.PipelineCreateInput,
-                handler=self._handle_pipeline_create,
-            ),
-        )
-        cli.register_result_command(
-            pipeline_group,
-            route=m.Cli.ResultCommandRoute(
-                name=c.Meltano.PipelineCommand.RUN,
-                help_text="Run a persisted pipeline",
-                model_cls=m.Meltano.PipelineRunInput,
-                handler=self._handle_pipeline_run,
-            ),
-        )
-        cli.register_result_command(
-            pipeline_group,
-            route=m.Cli.ResultCommandRoute(
-                name=c.Meltano.PipelineCommand.LIST,
-                help_text="List persisted pipelines",
-                model_cls=m.Meltano.PipelineListInput,
-                handler=self._handle_pipeline_list,
-            ),
-        )
-        cli.register_result_command(
-            pipeline_group,
-            route=m.Cli.ResultCommandRoute(
-                name=c.Meltano.PipelineCommand.STATUS,
-                help_text="Show pipeline status",
-                model_cls=m.Meltano.PipelineNameInput,
-                handler=self._handle_pipeline_status,
-            ),
-        )
-        cli.register_result_command(
-            pipeline_group,
-            route=m.Cli.ResultCommandRoute(
-                name=c.Meltano.PipelineCommand.STOP,
-                help_text="Stop a running pipeline",
-                model_cls=m.Meltano.PipelineNameInput,
-                handler=self._handle_pipeline_stop,
-            ),
-        )
-        cli.register_result_command(
-            pipeline_group,
-            route=m.Cli.ResultCommandRoute(
-                name=c.Meltano.PipelineCommand.DELETE,
-                help_text="Delete a persisted pipeline",
-                model_cls=m.Meltano.PipelineNameInput,
-                handler=self._handle_pipeline_delete,
-            ),
-        )
-        cli.add_group(
-            self._app,
-            name=c.Meltano.CliCommand.PIPELINE,
-            group=pipeline_group,
-        )
 
     def _handle_pipeline_create(
         self,

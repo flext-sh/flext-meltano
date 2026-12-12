@@ -26,7 +26,19 @@ if TYPE_CHECKING:
     from flext_meltano.services.singer_target import FlextMeltanoTargetAbstractions
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextMeltanoAbstractions": ".abstractions",
+    "FlextMeltanoDeclarativeTap": ".declarative_tap",
+    "FlextMeltanoExecutor": ".executor",
+    "FlextMeltanoExecutorBase": ".executor_base",
+    "FlextMeltanoLibraryRunner": ".library_runner",
+    "FlextMeltanoPluginDiscovery": ".meltano_plugin_discovery",
+    "FlextMeltanoProjectService": ".project_service",
+    "FlextMeltanoService": ".service",
+    "FlextMeltanoSingerTapAdapter": ".singer_sdk",
+    "FlextMeltanoTargetAbstractions": ".singer_target",
+}
+__all__ = (
     "FlextMeltanoAbstractions",
     "FlextMeltanoDeclarativeTap",
     "FlextMeltanoExecutor",
@@ -39,20 +51,4 @@ __all__: tuple[str, ...] = (
     "FlextMeltanoTargetAbstractions",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextMeltanoAbstractions": ".abstractions",
-        "FlextMeltanoDeclarativeTap": ".declarative_tap",
-        "FlextMeltanoExecutor": ".executor",
-        "FlextMeltanoExecutorBase": ".executor_base",
-        "FlextMeltanoLibraryRunner": ".library_runner",
-        "FlextMeltanoPluginDiscovery": ".meltano_plugin_discovery",
-        "FlextMeltanoProjectService": ".project_service",
-        "FlextMeltanoService": ".service",
-        "FlextMeltanoSingerTapAdapter": ".singer_sdk",
-        "FlextMeltanoTargetAbstractions": ".singer_target",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
