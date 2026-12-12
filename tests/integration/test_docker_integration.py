@@ -13,12 +13,17 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-import psycopg2
+from types import ModuleType
+from typing import TYPE_CHECKING
+
 import pytest
-import redis
 from flext_tests import FlextTestsDocker
 
 from tests import c, tm, u
+
+if TYPE_CHECKING:
+    import psycopg2
+    import redis
 
 
 class TestsFlextMeltanoDockerIntegration:
@@ -32,6 +37,7 @@ class TestsFlextMeltanoDockerIntegration:
             The resulting ``psycopg2.extensions.connection``.
 
         """
+        psycopg2: ModuleType = u.Tests.importorskip("psycopg2")
         return psycopg2.connect(
             host=c.Tests.HOST,
             port=c.Tests.POSTGRES_PORT,
@@ -49,6 +55,7 @@ class TestsFlextMeltanoDockerIntegration:
             The resulting ``redis.Redis[bytes]``.
 
         """
+        redis: ModuleType = u.Tests.importorskip("redis")
         return redis.Redis(
             host=c.Tests.HOST,
             port=c.Tests.REDIS_PORT,
