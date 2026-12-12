@@ -345,6 +345,7 @@ target/
 .pyrefly_cache/
 .tox/
 venv/
+.flext-sync.lock
 .sync.lock
 .testmondata*
 .planning/
@@ -352,6 +353,7 @@ skill-create-output/
 .debug-journal.md
 .mcp.json
 CLAUDE.local.md
+/.flext/
 
 # Tracked managed artifacts
 !requirements-infra.txt

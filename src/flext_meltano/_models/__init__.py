@@ -27,22 +27,7 @@ if TYPE_CHECKING:
     from flext_meltano._models.sources_params import FlextMeltanoModelsSourcesParams
 
 
-_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
-    "FlextMeltanoModelsBase": ".base",
-    "FlextMeltanoModelsCliInputs": ".cli_inputs",
-    "FlextMeltanoModelsConfig": ".config",
-    "FlextMeltanoModelsCore": ".core",
-    "FlextMeltanoModelsDiscovery": ".discovery",
-    "FlextMeltanoModelsInstances": ".instances",
-    "FlextMeltanoModelsPayloadsData": ".payloads_data",
-    "FlextMeltanoModelsResultsDbt": ".results_dbt",
-    "FlextMeltanoModelsSinger": ".singer",
-    "FlextMeltanoModelsSingerCatalog": ".singer_catalog",
-    "FlextMeltanoModelsSingerSdk": ".singer_sdk",
-    "FlextMeltanoModelsSources": ".sources",
-    "FlextMeltanoModelsSourcesParams": ".sources_params",
-}
-__all__ = (
+__all__: tuple[str, ...] = (
     "FlextMeltanoModelsBase",
     "FlextMeltanoModelsCliInputs",
     "FlextMeltanoModelsConfig",
@@ -58,4 +43,37 @@ __all__ = (
     "FlextMeltanoModelsSourcesParams",
 )
 
-install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
+install_lazy_exports(
+    __name__,
+    globals(),
+    {
+        "FlextMeltanoModelsBase": ".base",
+        "FlextMeltanoModelsCliInputs": ".cli_inputs",
+        "FlextMeltanoModelsConfig": ".config",
+        "FlextMeltanoModelsCore": ".core",
+        "FlextMeltanoModelsDiscovery": ".discovery",
+        "FlextMeltanoModelsInstances": ".instances",
+        "FlextMeltanoModelsPayloadsData": ".payloads_data",
+        "FlextMeltanoModelsResultsDbt": ".results_dbt",
+        "FlextMeltanoModelsSinger": ".singer",
+        "FlextMeltanoModelsSingerCatalog": ".singer_catalog",
+        "FlextMeltanoModelsSingerSdk": ".singer_sdk",
+        "FlextMeltanoModelsSources": ".sources",
+        "FlextMeltanoModelsSourcesParams": ".sources_params",
+    },
+    public_exports=__all__,
+    deferred_members=(
+        "FlextMeltanoModelsCliInputs",
+        "FlextMeltanoModelsConfig",
+        "FlextMeltanoModelsCore",
+        "FlextMeltanoModelsDiscovery",
+        "FlextMeltanoModelsInstances",
+        "FlextMeltanoModelsPayloadsData",
+        "FlextMeltanoModelsResultsDbt",
+        "FlextMeltanoModelsSinger",
+        "FlextMeltanoModelsSingerCatalog",
+        "FlextMeltanoModelsSingerSdk",
+        "FlextMeltanoModelsSources",
+        "FlextMeltanoModelsSourcesParams",
+    ),
+)

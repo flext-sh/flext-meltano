@@ -17,15 +17,24 @@ if TYPE_CHECKING:
     from flext_meltano._constants.settings import FlextMeltanoConstantsSettings
 
 
-_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
-    "FlextMeltanoConstantsBase": ".base",
-    "FlextMeltanoConstantsEnums": ".enums",
-    "FlextMeltanoConstantsSettings": ".settings",
-}
-__all__ = (
+__all__: tuple[str, ...] = (
     "FlextMeltanoConstantsBase",
     "FlextMeltanoConstantsEnums",
     "FlextMeltanoConstantsSettings",
 )
 
-install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
+install_lazy_exports(
+    __name__,
+    globals(),
+    {
+        "FlextMeltanoConstantsBase": ".base",
+        "FlextMeltanoConstantsEnums": ".enums",
+        "FlextMeltanoConstantsSettings": ".settings",
+    },
+    public_exports=__all__,
+    deferred_members=(
+        "FlextMeltanoConstantsBase",
+        "FlextMeltanoConstantsEnums",
+        "FlextMeltanoConstantsSettings",
+    ),
+)
