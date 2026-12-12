@@ -50,12 +50,7 @@ class TestsFlextMeltanoDbtConnectionProfile:
         @property
         @override
         def connection_profile(self) -> p.Meltano.DbtConnectionProfile:
-            """Return the fixture profile.
-
-            Returns:
-                The declared dbt connection profile.
-
-            """
+            """The declared dbt connection profile."""
             return TestsFlextMeltanoDbtConnectionProfile.ProfileModelFixture(
                 type="test",
                 project="dbt-test",
@@ -67,7 +62,7 @@ class TestsFlextMeltanoDbtConnectionProfile:
     ) -> None:
         """The consumer console documents its commands without running dbt."""
         service = TestsFlextMeltanoDbtConnectionProfile.DbtServiceFixture()
-        for args in ([], ["-h"], ["--help"]):
+        for args in ((), ("-h",), ("--help",)):
             tm.that(service.cli_main(args), eq=0)
             captured = capsys.readouterr()
             tm.that(
