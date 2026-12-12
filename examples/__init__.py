@@ -23,7 +23,32 @@ if TYPE_CHECKING:
     from flext_meltano import config, d, e, h, main, meltano, r, s, settings, x
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "ExamplesFlextMeltanoConstants": ".constants",
+    "ExamplesFlextMeltanoModels": ".models",
+    "ExamplesFlextMeltanoProtocols": ".protocols",
+    "ExamplesFlextMeltanoSimple": ".simple_working",
+    "ExamplesFlextMeltanoTargetService": ".target_service",
+    "ExamplesFlextMeltanoTargetSink": ".target_sink",
+    "ExamplesFlextMeltanoTypes": ".typings",
+    "ExamplesFlextMeltanoUtilities": ".utilities",
+    "c": ".constants",
+    "config": "flext_meltano",
+    "d": "flext_meltano",
+    "e": "flext_meltano",
+    "h": "flext_meltano",
+    "m": ".models",
+    "main": "flext_meltano",
+    "meltano": "flext_meltano",
+    "p": ".protocols",
+    "r": "flext_meltano",
+    "s": "flext_meltano",
+    "settings": "flext_meltano",
+    "t": ".typings",
+    "u": ".utilities",
+    "x": "flext_meltano",
+}
+__all__ = (
     "ExamplesFlextMeltanoConstants",
     "ExamplesFlextMeltanoModels",
     "ExamplesFlextMeltanoProtocols",
@@ -49,33 +74,4 @@ __all__: tuple[str, ...] = (
     "x",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "ExamplesFlextMeltanoConstants": ".constants",
-        "ExamplesFlextMeltanoModels": ".models",
-        "ExamplesFlextMeltanoProtocols": ".protocols",
-        "ExamplesFlextMeltanoSimple": ".simple_working",
-        "ExamplesFlextMeltanoTargetService": ".target_service",
-        "ExamplesFlextMeltanoTargetSink": ".target_sink",
-        "ExamplesFlextMeltanoTypes": ".typings",
-        "ExamplesFlextMeltanoUtilities": ".utilities",
-        "c": ".constants",
-        "config": "flext_meltano",
-        "d": "flext_meltano",
-        "e": "flext_meltano",
-        "h": "flext_meltano",
-        "m": ".models",
-        "main": "flext_meltano",
-        "meltano": "flext_meltano",
-        "p": ".protocols",
-        "r": "flext_meltano",
-        "s": "flext_meltano",
-        "settings": "flext_meltano",
-        "t": ".typings",
-        "u": ".utilities",
-        "x": "flext_meltano",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

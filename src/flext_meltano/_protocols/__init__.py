@@ -30,7 +30,21 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextMeltanoProtocolsBase": ".base",
+    "FlextMeltanoProtocolsCliInputs": ".cli_inputs",
+    "FlextMeltanoProtocolsConfig": ".config",
+    "FlextMeltanoProtocolsCore": ".core",
+    "FlextMeltanoProtocolsDiscovery": ".discovery",
+    "FlextMeltanoProtocolsInstances": ".instances",
+    "FlextMeltanoProtocolsPayloadsData": ".payloads_data",
+    "FlextMeltanoProtocolsResultsDbt": ".results_dbt",
+    "FlextMeltanoProtocolsSinger": ".singer",
+    "FlextMeltanoProtocolsSingerCatalog": ".singer_catalog",
+    "FlextMeltanoProtocolsSources": ".sources",
+    "FlextMeltanoProtocolsSourcesParams": ".sources_params",
+}
+__all__ = (
     "FlextMeltanoProtocolsBase",
     "FlextMeltanoProtocolsCliInputs",
     "FlextMeltanoProtocolsConfig",
@@ -45,36 +59,4 @@ __all__: tuple[str, ...] = (
     "FlextMeltanoProtocolsSourcesParams",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextMeltanoProtocolsBase": ".base",
-        "FlextMeltanoProtocolsCliInputs": ".cli_inputs",
-        "FlextMeltanoProtocolsConfig": ".config",
-        "FlextMeltanoProtocolsCore": ".core",
-        "FlextMeltanoProtocolsDiscovery": ".discovery",
-        "FlextMeltanoProtocolsInstances": ".instances",
-        "FlextMeltanoProtocolsPayloadsData": ".payloads_data",
-        "FlextMeltanoProtocolsResultsDbt": ".results_dbt",
-        "FlextMeltanoProtocolsSinger": ".singer",
-        "FlextMeltanoProtocolsSingerCatalog": ".singer_catalog",
-        "FlextMeltanoProtocolsSources": ".sources",
-        "FlextMeltanoProtocolsSourcesParams": ".sources_params",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextMeltanoProtocolsBase",
-        "FlextMeltanoProtocolsCliInputs",
-        "FlextMeltanoProtocolsConfig",
-        "FlextMeltanoProtocolsCore",
-        "FlextMeltanoProtocolsDiscovery",
-        "FlextMeltanoProtocolsInstances",
-        "FlextMeltanoProtocolsPayloadsData",
-        "FlextMeltanoProtocolsResultsDbt",
-        "FlextMeltanoProtocolsSinger",
-        "FlextMeltanoProtocolsSingerCatalog",
-        "FlextMeltanoProtocolsSources",
-        "FlextMeltanoProtocolsSourcesParams",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

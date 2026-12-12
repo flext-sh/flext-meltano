@@ -17,24 +17,15 @@ if TYPE_CHECKING:
     from flext_meltano._typings.singer import FlextMeltanoTypingsSinger
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextMeltanoTypingsBase": ".base",
+    "FlextMeltanoTypingsDomains": ".domains",
+    "FlextMeltanoTypingsSinger": ".singer",
+}
+__all__ = (
     "FlextMeltanoTypingsBase",
     "FlextMeltanoTypingsDomains",
     "FlextMeltanoTypingsSinger",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextMeltanoTypingsBase": ".base",
-        "FlextMeltanoTypingsDomains": ".domains",
-        "FlextMeltanoTypingsSinger": ".singer",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextMeltanoTypingsBase",
-        "FlextMeltanoTypingsDomains",
-        "FlextMeltanoTypingsSinger",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
