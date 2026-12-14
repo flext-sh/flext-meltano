@@ -17,7 +17,6 @@ from __future__ import annotations
 
 from abc import ABC
 
-import singer_sdk.singerlib as singer_sdk_singerlib
 import singer_sdk.typing as singer_sdk_typing
 from singer_sdk import Sink
 from singer_sdk.helpers.types import Context, Record
@@ -48,11 +47,6 @@ class FlextMeltanoModelsSingerSdk:
 
     type SingerContext = Context
     type SingerRecord = Record
-
-    # Runtime re-export of the Singer wire-format schema class: the tap-facing
-    # object for ``isinstance`` and schema construction. ``t.Meltano.SingerSchema``
-    # is the PEP 695 alias used in type positions; this is its runtime owner.
-    SingerSchema = singer_sdk_singerlib.Schema
 
     SingerArrayType = singer_sdk_typing.ArrayType
     SingerBooleanType = singer_sdk_typing.BooleanType

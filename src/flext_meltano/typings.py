@@ -9,11 +9,7 @@ from __future__ import annotations
 
 from flext_cli import FlextCliTypes
 
-from flext_meltano._typings import (
-    FlextMeltanoTypingsBase,
-    FlextMeltanoTypingsDomains,
-    FlextMeltanoTypingsSinger,
-)
+from flext_meltano._typings import FlextMeltanoTypingsBase, FlextMeltanoTypingsDomains
 
 
 class FlextMeltanoTypes(FlextCliTypes):
@@ -27,7 +23,6 @@ class FlextMeltanoTypes(FlextCliTypes):
     class Meltano(
         FlextMeltanoTypingsBase,
         FlextMeltanoTypingsDomains,
-        FlextMeltanoTypingsSinger,
     ):
         """Meltano plugin complex types namespace."""
 
