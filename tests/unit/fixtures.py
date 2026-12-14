@@ -13,7 +13,8 @@ from typing import TYPE_CHECKING
 import pytest
 from flext_tests import FlextTestsDocker
 
-from tests import c, m, t, tf, tm, u
+import tests
+from tests import c, t, u
 
 if TYPE_CHECKING:
     from collections.abc import Generator
@@ -39,7 +40,7 @@ def meltano_component_case(request: t.Tests.FixtureRequest) -> t.Tests.Component
 
     """
     case_index: int = request.param
-    tm.that(case_index, is_=int)
+    tests.tm.that(case_index, is_=int)
     return MELTANO_COMPONENT_CASES[case_index]
 
 
@@ -60,7 +61,7 @@ def meltano_project_dir() -> Generator[Path]:
         Each ``Path``.
 
     """
-    with tf().temporary_directory() as temp_dir:
+    with tests.tf().temporary_directory() as temp_dir:
         project_dir = temp_dir / "test_meltano_project"
         project_dir.mkdir()
         yield project_dir
@@ -184,7 +185,7 @@ def docker_manager() -> FlextTestsDocker:
     """
     return FlextTestsDocker.stack(
         c.Tests.COMPOSE_FILE,
-        target=m.Tests.ContainerConfig(
+        target=tests.m.Tests.ContainerConfig(
             container_name="flext-test-meltano",
             service=c.Tests.PRIMARY_SERVICE,
             host=c.Tests.HOST,

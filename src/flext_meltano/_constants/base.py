@@ -6,11 +6,14 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import ClassVar
+from typing import TYPE_CHECKING
 
 from flext_cli import c
 
 from flext_meltano._constants import FlextMeltanoConstantsEnums
+
+if TYPE_CHECKING:
+    from typing import ClassVar
 
 
 class FlextMeltanoConstantsBase:

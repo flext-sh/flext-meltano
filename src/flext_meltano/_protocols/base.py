@@ -6,14 +6,16 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
-from pathlib import Path
-from typing import Protocol, runtime_checkable
+from typing import TYPE_CHECKING, Protocol, runtime_checkable
 
-from flext_core import p
+if TYPE_CHECKING:
+    from collections.abc import Mapping, Sequence
+    from pathlib import Path
 
-from flext_meltano import t
-from flext_meltano._protocols import FlextMeltanoProtocolsResultsDbt
+    from flext_core import p
+
+    from flext_meltano import t
+    from flext_meltano._protocols import FlextMeltanoProtocolsResultsDbt
 
 
 class FlextMeltanoProtocolsBase:

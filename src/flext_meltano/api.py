@@ -6,9 +6,10 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Self, override
+from typing import TYPE_CHECKING, override
 
-from flext_meltano import c, p, r, t, u
+import flext_meltano
+from flext_meltano import p, t
 from flext_meltano.services import (
     FlextMeltanoAbstractions,
     FlextMeltanoExecutor,
@@ -17,6 +18,9 @@ from flext_meltano.services import (
     FlextMeltanoService,
 )
 from flext_meltano.services.consumer_bases import FlextMeltanoConsumerBases
+
+if TYPE_CHECKING:
+    from typing import Self
 
 
 class FlextMeltano(
@@ -80,16 +84,16 @@ class FlextMeltano(
 
         """
         handlers_payload: t.JsonValueList = [
-            handler.value for handler in c.Meltano.HANDLER_ALL
+            handler.value for handler in flext_meltano.c.Meltano.HANDLER_ALL
         ]
         payload: t.JsonDict = {
-            c.ContextKey.SERVICE_NAME: self.service_name,
+            flext_meltano.c.ContextKey.SERVICE_NAME: self.service_name,
             "version": self.service_version,
             "status": "active",
-            "timestamp": u.generate_iso_timestamp(),
+            "timestamp": flext_meltano.u.generate_iso_timestamp(),
             "handlers": handlers_payload,
         }
-        return r[t.JsonMapping].ok(payload)
+        return flext_meltano.r[t.JsonMapping].ok(payload)
 
 
 if TYPE_CHECKING:

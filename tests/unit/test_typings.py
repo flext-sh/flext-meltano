@@ -13,7 +13,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from tests import c, m, t, tm, u
+import tests
+from tests import c
 
 
 class TestsFlextMeltanoTypingsUnit:
@@ -25,8 +26,8 @@ class TestsFlextMeltanoTypingsUnit:
         dbt_type_name: str,
     ) -> None:
         """DBT types are exposed flat (``Dbt`` prefix) directly on ``t.Meltano``."""
-        tm.that(hasattr(t.Meltano, dbt_type_name), truth=True)
-        tm.that(getattr(t.Meltano, dbt_type_name), none=False)
+        tests.tm.that(hasattr(tests.t.Meltano, dbt_type_name), truth=True)
+        tests.tm.that(getattr(tests.t.Meltano, dbt_type_name), none=False)
 
     @staticmethod
     @c.Tests.MARK.parametrize(
@@ -43,16 +44,16 @@ class TestsFlextMeltanoTypingsUnit:
 
         Exposed on ``t.Meltano``.
         """
-        tm.that(hasattr(t.Meltano, composition_type_name), truth=True)
+        tests.tm.that(hasattr(tests.t.Meltano, composition_type_name), truth=True)
 
     @staticmethod
     def test_composition_types_are_distinct_symbols() -> None:
         """Each composed type is a distinct object, not a shared re-alias."""
         composed = {
-            t.Meltano.NestedStrMapping,
-            t.Meltano.ValidatorInput,
+            tests.t.Meltano.NestedStrMapping,
+            tests.t.Meltano.ValidatorInput,
         }
-        tm.that(len(composed), eq=2)
+        tests.tm.that(len(composed), eq=2)
 
     @staticmethod
     @c.Tests.MARK.parametrize(
@@ -61,7 +62,7 @@ class TestsFlextMeltanoTypingsUnit:
     )
     def test_legacy_nested_namespaces_are_absent(legacy_namespace: str) -> None:
         """Flat namespace refuses the old nested sub-namespaces."""
-        tm.that(not hasattr(t.Meltano, legacy_namespace), truth=True)
+        tests.tm.that(not hasattr(tests.t.Meltano, legacy_namespace), truth=True)
 
     @staticmethod
     @c.Tests.MARK.parametrize(
@@ -89,7 +90,7 @@ class TestsFlextMeltanoTypingsUnit:
 
         Not exposed on ``t.Meltano``.
         """
-        tm.that(not hasattr(t.Meltano, removed_alias), truth=True)
+        tests.tm.that(not hasattr(tests.t.Meltano, removed_alias), truth=True)
 
     @staticmethod
     def test_jsonmapping_remains_a_top_level_type_alias() -> None:
@@ -97,8 +98,8 @@ class TestsFlextMeltanoTypingsUnit:
 
         Not exposed on ``t.Meltano``.
         """
-        tm.that(hasattr(t, "JsonMapping"), truth=True)
-        tm.that(not hasattr(t.Meltano, "JsonMapping"), truth=True)
+        tests.tm.that(hasattr(tests.t, "JsonMapping"), truth=True)
+        tests.tm.that(not hasattr(tests.t.Meltano, "JsonMapping"), truth=True)
 
     @staticmethod
     @c.Tests.MARK.parametrize("wrapper_name", ["SingerProperty", "SingerStringType"])
@@ -109,50 +110,50 @@ class TestsFlextMeltanoTypingsUnit:
 
         Never on ``t.Meltano``.
         """
-        tm.that(getattr(m.Meltano, wrapper_name), none=False)
-        tm.that(not hasattr(t.Meltano, wrapper_name), truth=True)
+        tests.tm.that(getattr(tests.m.Meltano, wrapper_name), none=False)
+        tests.tm.that(not hasattr(tests.t.Meltano, wrapper_name), truth=True)
 
     @staticmethod
     def test_singer_catalog_entry_is_exposed_as_domain_model() -> None:
         """The Singer catalog entry is exposed as a real model on ``m.Meltano``."""
-        entry = m.Meltano.SingerCatalogEntry.model_validate({
+        entry = tests.m.Meltano.SingerCatalogEntry.model_validate({
             "tap_stream_id": "users",
             c.ProcessingMode.STREAM: "users",
             "schema": {"type": "object"},
         })
 
-        tm.that(m.Meltano.SingerCatalogEntry, is_=type)
-        tm.that(entry.model_dump(), has="tap_stream_id")
+        tests.tm.that(tests.m.Meltano.SingerCatalogEntry, is_=type)
+        tests.tm.that(entry.model_dump(), has="tap_stream_id")
 
     @staticmethod
     def test_singer_catalog_entry_constructs_and_exposes_public_state() -> None:
         """A valid Singer catalog entry constructs and exposes its fields publicly."""
-        entry = m.Meltano.SingerCatalogEntry.model_validate({
+        entry = tests.m.Meltano.SingerCatalogEntry.model_validate({
             "tap_stream_id": "users",
             c.ProcessingMode.STREAM: "users",
             "schema": {"type": "object"},
         })
 
-        tm.that(entry.tap_stream_id, eq="users")
-        tm.that(entry.stream, eq="users")
+        tests.tm.that(entry.tap_stream_id, eq="users")
+        tests.tm.that(entry.stream, eq="users")
 
     @staticmethod
     def test_singer_catalog_entry_model_dump_round_trips() -> None:
         """``model_dump`` output re-validates to an equal public state (idempotence)."""
-        entry = m.Meltano.SingerCatalogEntry.model_validate({
+        entry = tests.m.Meltano.SingerCatalogEntry.model_validate({
             "tap_stream_id": "orders",
             c.ProcessingMode.STREAM: "orders",
             "schema": {"type": "object"},
         })
 
         dumped = entry.model_dump(by_alias=True)
-        restored = m.Meltano.SingerCatalogEntry.model_validate(dumped)
+        restored = tests.m.Meltano.SingerCatalogEntry.model_validate(dumped)
 
-        tm.that(restored.model_dump(by_alias=True), eq=dumped)
-        tm.that(restored.tap_stream_id, eq=entry.tap_stream_id)
+        tests.tm.that(restored.model_dump(by_alias=True), eq=dumped)
+        tests.tm.that(restored.tap_stream_id, eq=entry.tap_stream_id)
 
     @staticmethod
     def test_singer_catalog_entry_rejects_missing_required_fields() -> None:
         """Constructing without required fields raises a validation error."""
-        with u.Tests.raises(m.ValidationError):
-            m.Meltano.SingerCatalogEntry.model_validate({})
+        with tests.u.Tests.raises(tests.m.ValidationError):
+            tests.m.Meltano.SingerCatalogEntry.model_validate({})

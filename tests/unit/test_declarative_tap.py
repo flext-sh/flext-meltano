@@ -9,10 +9,15 @@ from __future__ import annotations
 import contextlib
 import io
 import signal
-from pathlib import Path
+from typing import TYPE_CHECKING
 
-from flext_meltano import FlextMeltanoTapServiceBase, __title__, __version__, services
-from tests import m, p, r, t, tm, u
+import flext_meltano
+import tests
+from flext_meltano import services
+from tests import p, t, u
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 class TestsFlextMeltanoDeclarativeTap:
@@ -30,11 +35,13 @@ class TestsFlextMeltanoDeclarativeTap:
                 "dn": f"cn={request.stream_name},{base_dn}",
                 "updated_at": "2026-07-17T00:00:00Z",
             }
-            return r[p.Meltano.FetchResult].ok(m.Meltano.FetchResult(records=(record,)))
+            return tests.r[p.Meltano.FetchResult].ok(
+                tests.m.Meltano.FetchResult(records=(record,))
+            )
 
     @staticmethod
     def _spec() -> p.Meltano.TapSpec:
-        stream = m.Meltano.StreamSpec(
+        stream = tests.m.Meltano.StreamSpec(
             name="users",
             json_schema={
                 "type": "object",
@@ -46,7 +53,7 @@ class TestsFlextMeltanoDeclarativeTap:
             primary_keys=("dn",),
             replication_key="updated_at",
         )
-        return m.Meltano.TapSpec(
+        return tests.m.Meltano.TapSpec(
             tap_name="tap-sample",
             config_jsonschema={
                 "type": "object",
@@ -71,7 +78,7 @@ class TestsFlextMeltanoDeclarativeTap:
         )
         config_path = tmp_path / "config.json"
         config_result = u.Cli.json_dumps({"base_dn": "dc=example"})
-        tm.ok(config_result)
+        tests.tm.ok(config_result)
         config_path.write_text(config_result.value)
         return instance, config_path, io.StringIO()
 
@@ -86,7 +93,7 @@ class TestsFlextMeltanoDeclarativeTap:
                 ["--config", str(config_path), "--discover"],
                 "tap-sample",
             )
-        tm.that(
+        tests.tm.that(
             tuple(
                 signal.getsignal(signum) for signum in (signal.SIGINT, signal.SIGTERM)
             ),
@@ -94,30 +101,30 @@ class TestsFlextMeltanoDeclarativeTap:
         )
 
         catalog_result = u.Cli.json_loads(buffer.getvalue())
-        tm.ok(catalog_result)
+        tests.tm.ok(catalog_result)
         catalog = u.json_dict_adapter().validate_python(catalog_result.value)
         streams = u.json_list_adapter().validate_python(catalog["streams"])
         stream = u.json_dict_adapter().validate_python(streams[0])
-        tm.that(exit_code, eq=0)
-        tm.that(stream["tap_stream_id"], eq="users")
-        tm.that(stream["key_properties"], eq=["dn"])
-        tm.that(stream["replication_key"], eq="updated_at")
+        tests.tm.that(exit_code, eq=0)
+        tests.tm.that(stream["tap_stream_id"], eq="users")
+        tests.tm.that(stream["key_properties"], eq=["dn"])
+        tests.tm.that(stream["replication_key"], eq="updated_at")
 
     def test_about_reports_the_installed_distribution_version(self) -> None:
         """Resolve the version by package name while retaining the tap alias."""
-        instance = FlextMeltanoTapServiceBase.build_declarative_tap(
+        instance = flext_meltano.FlextMeltanoTapServiceBase.build_declarative_tap(
             self._spec(),
             self._Fetcher(),
-            package_name=__title__,
+            package_name=flext_meltano.__title__,
         )
         buffer = io.StringIO()
         with contextlib.redirect_stdout(buffer):
             exit_code = instance.run_cli(["--about", "--format", "json"], "tap-sample")
 
         metadata = u.json_dict_adapter().validate_json(buffer.getvalue())
-        tm.that(exit_code, eq=0)
-        tm.that(metadata["name"], eq="tap-sample")
-        tm.that(metadata["version"], eq=__version__)
+        tests.tm.that(exit_code, eq=0)
+        tests.tm.that(metadata["name"], eq="tap-sample")
+        tests.tm.that(metadata["version"], eq=flext_meltano.__version__)
 
     def test_sync_emits_fetched_record(self, tmp_path: Path) -> None:
         """A flat ``--config`` run emits the fetcher's validated Singer record."""
@@ -127,7 +134,7 @@ class TestsFlextMeltanoDeclarativeTap:
         )
         with contextlib.redirect_stdout(buffer):
             exit_code = instance.run_cli(["--config", str(config_path)], "tap-sample")
-        tm.that(
+        tests.tm.that(
             tuple(
                 signal.getsignal(signum) for signum in (signal.SIGINT, signal.SIGTERM)
             ),
@@ -141,8 +148,8 @@ class TestsFlextMeltanoDeclarativeTap:
         records = [
             message["record"] for message in messages if message.get("type") == "RECORD"
         ]
-        tm.that(exit_code, eq=0)
-        tm.that(
+        tests.tm.that(exit_code, eq=0)
+        tests.tm.that(
             records,
             has={"dn": "cn=users,dc=example", "updated_at": "2026-07-17T00:00:00Z"},
         )

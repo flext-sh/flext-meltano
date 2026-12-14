@@ -8,8 +8,13 @@ from __future__ import annotations
 
 import re
 from collections.abc import Sequence
+from typing import TYPE_CHECKING
 
-from tests import c, m, p, tm, u
+import tests
+from tests import c, m
+
+if TYPE_CHECKING:
+    from tests import p
 
 
 class TestsFlextMeltanoExecutionResult:
@@ -79,12 +84,12 @@ class TestsFlextMeltanoExecutionResult:
         """Public fields expose exactly the values supplied at construction."""
         command, success, exit_code, output, error, execution_time = case
         result = TestsFlextMeltanoExecutionResult._build_result(case)
-        tm.that(list(result.command), eq=list(command))
-        tm.that(result.success, eq=success)
-        tm.that(result.exit_code, eq=exit_code)
-        tm.that(result.output, eq=output)
-        tm.that(result.error, eq=error)
-        tm.that(abs(result.execution_time - execution_time), lt=1e-9)
+        tests.tm.that(list(result.command), eq=list(command))
+        tests.tm.that(result.success, eq=success)
+        tests.tm.that(result.exit_code, eq=exit_code)
+        tests.tm.that(result.output, eq=output)
+        tests.tm.that(result.error, eq=error)
+        tests.tm.that(abs(result.execution_time - execution_time), lt=1e-9)
 
     @staticmethod
     def test_timestamp_is_populated_iso_string() -> None:
@@ -97,7 +102,7 @@ class TestsFlextMeltanoExecutionResult:
             error="",
             execution_time=0.2,
         )
-        tm.that(
+        tests.tm.that(
             result.timestamp,
             match=TestsFlextMeltanoExecutionResult._ISO_TIMESTAMP.pattern,
         )
@@ -141,13 +146,13 @@ class TestsFlextMeltanoExecutionResult:
         json_str = result.model_dump_json()
         fixture = TestsFlextMeltanoExecutionResult.ExecutionResultJsonFixture
         parsed = fixture.model_validate_json(json_str)
-        tm.that(list(parsed.command), eq=list(command))
-        tm.that(parsed.success, eq=success)
-        tm.that(parsed.exit_code, eq=exit_code)
-        tm.that(parsed.output, eq=output)
-        tm.that(parsed.error, eq=error)
-        tm.that(abs(parsed.execution_time - execution_time), lt=1e-9)
-        tm.that(
+        tests.tm.that(list(parsed.command), eq=list(command))
+        tests.tm.that(parsed.success, eq=success)
+        tests.tm.that(parsed.exit_code, eq=exit_code)
+        tests.tm.that(parsed.output, eq=output)
+        tests.tm.that(parsed.error, eq=error)
+        tests.tm.that(abs(parsed.execution_time - execution_time), lt=1e-9)
+        tests.tm.that(
             parsed.timestamp,
             match=TestsFlextMeltanoExecutionResult._ISO_TIMESTAMP.pattern,
         )
@@ -167,16 +172,16 @@ class TestsFlextMeltanoExecutionResult:
             execution_time=1.2,
         )
         result_dict = result.model_dump()
-        tm.that(result_dict["error"], eq=error)
-        tm.that(
+        tests.tm.that(result_dict["error"], eq=error)
+        tests.tm.that(
             result_dict[c.HandlerMode.COMMAND], eq=["meltano", "run", "tap-postgres"]
         )
-        tm.fail(result_dict["success"])
+        tests.tm.fail(result_dict["success"])
 
     @staticmethod
     def test_negative_execution_time_is_rejected() -> None:
         """The non-negative execution-time invariant is enforced on construction."""
-        with u.Tests.raises(m.ValidationError):
+        with tests.u.Tests.raises(m.ValidationError):
             m.Meltano.CommandExecutionResult(
                 command=["meltano", "run"],
                 success=True,

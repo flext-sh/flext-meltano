@@ -15,11 +15,13 @@ from __future__ import annotations
 
 import sys
 from abc import ABC, abstractmethod
-from collections.abc import Sequence
-from typing import Annotated, override
+from typing import TYPE_CHECKING, Annotated, override
 
-from flext_meltano import FlextMeltanoServiceBase, c, m, p, r, t
-from flext_meltano.services import FlextMeltanoDeclarativeTap
+import flext_meltano
+from flext_meltano import FlextMeltanoServiceBase, m, p, services, t
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 
 class FlextMeltanoTapServiceBase(FlextMeltanoServiceBase, ABC):
@@ -76,7 +78,7 @@ class FlextMeltanoTapServiceBase(FlextMeltanoServiceBase, ABC):
             tap = self._get_or_create_tap()
             command_args = list(args) if args else sys.argv[1:]
             exit_code: int = tap.run_cli(command_args, self.tap_name)
-        except c.EXC_OS_RUNTIME_TYPE as exc:
+        except flext_meltano.c.EXC_OS_RUNTIME_TYPE as exc:
             self.logger.exception("Tap CLI failed", error=str(exc))
             raise SystemExit(1) from exc
         else:
@@ -116,7 +118,7 @@ class FlextMeltanoTapServiceBase(FlextMeltanoServiceBase, ABC):
             The resulting ``p.Meltano.SingerTapInstance``.
 
         """
-        return FlextMeltanoDeclarativeTap.build(
+        return services.FlextMeltanoDeclarativeTap.build(
             spec,
             fetcher,
             package_name=package_name,
@@ -130,7 +132,7 @@ class FlextMeltanoTapServiceBase(FlextMeltanoServiceBase, ABC):
             The resulting ``p.Result[t.JsonMapping]``.
 
         """
-        return r[t.JsonMapping].ok({
+        return flext_meltano.r[t.JsonMapping].ok({
             "service": self.tap_name,
             "status": "active",
             "type": "tap",

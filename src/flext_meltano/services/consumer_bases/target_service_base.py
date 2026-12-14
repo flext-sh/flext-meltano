@@ -9,10 +9,14 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from collections.abc import MutableMapping, Sequence
-from typing import Annotated, ClassVar, override
+from collections.abc import MutableMapping
+from typing import TYPE_CHECKING, Annotated, ClassVar, override
 
-from flext_meltano import FlextMeltanoServiceBase, c, m, p, r, t, u
+import flext_meltano
+from flext_meltano import FlextMeltanoServiceBase, m, p, t
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 
 class FlextMeltanoTargetServiceBase(FlextMeltanoServiceBase):
@@ -59,7 +63,7 @@ class FlextMeltanoTargetServiceBase(FlextMeltanoServiceBase):
 
         """
         _ = args
-        drain_result = u.Meltano.process_stdin(self)
+        drain_result = flext_meltano.u.Meltano.process_stdin(self)
         if drain_result.failure:
             self.logger.error("Target drain failed", error=str(drain_result.error))
             raise SystemExit(1)
@@ -81,8 +85,8 @@ class FlextMeltanoTargetServiceBase(FlextMeltanoServiceBase):
             message.schema_definition,
         )
         if sink_result.failure:
-            return r[bool].from_failure(sink_result)
-        return r[bool].ok(value=True)
+            return flext_meltano.r[bool].from_failure(sink_result)
+        return flext_meltano.r[bool].ok(value=True)
 
     def handle_record(self, message: p.Meltano.SingerRecordMessage) -> p.Result[bool]:
         """Route a RECORD message into its stream sink.
@@ -120,7 +124,9 @@ class FlextMeltanoTargetServiceBase(FlextMeltanoServiceBase):
         """
         try:
             if stream_name in self._sinks:
-                return r[p.Meltano.SingerDrainSink].ok(self._sinks[stream_name])
+                return flext_meltano.r[p.Meltano.SingerDrainSink].ok(
+                    self._sinks[stream_name]
+                )
             sink = type(self).sink_factory(
                 stream_name=stream_name,
                 schema=schema,
@@ -128,9 +134,11 @@ class FlextMeltanoTargetServiceBase(FlextMeltanoServiceBase):
             )
             self._sinks[stream_name] = sink
             self.logger.debug("Sink created", stream=stream_name)
-            return r[p.Meltano.SingerDrainSink].ok(sink)
-        except c.EXC_ATTR_KEY_OS_TYPE_VALUE as exc:
-            return r[p.Meltano.SingerDrainSink].fail(str(exc), exception=exc)
+            return flext_meltano.r[p.Meltano.SingerDrainSink].ok(sink)
+        except flext_meltano.c.EXC_ATTR_KEY_OS_TYPE_VALUE as exc:
+            return flext_meltano.r[p.Meltano.SingerDrainSink].fail(
+                str(exc), exception=exc
+            )
 
     def flush(self, stream_name: str | None = None) -> p.Result[bool]:
         """Flush records for a specific stream or all streams.
@@ -149,9 +157,9 @@ class FlextMeltanoTargetServiceBase(FlextMeltanoServiceBase):
                 context = sink.start_drain()
                 sink.process_batch(context)
                 sink.mark_drained()
-            return r[bool].ok(value=True)
-        except c.EXC_ATTR_KEY_OS_TYPE_VALUE as exc:
-            return r[bool].fail(str(exc), exception=exc)
+            return flext_meltano.r[bool].ok(value=True)
+        except flext_meltano.c.EXC_ATTR_KEY_OS_TYPE_VALUE as exc:
+            return flext_meltano.r[bool].fail(str(exc), exception=exc)
 
     # ------------------------------------------------------------------
     # Record processing
@@ -171,14 +179,14 @@ class FlextMeltanoTargetServiceBase(FlextMeltanoServiceBase):
         """
         sink_result = self.fetch_or_create_sink(stream_name, schema)
         if sink_result.failure:
-            return r[bool].from_failure(sink_result)
+            return flext_meltano.r[bool].from_failure(sink_result)
         try:
-            record_dict = u.json_dict_adapter().validate_python(record)
+            record_dict = flext_meltano.u.json_dict_adapter().validate_python(record)
             empty_context: t.MutableJsonMapping = {}
             sink_result.value.process_record(record_dict, empty_context)
-            return r[bool].ok(value=True)
-        except c.EXC_ATTR_KEY_OS_TYPE_VALUE as exc:
-            return r[bool].fail(str(exc), exception=exc)
+            return flext_meltano.r[bool].ok(value=True)
+        except flext_meltano.c.EXC_ATTR_KEY_OS_TYPE_VALUE as exc:
+            return flext_meltano.r[bool].fail(str(exc), exception=exc)
 
     @override
     def execute(self) -> p.Result[t.JsonMapping]:
@@ -188,7 +196,7 @@ class FlextMeltanoTargetServiceBase(FlextMeltanoServiceBase):
             The resulting ``p.Result[t.JsonMapping]``.
 
         """
-        return r[t.JsonMapping].ok({
+        return flext_meltano.r[t.JsonMapping].ok({
             "service": self.target_name,
             "status": "active",
             "type": "target",

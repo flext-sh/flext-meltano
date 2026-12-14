@@ -10,7 +10,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from tests import c, meltano, tm
+import tests
+from tests import c
 
 
 class TestsFlextMeltanoTargetAbstractions:
@@ -19,13 +20,13 @@ class TestsFlextMeltanoTargetAbstractions:
     @staticmethod
     def test_target_factory_binds_sink_name_and_leaves_other_roles_unset() -> None:
         """target() returns a success bound to the sink name, source/xform unset."""
-        result = meltano.target("target-jsonl")
+        result = tests.meltano.target("target-jsonl")
 
-        tm.ok(result)
+        tests.tm.ok(result)
         service = result.value
-        tm.that(service.sink_name, eq="target-jsonl")
-        tm.that(service.source_name, none=True)
-        tm.that(service.transformation_name, none=True)
+        tests.tm.that(service.sink_name, eq="target-jsonl")
+        tests.tm.that(service.source_name, none=True)
+        tests.tm.that(service.transformation_name, none=True)
 
     @staticmethod
     @c.Tests.MARK.parametrize(
@@ -34,7 +35,7 @@ class TestsFlextMeltanoTargetAbstractions:
     )
     def test_target_factory_echoes_requested_sink_name(sink_name: str) -> None:
         """target() binds exactly the requested sink name for any target kind."""
-        result = meltano.target(sink_name)
+        result = tests.meltano.target(sink_name)
 
-        tm.ok(result)
-        tm.that(result.value.sink_name, eq=sink_name)
+        tests.tm.ok(result)
+        tests.tm.that(result.value.sink_name, eq=sink_name)

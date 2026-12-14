@@ -15,7 +15,10 @@ if TYPE_CHECKING:
     from singer_sdk import Stream, Tap
 
 import flext_meltano
-from flext_meltano import m, p, t
+from flext_meltano import t
+
+if TYPE_CHECKING:
+    from flext_meltano import p
 
 
 class FlextMeltanoDeclarativeTap:
@@ -121,7 +124,7 @@ class FlextMeltanoDeclarativeTap:
                 context: flext_meltano.FlextMeltanoSingerSdk.SingerContext | None,
             ) -> Iterable[dict[str, Any]]:
                 _ = context
-                request = m.Meltano.FetchRequest(
+                request = flext_meltano.m.Meltano.FetchRequest(
                     stream_name=self.name,
                     config=self._stream_config,
                 )

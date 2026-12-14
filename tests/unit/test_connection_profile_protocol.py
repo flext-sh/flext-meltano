@@ -6,9 +6,13 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import override
+from typing import TYPE_CHECKING, override
 
-from tests import FlextMeltanoDbtServiceBase, m, p, t, tm
+import tests
+from tests import FlextMeltanoDbtServiceBase, m, p
+
+if TYPE_CHECKING:
+    from tests import t
 
 
 class TestsFlextMeltanoDbtConnectionProfile:
@@ -42,7 +46,7 @@ class TestsFlextMeltanoDbtConnectionProfile:
 
         accepted = TestsFlextMeltanoDbtConnectionProfile._accept_profile(profile)
 
-        tm.that(accepted.model_dump(), eq={"type": "test", "project": "dbt-test"})
+        tests.tm.that(accepted.model_dump(), eq={"type": "test", "project": "dbt-test"})
 
     class DbtServiceFixture(FlextMeltanoDbtServiceBase):
         """A concrete dbt consumer with a typed profile."""
@@ -63,10 +67,10 @@ class TestsFlextMeltanoDbtConnectionProfile:
         """The consumer console documents its commands without running dbt."""
         service = TestsFlextMeltanoDbtConnectionProfile.DbtServiceFixture()
         for args in ((), ("-h",), ("--help",)):
-            tm.that(service.cli_main(args), eq=0)
+            tests.tm.that(service.cli_main(args), eq=0)
             captured = capsys.readouterr()
-            tm.that(
+            tests.tm.that(
                 captured.out,
                 eq="Usage: dbt {run,test,compile,docs} [models ...]\n",
             )
-            tm.that(captured.err, eq="")
+            tests.tm.that(captured.err, eq="")

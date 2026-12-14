@@ -11,7 +11,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from tests import c, m, t, tm, u
+import tests
+from tests import c, t
 
 
 class TestsFlextMeltanoProtocolsPlugin:
@@ -22,7 +23,7 @@ class TestsFlextMeltanoProtocolsPlugin:
     @staticmethod
     def test_catalog_builds_entries_from_payload() -> None:
         """model_validate exposes stream identifiers on the built entries."""
-        catalog = m.Meltano.SingerCatalog.model_validate({
+        catalog = tests.m.Meltano.SingerCatalog.model_validate({
             "streams": [
                 {
                     c.ProcessingMode.STREAM: "users",
@@ -33,22 +34,22 @@ class TestsFlextMeltanoProtocolsPlugin:
         })
 
         entry = catalog.streams[0]
-        tm.that(entry.stream, eq="users")
-        tm.that(entry.tap_stream_id, eq="users")
+        tests.tm.that(entry.stream, eq="users")
+        tests.tm.that(entry.tap_stream_id, eq="users")
 
     @staticmethod
     def test_catalog_defaults_message_type_to_catalog() -> None:
         """A catalog without an explicit type defaults to the CATALOG marker."""
-        catalog = m.Meltano.SingerCatalog.model_validate({"streams": []})
+        catalog = tests.m.Meltano.SingerCatalog.model_validate({"streams": []})
 
-        tm.that(catalog.type.value, eq="CATALOG")
+        tests.tm.that(catalog.type.value, eq="CATALOG")
 
     @staticmethod
     def test_empty_streams_validate_to_empty_sequence() -> None:
         """An empty stream list is a valid catalog with no entries."""
-        catalog = m.Meltano.SingerCatalog.model_validate({"streams": []})
+        catalog = tests.m.Meltano.SingerCatalog.model_validate({"streams": []})
 
-        tm.that(len(catalog.streams), eq=0)
+        tests.tm.that(len(catalog.streams), eq=0)
 
     @staticmethod
     @c.Tests.MARK.parametrize(
@@ -66,16 +67,16 @@ class TestsFlextMeltanoProtocolsPlugin:
             ],
         }
 
-        catalog = m.Meltano.SingerCatalog.model_validate(payload)
+        catalog = tests.m.Meltano.SingerCatalog.model_validate(payload)
 
-        tm.that(tuple(entry.stream for entry in catalog.streams), eq=stream_names)
+        tests.tm.that(tuple(entry.stream for entry in catalog.streams), eq=stream_names)
 
     # --- aliasing / roundtrip -------------------------------------------
 
     @staticmethod
     def test_schema_alias_populates_schema_definition() -> None:
         """The 'schema' input key is exposed via the schema_definition field."""
-        catalog = m.Meltano.SingerCatalog.model_validate({
+        catalog = tests.m.Meltano.SingerCatalog.model_validate({
             "streams": [
                 {
                     c.ProcessingMode.STREAM: "users",
@@ -85,12 +86,12 @@ class TestsFlextMeltanoProtocolsPlugin:
             ],
         })
 
-        tm.that(catalog.streams[0].schema_definition, eq={"type": "object"})
+        tests.tm.that(catalog.streams[0].schema_definition, eq={"type": "object"})
 
     @staticmethod
     def test_dump_by_alias_re_emits_schema_key() -> None:
         """Serializing by alias round-trips schema_definition back to 'schema'."""
-        entry = m.Meltano.SingerCatalogEntry.model_validate({
+        entry = tests.m.Meltano.SingerCatalogEntry.model_validate({
             c.ProcessingMode.STREAM: "users",
             "tap_stream_id": "users",
             "schema": {"type": "object"},
@@ -98,7 +99,7 @@ class TestsFlextMeltanoProtocolsPlugin:
 
         dumped = entry.model_dump(by_alias=True)
 
-        tm.that(dumped["schema"], eq={"type": "object"})
+        tests.tm.that(dumped["schema"], eq={"type": "object"})
 
     @staticmethod
     def test_catalog_roundtrip_is_idempotent() -> None:
@@ -118,38 +119,42 @@ class TestsFlextMeltanoProtocolsPlugin:
             ],
         }
 
-        first = m.Meltano.SingerCatalog.model_validate(source)
-        second = m.Meltano.SingerCatalog.model_validate(first.model_dump(by_alias=True))
+        first = tests.m.Meltano.SingerCatalog.model_validate(source)
+        second = tests.m.Meltano.SingerCatalog.model_validate(
+            first.model_dump(by_alias=True)
+        )
 
-        tm.that(second.model_dump(by_alias=True), eq=first.model_dump(by_alias=True))
+        tests.tm.that(
+            second.model_dump(by_alias=True), eq=first.model_dump(by_alias=True)
+        )
 
     # --- optional fields / invariants -----------------------------------
 
     @staticmethod
     def test_optional_entry_fields_default_to_none() -> None:
         """Unset optional entry fields expose None through the public API."""
-        entry = m.Meltano.SingerCatalogEntry.model_validate({
+        entry = tests.m.Meltano.SingerCatalogEntry.model_validate({
             c.ProcessingMode.STREAM: "users",
             "tap_stream_id": "users",
             "schema": {},
         })
 
-        tm.that(entry.replication_key, none=True)
-        tm.that(entry.is_view, none=True)
-        tm.that(entry.table_name, none=True)
-        tm.that(entry.row_count, none=True)
+        tests.tm.that(entry.replication_key, none=True)
+        tests.tm.that(entry.is_view, none=True)
+        tests.tm.that(entry.table_name, none=True)
+        tests.tm.that(entry.row_count, none=True)
 
     @staticmethod
     def test_entry_accepts_replication_method_enum_value() -> None:
         """A supplied replication method surfaces as the typed enum value."""
-        entry = m.Meltano.SingerCatalogEntry.model_validate({
+        entry = tests.m.Meltano.SingerCatalogEntry.model_validate({
             c.ProcessingMode.STREAM: "users",
             "tap_stream_id": "users",
             "schema": {},
             "replication_method": "INCREMENTAL",
         })
 
-        tm.that(
+        tests.tm.that(
             entry.replication_method,
             eq=c.Meltano.SingerReplicationMethod.INCREMENTAL,
         )
@@ -170,13 +175,13 @@ class TestsFlextMeltanoProtocolsPlugin:
         payload: t.JsonMapping,
     ) -> None:
         """Omitting any required entry field fails validation for that field."""
-        with u.Tests.raises(m.ValidationError) as excinfo:
-            m.Meltano.SingerCatalogEntry.model_validate(payload)
+        with tests.u.Tests.raises(tests.m.ValidationError) as excinfo:
+            tests.m.Meltano.SingerCatalogEntry.model_validate(payload)
 
         reported = {
             str(part) for error in excinfo.value.errors() for part in error["loc"]
         }
-        tm.that(reported, has=omitted)
+        tests.tm.that(reported, has=omitted)
 
     # --- plugin definition mapping contract -----------------------------
 
@@ -189,8 +194,8 @@ class TestsFlextMeltanoProtocolsPlugin:
             "pip_url": "git+https://github.com/example/tap-postgres.git",
         }
 
-        tm.that(plugin_def["name"], eq="tap-postgres")
-        tm.that(len(plugin_def), eq=3)
+        tests.tm.that(plugin_def["name"], eq="tap-postgres")
+        tests.tm.that(len(plugin_def), eq=3)
 
     @staticmethod
     def test_meltano_typing_namespace_excludes_legacy_singer_aliases() -> None:
@@ -201,4 +206,4 @@ class TestsFlextMeltanoProtocolsPlugin:
             "PluginCatalog",
             "PluginDefinition",
         ):
-            tm.that(not hasattr(t.Meltano, legacy), truth=True)
+            tests.tm.that(not hasattr(t.Meltano, legacy), truth=True)

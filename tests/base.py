@@ -10,7 +10,8 @@ from typing import override
 
 from flext_tests import FlextTestsServiceBase
 
-from tests import TestsFlextMeltanoSettings, m, p
+import tests
+from tests import p
 
 
 class TestsFlextMeltanoServiceBase(FlextTestsServiceBase):
@@ -21,7 +22,9 @@ class TestsFlextMeltanoServiceBase(FlextTestsServiceBase):
     @classmethod
     @override
     def runtime_bootstrap_options(cls) -> p.RuntimeBootstrapOptions:
-        return m.RuntimeBootstrapOptions(settings_type=TestsFlextMeltanoSettings)
+        return tests.m.RuntimeBootstrapOptions(
+            settings_type=tests.TestsFlextMeltanoSettings
+        )
 
 
 s = TestsFlextMeltanoServiceBase
