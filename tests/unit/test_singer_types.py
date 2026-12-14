@@ -31,10 +31,10 @@ class TestsFlextMeltanoTypesSinger:
         tm.that(t is TestsFlextMeltanoTypes, truth=True)
 
     @staticmethod
-    def test_meltano_namespace_composes_singer_surface() -> None:
-        """Singer schema alias is composed into t.Meltano; SDK wrappers live on m."""
-        tm.that(hasattr(t.Meltano, "SingerSchema"), truth=True)
-        tm.that(not hasattr(t.Meltano, "SingerArrayType"), truth=True)
+    def test_typings_exclude_runtime_sdk_wrappers() -> None:
+        """Keep runtime SDK types outside the native typing facade."""
+        tm.that(hasattr(t.Meltano, "SingerSchema"), truth=False)
+        tm.that(hasattr(t.Meltano, "SingerArrayType"), truth=False)
 
     @staticmethod
     def test_facade_exposes_tests_namespace_alongside_meltano() -> None:
