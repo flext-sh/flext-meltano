@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from abc import ABC
 
+import singer_sdk.singerlib as singer_sdk_singerlib
 import singer_sdk.typing as singer_sdk_typing
 from singer_sdk import Sink
 from singer_sdk.helpers.types import Context, Record
@@ -33,6 +34,8 @@ class FlextMeltanoSingerSdk:
 
     type SingerContext = Context
     type SingerRecord = Record
+
+    SingerSchema = singer_sdk_singerlib.Schema
 
     SingerArrayType = singer_sdk_typing.ArrayType
     SingerBooleanType = singer_sdk_typing.BooleanType

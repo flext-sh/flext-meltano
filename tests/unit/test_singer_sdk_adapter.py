@@ -12,6 +12,7 @@ SPDX-License-Identifier: MIT
 from __future__ import annotations
 
 import flext_infra
+import singer_sdk.singerlib as singer_sdk_singerlib
 
 import flext_meltano
 import tests
@@ -25,6 +26,27 @@ class TestsFlextMeltanoSingerSdkAdapter:
         ("target", "target-jsonl", "sink_name"),
         ("dbt", "analytics", "transformation_name"),
     )
+
+    @staticmethod
+    def test_sdk_schema_preserves_native_construction_and_wire_format() -> None:
+        """The SDK owner exposes the native schema constructor and serialization."""
+        schema_type = flext_meltano.FlextMeltanoSingerSdk.SingerSchema
+        schema = schema_type(
+            type="object",
+            properties={"id": schema_type(type="integer")},
+            required=["id"],
+        )
+
+        tests.tm.that(schema_type is singer_sdk_singerlib.Schema, truth=True)
+        tests.tm.that(schema, is_=singer_sdk_singerlib.Schema)
+        tests.tm.that(
+            schema.to_dict(),
+            eq={
+                "type": "object",
+                "properties": {"id": {"type": "integer"}},
+                "required": ["id"],
+            },
+        )
 
     @staticmethod
     def test_tap_factory_binds_source_role_only() -> None:

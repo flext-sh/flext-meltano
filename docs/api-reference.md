@@ -33,6 +33,7 @@ from flext_meltano import (
     FlextMeltanoAbstractions,  # Meltano runtime abstraction (tap entry points)
     FlextMeltanoDbtServiceBase,  # dbt consumer base
     FlextMeltanoLibraryRunner,  # dbt transformation runner
+    FlextMeltanoSingerSdk,  # native Singer runtime types, loaded on access
     FlextMeltanoSingerTapAdapter,  # bridge for a singer_sdk tap instance
     FlextMeltanoTapServiceBase,  # Singer tap consumer base
     FlextMeltanoTargetAbstractions,  # Singer target entry-point base
@@ -51,6 +52,7 @@ public_surface = (
     FlextMeltanoAbstractions,
     FlextMeltanoDbtServiceBase,
     FlextMeltanoLibraryRunner,
+    FlextMeltanoSingerSdk,
     FlextMeltanoSingerTapAdapter,
     FlextMeltanoTapServiceBase,
     FlextMeltanoTargetAbstractions,
@@ -113,8 +115,9 @@ drivers over these bases (ADR-006):
 - `u.Meltano.process_stdin(handler)` — route Singer SCHEMA/RECORD/STATE
   messages from stdin to a `p.Meltano.SingerTargetHandler`.
 - `u.Meltano.build_catalog_entry(...)` — build an `m.Meltano.SingerCatalogEntry`.
-- `m.Meltano.Singer*` — the Singer SDK base classes and typing wrappers
-  (`SingerTapBase`, `SingerStreamBase`, `SingerProperty`, ...).
+- `FlextMeltanoSingerSdk.Singer*` — the Singer SDK base classes, runtime schema,
+  and typing wrappers (`SingerTapBase`, `SingerStreamBase`, `SingerSchema`,
+  `SingerProperty`, ...), loaded through the package root on first access.
 
 ## Pipeline Manager and CLI
 
@@ -132,7 +135,7 @@ The `flext-meltano` console script (`flext_meltano.cli:main`) exposes `version`,
 - `p.Meltano` — `MeltanoExecutor`, `DbtConnectionProfile`, `SingerTapInstance`,
   `RecordFetcher`, `SingerDrainSink`, `SingerTargetHandler`.
 - `t.Meltano` — `DbtProject`, `NestedStrMapping`, `ValidatorInput`,
-  `SingerSchema`, `NormalizedValue`, `MutableContainerValueMapping`.
+  `NormalizedValue`, `MutableContainerValueMapping`.
 - `c.Meltano` — Meltano/Singer/dbt enumerations and runtime constants.
 
 ## Integration Examples
