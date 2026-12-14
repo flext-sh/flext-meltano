@@ -1,9 +1,4 @@
-"""Declarative Singer tap builder — the only tap-side ``singer_sdk`` bridge.
-
-Turns a declarative ``m.Meltano.TapSpec`` plus a consumer ``p.Meltano.RecordFetcher``
-into a real ``singer_sdk`` tap with a working flat Singer CLI. Consumer tap
-projects declare streams as data and fetch records with their own domain library;
-they never import ``singer_sdk`` — this module is the single place that does.
+"""Build Singer taps from FLEXT specs with the lazy Meltano SDK adapter.
 
 Copyright (c) 2026 FLEXT Team. All rights reserved.
 SPDX-License-Identifier: MIT
@@ -14,10 +9,12 @@ from __future__ import annotations
 import signal
 import threading
 from collections.abc import Iterable, Sequence
-from typing import Any, override
+from typing import TYPE_CHECKING, Any, override
 
-from singer_sdk import Stream, Tap
+if TYPE_CHECKING:
+    from singer_sdk import Stream, Tap
 
+import flext_meltano
 from flext_meltano import m, p, t
 
 
@@ -76,7 +73,7 @@ class FlextMeltanoDeclarativeTap:
         """
         stream_specs = tuple(spec.streams)
 
-        class _DeclarativeStream(Stream):
+        class _DeclarativeStream(flext_meltano.FlextMeltanoSingerSdk.SingerStreamBase):
             """A Singer stream whose records come from the FLEXT fetcher."""
 
             def __init__(
@@ -121,7 +118,7 @@ class FlextMeltanoDeclarativeTap:
             @override
             def get_records(
                 self,
-                context: m.Meltano.SingerContext | None,
+                context: flext_meltano.FlextMeltanoSingerSdk.SingerContext | None,
             ) -> Iterable[dict[str, Any]]:
                 _ = context
                 request = m.Meltano.FetchRequest(
@@ -137,7 +134,7 @@ class FlextMeltanoDeclarativeTap:
                     raise RuntimeError(msg)
                 return [dict(record) for record in result.value.records]
 
-        class _DeclarativeTap(Tap):
+        class _DeclarativeTap(flext_meltano.FlextMeltanoSingerSdk.SingerTapBase):
             """A Singer tap that discovers the declared streams."""
 
             @override
