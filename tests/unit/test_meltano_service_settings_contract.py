@@ -8,12 +8,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+import flext_infra
 from flext_cli import config as cli_config
 
 import flext_meltano
 import tests
 from flext_meltano import FlextMeltanoConfig
-from tests import c
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 class TestsFlextMeltanoServiceSettingsContract:
     """Tests for the settings contract of ``FlextMeltanoServiceBase`` services."""
 
-    pytestmark = c.Tests.MARK.unit
+    pytestmark = flext_infra.FlextInfraTestRunner.nodes.mark.unit
 
     class YamlConfig(FlextMeltanoConfig):
         """Real config subclass consuming the typed SSOT round-trip payload."""
@@ -44,7 +44,9 @@ class TestsFlextMeltanoServiceSettingsContract:
         tests.tm.that(cli_config is not current, truth=True)
         before = current.model_dump()
         for field_name, value in before.items():
-            with tests.u.Tests.raises(tests.m.ValidationError, match="frozen_instance"):
+            with flext_infra.FlextInfraTestRunner.nodes.raises(
+                tests.m.ValidationError, match="frozen_instance"
+            ):
                 setattr(current, field_name, value)
         tests.tm.that(current.model_dump(), eq=before)
 
@@ -88,7 +90,7 @@ class TestsFlextMeltanoServiceSettingsContract:
                 tests.tm.that(loaded is not flext_meltano.config, truth=True)
                 tests.tm.that(loaded.model_dump(), eq=expected.model_dump())
                 for field_name, value in loaded.model_dump().items():
-                    with tests.u.Tests.raises(
+                    with flext_infra.FlextInfraTestRunner.nodes.raises(
                         tests.m.ValidationError, match="frozen_instance"
                     ):
                         setattr(loaded, field_name, value)

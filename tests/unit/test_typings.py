@@ -13,6 +13,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
+
 import tests
 from tests import c
 
@@ -21,7 +23,9 @@ class TestsFlextMeltanoTypingsUnit:
     """Behavioral contract for the flat ``t.Meltano`` namespace and models."""
 
     @staticmethod
-    @c.Tests.MARK.parametrize("dbt_type_name", ["DbtProject"])
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        "dbt_type_name", ["DbtProject"]
+    )
     def test_dbt_types_are_flat_members_of_meltano_namespace(
         dbt_type_name: str,
     ) -> None:
@@ -30,7 +34,7 @@ class TestsFlextMeltanoTypingsUnit:
         tests.tm.that(getattr(tests.t.Meltano, dbt_type_name), none=False)
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         "composition_type_name",
         [
             "NestedStrMapping",
@@ -56,7 +60,7 @@ class TestsFlextMeltanoTypingsUnit:
         tests.tm.that(len(composed), eq=2)
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         "legacy_namespace",
         ["Singer", "Dbt", "Project", "Pipeline", "Bridge", "CLI", "ELT", "Processing"],
     )
@@ -65,7 +69,7 @@ class TestsFlextMeltanoTypingsUnit:
         tests.tm.that(not hasattr(tests.t.Meltano, legacy_namespace), truth=True)
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         "removed_alias",
         [
             "MeltanoConfigDict",
@@ -102,7 +106,9 @@ class TestsFlextMeltanoTypingsUnit:
         tests.tm.that(not hasattr(tests.t.Meltano, "JsonMapping"), truth=True)
 
     @staticmethod
-    @c.Tests.MARK.parametrize("wrapper_name", ["SingerProperty", "SingerStringType"])
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        "wrapper_name", ["SingerProperty", "SingerStringType"]
+    )
     def test_runtime_singer_sdk_wrappers_live_on_models_not_typings(
         wrapper_name: str,
     ) -> None:
@@ -155,5 +161,5 @@ class TestsFlextMeltanoTypingsUnit:
     @staticmethod
     def test_singer_catalog_entry_rejects_missing_required_fields() -> None:
         """Constructing without required fields raises a validation error."""
-        with tests.u.Tests.raises(tests.m.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(tests.m.ValidationError):
             tests.m.Meltano.SingerCatalogEntry.model_validate({})

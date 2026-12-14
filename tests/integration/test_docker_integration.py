@@ -16,6 +16,7 @@ from __future__ import annotations
 from types import ModuleType
 from typing import TYPE_CHECKING
 
+import flext_infra
 import pytest
 from flext_tests import FlextTestsDocker
 
@@ -38,7 +39,9 @@ class TestsFlextMeltanoDockerIntegration:
             The resulting ``psycopg2.extensions.connection``.
 
         """
-        psycopg2: ModuleType = tests.u.Tests.importorskip("psycopg2")
+        psycopg2: ModuleType = flext_infra.FlextInfraTestRunner.nodes.importorskip(
+            "psycopg2"
+        )
         return psycopg2.connect(
             host=c.Tests.HOST,
             port=c.Tests.POSTGRES_PORT,
@@ -56,7 +59,7 @@ class TestsFlextMeltanoDockerIntegration:
             The resulting ``redis.Redis[bytes]``.
 
         """
-        redis: ModuleType = tests.u.Tests.importorskip("redis")
+        redis: ModuleType = flext_infra.FlextInfraTestRunner.nodes.importorskip("redis")
         return redis.Redis(
             host=c.Tests.HOST,
             port=c.Tests.REDIS_PORT,
@@ -64,8 +67,8 @@ class TestsFlextMeltanoDockerIntegration:
         )
 
     @staticmethod
-    @c.Tests.MARK.docker
-    @c.Tests.MARK.integration
+    @flext_infra.FlextInfraTestRunner.nodes.mark.docker
+    @flext_infra.FlextInfraTestRunner.nodes.mark.integration
     def test_postgres_service_endpoint_is_published(
         postgres_service: str,
     ) -> None:
@@ -73,15 +76,15 @@ class TestsFlextMeltanoDockerIntegration:
         tests.tm.that(postgres_service, eq=f"{c.LOCALHOST}:{c.Tests.POSTGRES_PORT}")
 
     @staticmethod
-    @c.Tests.MARK.docker
-    @c.Tests.MARK.integration
+    @flext_infra.FlextInfraTestRunner.nodes.mark.docker
+    @flext_infra.FlextInfraTestRunner.nodes.mark.integration
     def test_redis_service_endpoint_is_published(redis_service: str) -> None:
         """Redis fixture yields the published host:port endpoint."""
         tests.tm.that(redis_service, eq=f"{c.LOCALHOST}:{c.Tests.REDIS_PORT}")
 
     @staticmethod
-    @c.Tests.MARK.docker
-    @c.Tests.MARK.integration
+    @flext_infra.FlextInfraTestRunner.nodes.mark.docker
+    @flext_infra.FlextInfraTestRunner.nodes.mark.integration
     def test_meltano_service_endpoint_has_valid_port(
         meltano_service: str,
     ) -> None:
@@ -91,8 +94,8 @@ class TestsFlextMeltanoDockerIntegration:
         tests.tm.that(int(port), gt=0)
 
     @staticmethod
-    @c.Tests.MARK.docker
-    @c.Tests.MARK.integration
+    @flext_infra.FlextInfraTestRunner.nodes.mark.docker
+    @flext_infra.FlextInfraTestRunner.nodes.mark.integration
     def test_ready_probe_returns_boolean_result_for_each_service(
         docker_services: FlextTestsDocker,
     ) -> None:
@@ -100,16 +103,20 @@ class TestsFlextMeltanoDockerIntegration:
         postgres_ready = docker_services.ready(port=c.Tests.POSTGRES_PORT)
         redis_ready = docker_services.ready(port=c.Tests.REDIS_PORT)
         if postgres_ready.failure or redis_ready.failure:
-            tests.u.Tests.skip("Docker readiness probe unavailable")
+            flext_infra.FlextInfraTestRunner.nodes.skip(
+                "Docker readiness probe unavailable"
+            )
         tests.tm.that(postgres_ready.value, is_=bool)
         tests.tm.that(redis_ready.value, is_=bool)
         if not (postgres_ready.value and redis_ready.value):
-            tests.u.Tests.skip("Docker services not fully ready")
+            flext_infra.FlextInfraTestRunner.nodes.skip(
+                "Docker services not fully ready"
+            )
 
     @staticmethod
-    @c.Tests.MARK.docker
-    @c.Tests.MARK.integration
-    @c.Tests.MARK.slow
+    @flext_infra.FlextInfraTestRunner.nodes.mark.docker
+    @flext_infra.FlextInfraTestRunner.nodes.mark.integration
+    @flext_infra.FlextInfraTestRunner.nodes.mark.slow
     def test_manual_stack_lifecycle_starts_and_stops_successfully(
         docker_manager: FlextTestsDocker,
     ) -> None:
@@ -121,16 +128,18 @@ class TestsFlextMeltanoDockerIntegration:
             postgres_ready = docker_manager.ready(port=c.Tests.POSTGRES_PORT)
             if postgres_ready.failure or not postgres_ready.value:
                 should_assert_stop = False
-                tests.u.Tests.skip("PostgreSQL service not available")
+                flext_infra.FlextInfraTestRunner.nodes.skip(
+                    "PostgreSQL service not available"
+                )
             tests.tm.that(postgres_ready.value, is_=bool)
         finally:
             stop_result = docker_manager.down()
             if should_assert_stop:
                 tests.tm.ok(stop_result)
 
-    @c.Tests.MARK.docker
-    @c.Tests.MARK.integration
-    @c.Tests.MARK.usefixtures("postgres_service")
+    @flext_infra.FlextInfraTestRunner.nodes.mark.docker
+    @flext_infra.FlextInfraTestRunner.nodes.mark.integration
+    @flext_infra.FlextInfraTestRunner.nodes.mark.usefixtures("postgres_service")
     def test_postgres_round_trips_inserted_row(self) -> None:
         """A row written to PostgreSQL is read back unchanged (real round-trip)."""
         conn: psycopg2.extensions.connection | None = None
@@ -155,9 +164,9 @@ class TestsFlextMeltanoDockerIntegration:
             pytest.fail("PostgreSQL round-trip returned no row")
         tests.tm.that(result[1], eq="test_record")
 
-    @c.Tests.MARK.docker
-    @c.Tests.MARK.integration
-    @c.Tests.MARK.usefixtures("redis_service")
+    @flext_infra.FlextInfraTestRunner.nodes.mark.docker
+    @flext_infra.FlextInfraTestRunner.nodes.mark.integration
+    @flext_infra.FlextInfraTestRunner.nodes.mark.usefixtures("redis_service")
     def test_redis_round_trips_string_and_list_values(self) -> None:
         """Values written to Redis are read back unchanged (real round-trip)."""
         client: redis.Redis[bytes] | None = None

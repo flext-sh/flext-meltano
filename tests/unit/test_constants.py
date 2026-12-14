@@ -12,6 +12,8 @@ from __future__ import annotations
 
 from enum import StrEnum
 
+import flext_infra
+
 import tests
 from tests import c
 
@@ -20,7 +22,7 @@ class TestsFlextMeltanoConstantsUnit:
     """Public-contract test suite for c.Meltano constants."""
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("member", "expected"),
         [
             ("EXTRACTORS", "extractors"),

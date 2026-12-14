@@ -13,6 +13,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+import flext_infra
+
 import tests
 from flext_meltano import FlextMeltanoCli
 from tests import c, u
@@ -24,7 +26,7 @@ if TYPE_CHECKING:
 class TestsFlextMeltanoCliSmallManagers:
     """Exercise the public ``run`` contract of the Meltano CLI facade."""
 
-    @u.Tests.fixture
+    @flext_infra.FlextInfraTestRunner.nodes.fixture
     @staticmethod
     def meltano_cli() -> FlextMeltanoCli:
         """Provide a freshly constructed CLI facade for each test.
@@ -76,7 +78,7 @@ class TestsFlextMeltanoCliSmallManagers:
         tests.tm.ok("status" in payload)
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         c.HandlerMode.COMMAND,
         [c.Meltano.CliCommand.TAP, c.Meltano.CliCommand.TARGET],
     )

@@ -11,9 +11,10 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
+
 import flext_meltano
 import tests
-from tests import c
 
 
 class TestsFlextMeltanoSingerSdkAdapter:
@@ -59,7 +60,7 @@ class TestsFlextMeltanoSingerSdkAdapter:
         tests.tm.that(facade.transformation_name, eq="analytics")
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("factory", "name", "role_field"),
         _FACTORY_CASES,
     )
@@ -76,7 +77,7 @@ class TestsFlextMeltanoSingerSdkAdapter:
         tests.tm.that(getattr(facade, role_field), eq=name)
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("factory", "name", "role_field"),
         _FACTORY_CASES,
     )
@@ -127,7 +128,7 @@ class TestsFlextMeltanoSingerSdkAdapter:
         tests.tm.that(tests.meltano.transformation_name, none=True)
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("factory", "name"),
         [("tap", "tap-csv"), ("target", "target-jsonl"), ("dbt", "analytics")],
     )

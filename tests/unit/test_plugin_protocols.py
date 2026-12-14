@@ -11,6 +11,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
+
 import tests
 from tests import c, t
 
@@ -52,7 +54,7 @@ class TestsFlextMeltanoProtocolsPlugin:
         tests.tm.that(len(catalog.streams), eq=0)
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         "stream_names",
         [("users",), ("users", "orders"), ("a", "b", "c")],
     )
@@ -162,7 +164,7 @@ class TestsFlextMeltanoProtocolsPlugin:
     # --- error paths -----------------------------------------------------
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("omitted", "payload"),
         [
             ("tap_stream_id", {c.ProcessingMode.STREAM: "users", "schema": {}}),
@@ -175,7 +177,9 @@ class TestsFlextMeltanoProtocolsPlugin:
         payload: t.JsonMapping,
     ) -> None:
         """Omitting any required entry field fails validation for that field."""
-        with tests.u.Tests.raises(tests.m.ValidationError) as excinfo:
+        with flext_infra.FlextInfraTestRunner.nodes.raises(
+            tests.m.ValidationError
+        ) as excinfo:
             tests.m.Meltano.SingerCatalogEntry.model_validate(payload)
 
         reported = {

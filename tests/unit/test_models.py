@@ -11,6 +11,7 @@ from collections.abc import MutableMapping
 from operator import methodcaller
 from types import MappingProxyType
 
+import flext_infra
 from jsonschema import Draft202012Validator, ValidationError, validate
 
 import tests
@@ -24,7 +25,7 @@ class TestsFlextMeltanoModelsUnit:
         """Public contract for normalized, read-only pipeline ingress."""
 
         @staticmethod
-        @c.Tests.MARK.parametrize(
+        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
             "values",
             [
                 {"extractor_name": "tap-example"},
@@ -41,7 +42,9 @@ class TestsFlextMeltanoModelsUnit:
             })
             tests.tm.that(payload.values, eq=values)
             tests.tm.that(isinstance(payload.values, MappingProxyType), truth=True)
-            with tests.u.Tests.raises(AttributeError, match=c.MergeStrategy.UPDATE):
+            with flext_infra.FlextInfraTestRunner.nodes.raises(
+                AttributeError, match=c.MergeStrategy.UPDATE
+            ):
                 methodcaller(c.MergeStrategy.UPDATE, {"unexpected": True})(
                     payload.values
                 )
@@ -86,10 +89,12 @@ class TestsFlextMeltanoModelsUnit:
             tests.tm.that(settings.tap_version, eq="1.0.0")
 
         @staticmethod
-        @c.Tests.MARK.parametrize("blank_tap_type", ["", "   "])
+        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+            "blank_tap_type", ["", "   "]
+        )
         def test_tap_config_rejects_blank_tap_type(blank_tap_type: str) -> None:
             """Test tap config rejects blank tap type."""
-            with tests.u.Tests.raises(
+            with flext_infra.FlextInfraTestRunner.nodes.raises(
                 c.ValidationError, match="tap_type cannot be empty"
             ):
                 tests.m.Meltano.TapConfig(
@@ -100,7 +105,7 @@ class TestsFlextMeltanoModelsUnit:
         @staticmethod
         def test_tap_config_rejects_empty_connection_config() -> None:
             """Test tap config rejects empty connection config."""
-            with tests.u.Tests.raises(
+            with flext_infra.FlextInfraTestRunner.nodes.raises(
                 c.ValidationError,
                 match="Connection configuration cannot be empty",
             ):
@@ -109,7 +114,9 @@ class TestsFlextMeltanoModelsUnit:
         @staticmethod
         def test_tap_config_rejects_non_mapping_connection_config() -> None:
             """Test tap config rejects non mapping connection config."""
-            with tests.u.Tests.raises(c.ValidationError, match="valid dictionary"):
+            with flext_infra.FlextInfraTestRunner.nodes.raises(
+                c.ValidationError, match="valid dictionary"
+            ):
                 tests.m.Meltano.TapConfig.model_validate({
                     "tap_type": "tap-postgres",
                     "connection_config": "invalid",
@@ -162,7 +169,7 @@ class TestsFlextMeltanoModelsUnit:
         @staticmethod
         def test_target_config_rejects_blank_target_type() -> None:
             """Test target config rejects blank target type."""
-            with tests.u.Tests.raises(
+            with flext_infra.FlextInfraTestRunner.nodes.raises(
                 c.ValidationError, match="target_type cannot be empty"
             ):
                 tests.m.Meltano.TargetConfig(target_type="")
@@ -170,7 +177,9 @@ class TestsFlextMeltanoModelsUnit:
         @staticmethod
         def test_target_config_rejects_non_integer_batch_size() -> None:
             """Test target config rejects non integer batch size."""
-            with tests.u.Tests.raises(c.ValidationError, match="valid integer"):
+            with flext_infra.FlextInfraTestRunner.nodes.raises(
+                c.ValidationError, match="valid integer"
+            ):
                 tests.m.Meltano.TargetConfig.model_validate({
                     "target_type": "target-csv",
                     "batch_size": "invalid",
@@ -254,7 +263,9 @@ class TestsFlextMeltanoModelsUnit:
             tests.tm.that(option["token"], eq=marker)
 
         @staticmethod
-        @c.Tests.MARK.parametrize("supplied", [False, True])
+        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+            "supplied", [False, True]
+        )
         def test_readonly_stream_config_serialization_roundtrip(
             *,
             supplied: bool,
@@ -282,7 +293,7 @@ class TestsFlextMeltanoModelsUnit:
                     tests.tm.that(
                         not isinstance(stream_config, MutableMapping), truth=True
                     )
-                    with tests.u.Tests.raises(
+                    with flext_infra.FlextInfraTestRunner.nodes.raises(
                         AttributeError, match=c.MergeStrategy.UPDATE
                     ):
                         methodcaller(c.MergeStrategy.UPDATE, {"users": "changed"})(
@@ -340,7 +351,7 @@ class TestsFlextMeltanoModelsUnit:
                     [{"id": 1}],
                 )
                 for invalid in invalid_records:
-                    with tests.u.Tests.raises(ValidationError):
+                    with flext_infra.FlextInfraTestRunner.nodes.raises(ValidationError):
                         validate(invalid, schema, cls=Draft202012Validator)
             tests.tm.that(stream.stream_schema, eq=schema_input)
             tests.tm.that(schema_input, lacks="type")
@@ -382,7 +393,9 @@ class TestsFlextMeltanoModelsUnit:
         @staticmethod
         def test_stream_info_rejects_empty_stream_name() -> None:
             """Test stream info rejects empty stream name."""
-            with tests.u.Tests.raises(c.ValidationError, match="at least 1 character"):
+            with flext_infra.FlextInfraTestRunner.nodes.raises(
+                c.ValidationError, match="at least 1 character"
+            ):
                 tests.m.Meltano.StreamInfo(
                     stream_name="",
                     stream_schema={"type": "object"},
@@ -392,7 +405,7 @@ class TestsFlextMeltanoModelsUnit:
         @staticmethod
         def test_stream_info_rejects_records_without_batches() -> None:
             """Test stream info rejects records without batches."""
-            with tests.u.Tests.raises(
+            with flext_infra.FlextInfraTestRunner.nodes.raises(
                 c.ValidationError,
                 match="Records loaded but no batches processed",
             ):
@@ -407,7 +420,9 @@ class TestsFlextMeltanoModelsUnit:
         @staticmethod
         def test_stream_info_rejects_unknown_status() -> None:
             """Test stream info rejects unknown status."""
-            with tests.u.Tests.raises(c.ValidationError, match="Status must be one of"):
+            with flext_infra.FlextInfraTestRunner.nodes.raises(
+                c.ValidationError, match="Status must be one of"
+            ):
                 tests.m.Meltano.StreamInfo(
                     stream_name="users",
                     stream_schema={"type": "object"},
@@ -418,7 +433,9 @@ class TestsFlextMeltanoModelsUnit:
         @staticmethod
         def test_stream_info_rejects_non_mapping_schema() -> None:
             """Test stream info rejects non mapping schema."""
-            with tests.u.Tests.raises(c.ValidationError, match="valid dictionary"):
+            with flext_infra.FlextInfraTestRunner.nodes.raises(
+                c.ValidationError, match="valid dictionary"
+            ):
                 tests.m.Meltano.StreamInfo.model_validate({
                     "stream_name": "users",
                     "stream_schema": "invalid",

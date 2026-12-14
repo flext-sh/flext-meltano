@@ -10,8 +10,9 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
+
 import tests
-from tests import c
 
 
 class TestsFlextMeltanoTargetAbstractions:
@@ -29,7 +30,7 @@ class TestsFlextMeltanoTargetAbstractions:
         tests.tm.that(service.transformation_name, none=True)
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         "sink_name",
         ["target-jsonl", "target-postgres", "target-snowflake"],
     )

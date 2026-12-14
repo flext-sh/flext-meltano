@@ -10,6 +10,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+import flext_infra
 import pytest
 from flext_tests import FlextTestsDocker
 
@@ -28,7 +29,7 @@ MELTANO_COMPONENT_CASES: tuple[t.Tests.ComponentCase, ...] = (
 MELTANO_COMPONENT_IDS: Sequence[str] = ("tap", "target", "dbt")
 
 
-@u.Tests.fixture(
+@flext_infra.FlextInfraTestRunner.nodes.fixture(
     params=tuple(range(len(MELTANO_COMPONENT_CASES))),
     ids=MELTANO_COMPONENT_IDS,
 )
@@ -44,7 +45,7 @@ def meltano_component_case(request: t.Tests.FixtureRequest) -> t.Tests.Component
     return MELTANO_COMPONENT_CASES[case_index]
 
 
-@u.Tests.fixture(
+@flext_infra.FlextInfraTestRunner.nodes.fixture(
     params=["version", c.ContextKey.SERVICE_NAME, "status", "handlers"],
     ids=["version", "service-name", "status", "handlers"],
 )
@@ -53,7 +54,7 @@ def meltano_execute_field(request: t.Tests.FixtureRequest) -> str:
     return str(request.param)
 
 
-@u.Tests.fixture
+@flext_infra.FlextInfraTestRunner.nodes.fixture
 def meltano_project_dir() -> Generator[Path]:
     """Temporary Meltano project directory for testing.
 
@@ -67,7 +68,7 @@ def meltano_project_dir() -> Generator[Path]:
         yield project_dir
 
 
-@u.Tests.fixture
+@flext_infra.FlextInfraTestRunner.nodes.fixture
 def meltano_yml_config() -> t.JsonMapping:
     """Sample pipeline.yml configuration for testing.
 
@@ -131,7 +132,7 @@ def meltano_yml_config() -> t.JsonMapping:
     }
 
 
-@u.Tests.fixture
+@flext_infra.FlextInfraTestRunner.nodes.fixture
 def meltano_project(
     meltano_project_dir: Path,
     meltano_yml_config: t.JsonMapping,
@@ -154,7 +155,7 @@ def meltano_project(
     }
 
 
-@u.Tests.fixture
+@flext_infra.FlextInfraTestRunner.nodes.fixture
 def singer_state() -> t.JsonMapping:
     """Sample Singer state for testing.
 
@@ -175,7 +176,7 @@ def singer_state() -> t.JsonMapping:
     }
 
 
-@u.Tests.fixture
+@flext_infra.FlextInfraTestRunner.nodes.fixture
 def docker_manager() -> FlextTestsDocker:
     """Docker manager fixture for Docker-based tests.
 
@@ -198,7 +199,7 @@ def docker_manager() -> FlextTestsDocker:
 _DOCKER_MANAGER_KEY: t.Tests.StashKey[FlextTestsDocker] = pytest.StashKey()
 
 
-@u.Tests.fixture(scope="session")
+@flext_infra.FlextInfraTestRunner.nodes.fixture(scope="session")
 def _docker_stack_release(request: t.Tests.FixtureRequest) -> Generator[None]:
     """Tear the leased docker stack down once after the whole session."""
     yield
@@ -207,7 +208,7 @@ def _docker_stack_release(request: t.Tests.FixtureRequest) -> Generator[None]:
         _ = manager.down()
 
 
-@u.Tests.fixture
+@flext_infra.FlextInfraTestRunner.nodes.fixture
 def docker_services(
     docker_manager: FlextTestsDocker,
     _docker_stack_release: None,
@@ -234,11 +235,13 @@ def require_docker_service(
     """Return a ready Docker service endpoint or skip the test."""
     ready = docker_services.ready(port=port)
     if ready.failure or not ready.value:
-        u.Tests.skip(f"{service_name} service not available")
+        flext_infra.FlextInfraTestRunner.nodes.skip(
+            f"{service_name} service not available"
+        )
     return f"{c.Tests.HOST}:{port}"
 
 
-@u.Tests.fixture
+@flext_infra.FlextInfraTestRunner.nodes.fixture
 def postgres_service(docker_services: FlextTestsDocker) -> str:
     """PostgreSQL service fixture.
 
@@ -253,7 +256,7 @@ def postgres_service(docker_services: FlextTestsDocker) -> str:
     )
 
 
-@u.Tests.fixture
+@flext_infra.FlextInfraTestRunner.nodes.fixture
 def redis_service(docker_services: FlextTestsDocker) -> str:
     """Redis service fixture.
 
@@ -264,7 +267,7 @@ def redis_service(docker_services: FlextTestsDocker) -> str:
     return require_docker_service(docker_services, c.Tests.REDIS_PORT, "Redis")
 
 
-@u.Tests.fixture
+@flext_infra.FlextInfraTestRunner.nodes.fixture
 def meltano_service(docker_services: FlextTestsDocker) -> str:
     """Meltano service fixture.
 
@@ -274,11 +277,15 @@ def meltano_service(docker_services: FlextTestsDocker) -> str:
     """
     info = docker_services.fetch_container_info(c.Tests.PRIMARY_CONTAINER_NAME)
     if info.failure:
-        u.Tests.skip(f"Meltano container unavailable: {info.error}")
+        flext_infra.FlextInfraTestRunner.nodes.skip(
+            f"Meltano container unavailable: {info.error}"
+        )
     host_port = info.value.ports.get(f"{c.Tests.MELTANO_PORT}/tcp")
     if host_port is None:
-        u.Tests.skip("Meltano service host port is not published")
+        flext_infra.FlextInfraTestRunner.nodes.skip(
+            "Meltano service host port is not published"
+        )
     ready = docker_services.wait_for_port_ready(c.Tests.HOST, int(host_port))
     if ready.failure or not ready.value:
-        u.Tests.skip("Meltano service not available")
+        flext_infra.FlextInfraTestRunner.nodes.skip("Meltano service not available")
     return f"{c.Tests.HOST}:{host_port}"

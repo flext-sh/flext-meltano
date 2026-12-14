@@ -6,14 +6,15 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
+
 import tests
-from tests import c
 
 
 class TestsFlextMeltanoApi:
     """Behavioral test suite for the public Meltano facade."""
 
-    pytestmark = c.Tests.MARK.unit
+    pytestmark = flext_infra.FlextInfraTestRunner.nodes.mark.unit
 
     @staticmethod
     def test_public_facade_contract() -> None:

@@ -11,6 +11,7 @@ import os
 import time
 from typing import TYPE_CHECKING
 
+import flext_infra
 from flext_cli import cli as flext_cli
 
 import tests
@@ -51,7 +52,7 @@ class TestsFlextMeltanoPipelineCliManagers:
         capsys.readouterr()
         return result
 
-    @u.Tests.fixture
+    @flext_infra.FlextInfraTestRunner.nodes.fixture
     @staticmethod
     def meltano_cli() -> FlextMeltanoCli:
         """Provide the public CLI facade used by every command scenario.

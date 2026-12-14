@@ -10,6 +10,8 @@ import re
 from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
+import flext_infra
+
 import tests
 from tests import c, m
 
@@ -56,7 +58,7 @@ class TestsFlextMeltanoExecutionResult:
         )
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         "case",
         [
             (
@@ -108,7 +110,7 @@ class TestsFlextMeltanoExecutionResult:
         )
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         "case",
         [
             (
@@ -181,7 +183,7 @@ class TestsFlextMeltanoExecutionResult:
     @staticmethod
     def test_negative_execution_time_is_rejected() -> None:
         """The non-negative execution-time invariant is enforced on construction."""
-        with tests.u.Tests.raises(m.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(m.ValidationError):
             m.Meltano.CommandExecutionResult(
                 command=["meltano", "run"],
                 success=True,

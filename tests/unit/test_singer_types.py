@@ -12,8 +12,9 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
+
 import tests
-from tests import c
 
 
 class TestsFlextMeltanoTypesSinger:
@@ -45,13 +46,17 @@ class TestsFlextMeltanoTypesSinger:
         tests.tm.that(hasattr(tests.t.Meltano, "Tests"), truth=False)
 
     @staticmethod
-    @c.Tests.MARK.parametrize("alias_name", [n for n, _ in _MELTANO_TYPE_ALIASES])
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        "alias_name", [n for n, _ in _MELTANO_TYPE_ALIASES]
+    )
     def test_meltano_exposes_public_type_alias(alias_name: str) -> None:
         """Each documented Singer/Meltano type alias is publicly reachable."""
         tests.tm.that(hasattr(tests.t.Meltano, alias_name), truth=True)
 
     @staticmethod
-    @c.Tests.MARK.parametrize(("alias_name", "value_fragment"), _MELTANO_TYPE_ALIASES)
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        ("alias_name", "value_fragment"), _MELTANO_TYPE_ALIASES
+    )
     def test_type_alias_resolves_to_expected_value(
         alias_name: str,
         value_fragment: str,
@@ -62,7 +67,9 @@ class TestsFlextMeltanoTypesSinger:
         tests.tm.that(str(alias.__value__), has=value_fragment)
 
     @staticmethod
-    @c.Tests.MARK.parametrize("alias_name", [n for n, _ in _MELTANO_TYPE_ALIASES])
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        "alias_name", [n for n, _ in _MELTANO_TYPE_ALIASES]
+    )
     def test_type_alias_access_is_idempotent(alias_name: str) -> None:
         """Repeated access yields the same stable alias object (no rebuild)."""
         tests.tm.that(

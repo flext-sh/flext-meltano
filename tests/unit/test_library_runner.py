@@ -10,11 +10,13 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
+
 import tests
-from tests import c, p, u
+from tests import c, p
 
 
-@c.Tests.MARK.docker
+@flext_infra.FlextInfraTestRunner.nodes.mark.docker
 class TestsFlextMeltanoLibraryRunner:
     """Assert the public library-runner contract via the ``meltano`` facade."""
 
@@ -28,7 +30,7 @@ class TestsFlextMeltanoLibraryRunner:
         "execution_time",
     )
 
-    @u.Tests.fixture(scope="class")
+    @flext_infra.FlextInfraTestRunner.nodes.fixture(scope="class")
     @staticmethod
     def dbt_result() -> p.Result[p.Meltano.CommandExecutionResult]:
         """Run one DBT transformation once and share its typed outcome.
@@ -47,7 +49,9 @@ class TestsFlextMeltanoLibraryRunner:
         tests.tm.ok(dbt_result)
 
     @staticmethod
-    @c.Tests.MARK.parametrize("attribute", _COMMAND_RESULT_ATTRIBUTES)
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        "attribute", _COMMAND_RESULT_ATTRIBUTES
+    )
     def test_dbt_result_exposes_command_execution_fields(
         dbt_result: p.Result[p.Meltano.CommandExecutionResult],
         attribute: str,
