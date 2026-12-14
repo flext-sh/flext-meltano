@@ -22,7 +22,6 @@ from flext_meltano._models import (
     FlextMeltanoModelsResultsDbt,
     FlextMeltanoModelsSinger,
     FlextMeltanoModelsSingerCatalog,
-    FlextMeltanoModelsSingerSdk,
     FlextMeltanoModelsSources,
     FlextMeltanoModelsSourcesParams,
 )
@@ -45,7 +44,6 @@ class FlextMeltanoModels(FlextCliModels):
         FlextMeltanoModelsResultsDbt,
         FlextMeltanoModelsSinger,
         FlextMeltanoModelsSingerCatalog,
-        FlextMeltanoModelsSingerSdk,
         FlextMeltanoModelsSources,
         FlextMeltanoModelsSourcesParams,
     ):

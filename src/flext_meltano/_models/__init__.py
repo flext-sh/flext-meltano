@@ -22,12 +22,25 @@ if TYPE_CHECKING:
     from flext_meltano._models.results_dbt import FlextMeltanoModelsResultsDbt
     from flext_meltano._models.singer import FlextMeltanoModelsSinger
     from flext_meltano._models.singer_catalog import FlextMeltanoModelsSingerCatalog
-    from flext_meltano._models.singer_sdk import FlextMeltanoModelsSingerSdk
     from flext_meltano._models.sources import FlextMeltanoModelsSources
     from flext_meltano._models.sources_params import FlextMeltanoModelsSourcesParams
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextMeltanoModelsBase": ".base",
+    "FlextMeltanoModelsCliInputs": ".cli_inputs",
+    "FlextMeltanoModelsConfig": ".config",
+    "FlextMeltanoModelsCore": ".core",
+    "FlextMeltanoModelsDiscovery": ".discovery",
+    "FlextMeltanoModelsInstances": ".instances",
+    "FlextMeltanoModelsPayloadsData": ".payloads_data",
+    "FlextMeltanoModelsResultsDbt": ".results_dbt",
+    "FlextMeltanoModelsSinger": ".singer",
+    "FlextMeltanoModelsSingerCatalog": ".singer_catalog",
+    "FlextMeltanoModelsSources": ".sources",
+    "FlextMeltanoModelsSourcesParams": ".sources_params",
+}
+__all__ = (
     "FlextMeltanoModelsBase",
     "FlextMeltanoModelsCliInputs",
     "FlextMeltanoModelsConfig",
@@ -38,28 +51,8 @@ __all__: tuple[str, ...] = (
     "FlextMeltanoModelsResultsDbt",
     "FlextMeltanoModelsSinger",
     "FlextMeltanoModelsSingerCatalog",
-    "FlextMeltanoModelsSingerSdk",
     "FlextMeltanoModelsSources",
     "FlextMeltanoModelsSourcesParams",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextMeltanoModelsBase": ".base",
-        "FlextMeltanoModelsCliInputs": ".cli_inputs",
-        "FlextMeltanoModelsConfig": ".config",
-        "FlextMeltanoModelsCore": ".core",
-        "FlextMeltanoModelsDiscovery": ".discovery",
-        "FlextMeltanoModelsInstances": ".instances",
-        "FlextMeltanoModelsPayloadsData": ".payloads_data",
-        "FlextMeltanoModelsResultsDbt": ".results_dbt",
-        "FlextMeltanoModelsSinger": ".singer",
-        "FlextMeltanoModelsSingerCatalog": ".singer_catalog",
-        "FlextMeltanoModelsSingerSdk": ".singer_sdk",
-        "FlextMeltanoModelsSources": ".sources",
-        "FlextMeltanoModelsSourcesParams": ".sources_params",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
