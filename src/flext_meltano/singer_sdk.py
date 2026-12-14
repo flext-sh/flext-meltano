@@ -1,13 +1,4 @@
-"""Singer SDK base class re-exports inside m.Meltano namespace.
-
-Absorbs the loose module-level aliases from singer/sdk.py into a proper
-namespace class per AGENTS.md §2.2.
-
-Base classes (Tap, Sink, Stream, Target) are re-exported as-is via assignment
-so consumers can subclass them. Type aliases (Context, Record) are also
-direct assignments to preserve identity with singer_sdk originals.
-
-Access pattern: p.Meltano.SingerTapBase, m.Meltano.SingerTargetBase, etc.
+"""Native Singer classes for taps, streams, targets and sinks.
 
 Copyright (c) 2026 FLEXT Team. All rights reserved.
 SPDX-License-Identifier: MIT
@@ -26,13 +17,8 @@ from singer_sdk.tap_base import Tap
 from singer_sdk.target_base import Target
 
 
-class FlextMeltanoModelsSingerSdk:
-    """Singer SDK framework base classes for tap/target/stream implementations.
-
-    Provides type-safe access to Singer SDK framework classes through
-    the canonical m.Meltano.Singer* namespace. Consumers subclass these
-    instead of importing singer_sdk directly.
-    """
+class FlextMeltanoSingerSdk:
+    """Load native Singer types only for consumers of the SDK."""
 
     class SingerTapBase(Tap):
         """Typed re-export: real nested class so mypy accepts it as a base."""
@@ -49,9 +35,6 @@ class FlextMeltanoModelsSingerSdk:
     type SingerContext = Context
     type SingerRecord = Record
 
-    # Runtime re-export of the Singer wire-format schema class: the tap-facing
-    # object for ``isinstance`` and schema construction. ``t.Meltano.SingerSchema``
-    # is the PEP 695 alias used in type positions; this is its runtime owner.
     SingerSchema = singer_sdk_singerlib.Schema
 
     SingerArrayType = singer_sdk_typing.ArrayType
@@ -65,4 +48,4 @@ class FlextMeltanoModelsSingerSdk:
     SingerStringType = singer_sdk_typing.StringType
 
 
-__all__: list[str] = ["FlextMeltanoModelsSingerSdk"]
+__all__: list[str] = ["FlextMeltanoSingerSdk"]

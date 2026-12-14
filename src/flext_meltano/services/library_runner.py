@@ -6,11 +6,15 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
-from flext_meltano import FlextMeltanoServiceBase, c, m, p, settings
+import flext_meltano
+from flext_meltano import FlextMeltanoServiceBase, m, p
 from flext_meltano.services import FlextMeltanoExecutor
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -45,14 +49,16 @@ class FlextMeltanoLibraryRunner(FlextMeltanoServiceBase):
         """
         executor = (
             FlextMeltanoExecutor(
-                runtime_settings=settings.model_copy(
+                runtime_settings=flext_meltano.settings.model_copy(
                     update={"project_root": project_dir}
                 ),
             )
             if project_dir is not None
             else self._elt_executor
         )
-        return executor.execute_dbt_command(c.Meltano.DbtCommand.RUN, models)
+        return executor.execute_dbt_command(
+            flext_meltano.c.Meltano.DbtCommand.RUN, models
+        )
 
 
 __all__: list[str] = ["FlextMeltanoLibraryRunner"]

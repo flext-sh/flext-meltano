@@ -6,9 +6,12 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import Final
+from typing import TYPE_CHECKING
 
 from flext_meltano import FlextMeltanoConstants
+
+if TYPE_CHECKING:
+    from typing import Final
 
 
 class ExamplesFlextMeltanoConstants(FlextMeltanoConstants):

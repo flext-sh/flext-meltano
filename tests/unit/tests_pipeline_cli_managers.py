@@ -9,13 +9,20 @@ from __future__ import annotations
 import multiprocessing
 import os
 import time
-from multiprocessing.process import BaseProcess
-from pathlib import Path
+from typing import TYPE_CHECKING
 
+import flext_infra
 from flext_cli import cli as flext_cli
 
+import tests
 from flext_meltano import FlextMeltanoCli
-from tests import c, m, p, t, tm, u
+from tests import u
+
+if TYPE_CHECKING:
+    from multiprocessing.process import BaseProcess
+    from pathlib import Path
+
+    from tests import p, t
 
 
 class TestsFlextMeltanoPipelineCliManagers:
@@ -35,8 +42,8 @@ class TestsFlextMeltanoPipelineCliManagers:
 
         """
         result = meltano_cli.run([
-            c.Meltano.CliCommand.PIPELINE,
-            c.Meltano.PipelineCommand.CREATE,
+            tests.c.Meltano.CliCommand.PIPELINE,
+            tests.c.Meltano.PipelineCommand.CREATE,
             "--pipeline-name",
             pipeline_name,
             "--config-json",
@@ -45,7 +52,7 @@ class TestsFlextMeltanoPipelineCliManagers:
         capsys.readouterr()
         return result
 
-    @u.Tests.fixture
+    @flext_infra.FlextInfraTestRunner.nodes.fixture
     @staticmethod
     def meltano_cli() -> FlextMeltanoCli:
         """Provide the public CLI facade used by every command scenario.
@@ -60,8 +67,8 @@ class TestsFlextMeltanoPipelineCliManagers:
 
     @staticmethod
     def _activate_pipelines_root(tmp_path: Path) -> str | None:
-        previous_root = os.environ.get(c.Meltano.CLI_DEFAULT_PIPELINES_ROOT_ENV)
-        os.environ[c.Meltano.CLI_DEFAULT_PIPELINES_ROOT_ENV] = str(
+        previous_root = os.environ.get(tests.c.Meltano.CLI_DEFAULT_PIPELINES_ROOT_ENV)
+        os.environ[tests.c.Meltano.CLI_DEFAULT_PIPELINES_ROOT_ENV] = str(
             tmp_path / "pipelines",
         )
         return previous_root
@@ -69,9 +76,9 @@ class TestsFlextMeltanoPipelineCliManagers:
     @staticmethod
     def _restore_pipelines_root(previous_root: str | None) -> None:
         if previous_root is None:
-            os.environ.pop(c.Meltano.CLI_DEFAULT_PIPELINES_ROOT_ENV, None)
+            os.environ.pop(tests.c.Meltano.CLI_DEFAULT_PIPELINES_ROOT_ENV, None)
             return
-        os.environ[c.Meltano.CLI_DEFAULT_PIPELINES_ROOT_ENV] = previous_root
+        os.environ[tests.c.Meltano.CLI_DEFAULT_PIPELINES_ROOT_ENV] = previous_root
 
     @staticmethod
     def _spawn_sleep_process() -> BaseProcess:
@@ -102,18 +109,18 @@ class TestsFlextMeltanoPipelineCliManagers:
     ) -> None:
         """Pipeline help exposes the model-driven subcommands."""
         result = meltano_cli.run([
-            c.Meltano.CliCommand.PIPELINE,
-            c.Meltano.CMD_HELP_OPTION,
+            tests.c.Meltano.CliCommand.PIPELINE,
+            tests.c.Meltano.CMD_HELP_OPTION,
         ])
         output = capsys.readouterr().out
 
-        tm.ok(result)
-        tm.that(output, has=c.Meltano.PipelineCommand.CREATE)
-        tm.that(output, has=c.Meltano.PipelineCommand.RUN)
-        tm.that(output, has=c.Meltano.PipelineCommand.LIST)
-        tm.that(output, has=c.Meltano.PipelineCommand.STATUS)
-        tm.that(output, has=c.Meltano.PipelineCommand.STOP)
-        tm.that(output, has=c.Meltano.PipelineCommand.DELETE)
+        tests.tm.ok(result)
+        tests.tm.that(output, has=tests.c.Meltano.PipelineCommand.CREATE)
+        tests.tm.that(output, has=tests.c.Meltano.PipelineCommand.RUN)
+        tests.tm.that(output, has=tests.c.Meltano.PipelineCommand.LIST)
+        tests.tm.that(output, has=tests.c.Meltano.PipelineCommand.STATUS)
+        tests.tm.that(output, has=tests.c.Meltano.PipelineCommand.STOP)
+        tests.tm.that(output, has=tests.c.Meltano.PipelineCommand.DELETE)
 
     def test_pipeline_create_list_run_and_delete_use_real_storage(
         self,
@@ -124,16 +131,16 @@ class TestsFlextMeltanoPipelineCliManagers:
         previous_root = self._activate_pipelines_root(tmp_path)
         meltano_cli = FlextMeltanoCli()
         pipeline_name = "daily-pipeline"
-        config_json_result = u.Cli.json_dumps({c.HandlerMode.COMMAND: ["help"]})
+        config_json_result = u.Cli.json_dumps({tests.c.HandlerMode.COMMAND: ["help"]})
         config_path = (
             tmp_path
             / "pipelines"
             / pipeline_name
-            / c.Meltano.CLI_DEFAULT_PIPELINE_CONFIG_FILE
+            / tests.c.Meltano.CLI_DEFAULT_PIPELINE_CONFIG_FILE
         )
 
         try:
-            tm.ok(config_json_result)
+            tests.tm.ok(config_json_result)
             create_result = self._create_pipeline(
                 meltano_cli,
                 pipeline_name,
@@ -141,28 +148,28 @@ class TestsFlextMeltanoPipelineCliManagers:
                 capsys,
             )
             list_result = meltano_cli.run([
-                c.Meltano.CliCommand.PIPELINE,
-                c.Meltano.PipelineCommand.LIST,
+                tests.c.Meltano.CliCommand.PIPELINE,
+                tests.c.Meltano.PipelineCommand.LIST,
             ])
             list_output = capsys.readouterr().out
             status_result = meltano_cli.run([
-                c.Meltano.CliCommand.PIPELINE,
-                c.Meltano.PipelineCommand.STATUS,
+                tests.c.Meltano.CliCommand.PIPELINE,
+                tests.c.Meltano.PipelineCommand.STATUS,
                 "--pipeline-name",
                 pipeline_name,
             ])
             status_output = capsys.readouterr().out
             run_result = meltano_cli.run([
-                c.Meltano.CliCommand.PIPELINE,
-                c.Meltano.PipelineCommand.RUN,
+                tests.c.Meltano.CliCommand.PIPELINE,
+                tests.c.Meltano.PipelineCommand.RUN,
                 "--pipeline-name",
                 pipeline_name,
             ])
             run_output = capsys.readouterr().out
             stored_result = flext_cli.read_json_file(config_path)
             delete_result = meltano_cli.run([
-                c.Meltano.CliCommand.PIPELINE,
-                c.Meltano.PipelineCommand.DELETE,
+                tests.c.Meltano.CliCommand.PIPELINE,
+                tests.c.Meltano.PipelineCommand.DELETE,
                 "--pipeline-name",
                 pipeline_name,
             ])
@@ -170,22 +177,22 @@ class TestsFlextMeltanoPipelineCliManagers:
         finally:
             self._restore_pipelines_root(previous_root)
 
-        tm.ok(create_result)
-        tm.ok(list_result)
-        tm.ok(status_result)
-        tm.ok(run_result)
-        tm.ok(stored_result)
-        tm.ok(delete_result)
+        tests.tm.ok(create_result)
+        tests.tm.ok(list_result)
+        tests.tm.ok(status_result)
+        tests.tm.ok(run_result)
+        tests.tm.ok(stored_result)
+        tests.tm.ok(delete_result)
 
-        stored_payload = m.Meltano.ConfigMappingPayload.model_validate({
+        stored_payload = tests.m.Meltano.ConfigMappingPayload.model_validate({
             "values": stored_result.value,
         })
 
-        tm.that(list_output, has=pipeline_name)
-        tm.that(status_output, has="stopped")
-        tm.that(run_output.lower(), has="usage:")
-        tm.that(stored_payload.values, eq={c.HandlerMode.COMMAND: ["help"]})
-        tm.fail((tmp_path / "pipelines" / pipeline_name).exists())
+        tests.tm.that(list_output, has=pipeline_name)
+        tests.tm.that(status_output, has="stopped")
+        tests.tm.that(run_output.lower(), has="usage:")
+        tests.tm.that(stored_payload.values, eq={tests.c.HandlerMode.COMMAND: ["help"]})
+        tests.tm.fail((tmp_path / "pipelines" / pipeline_name).exists())
 
     def test_pipeline_create_requires_runtime_configuration(
         self,
@@ -198,8 +205,8 @@ class TestsFlextMeltanoPipelineCliManagers:
 
         try:
             result = meltano_cli.run([
-                c.Meltano.CliCommand.PIPELINE,
-                c.Meltano.PipelineCommand.CREATE,
+                tests.c.Meltano.CliCommand.PIPELINE,
+                tests.c.Meltano.PipelineCommand.CREATE,
                 "--pipeline-name",
                 "missing-config",
             ])
@@ -207,8 +214,8 @@ class TestsFlextMeltanoPipelineCliManagers:
         finally:
             self._restore_pipelines_root(previous_root)
 
-        tm.fail(result, has="not configured")
-        tm.that(output, has="not configured")
+        tests.tm.fail(result, has="not configured")
+        tests.tm.that(output, has="not configured")
 
     def test_pipeline_status_and_stop_use_real_pid_files(
         self,
@@ -219,40 +226,40 @@ class TestsFlextMeltanoPipelineCliManagers:
         previous_root = self._activate_pipelines_root(tmp_path)
         meltano_cli = FlextMeltanoCli()
         pipeline_name = "status-pipeline"
-        config_json_result = u.Cli.json_dumps({c.HandlerMode.COMMAND: ["help"]})
+        config_json_result = u.Cli.json_dumps({tests.c.HandlerMode.COMMAND: ["help"]})
         pid_path = (
             tmp_path
             / "pipelines"
             / pipeline_name
-            / c.Meltano.CLI_DEFAULT_PIPELINE_PID_FILE
+            / tests.c.Meltano.CLI_DEFAULT_PIPELINE_PID_FILE
         )
         process = self._spawn_sleep_process()
 
         try:
-            tm.ok(config_json_result)
+            tests.tm.ok(config_json_result)
             create_result = self._create_pipeline(
                 meltano_cli,
                 pipeline_name,
                 config_json_result.value,
                 capsys,
             )
-            tm.ok(create_result)
+            tests.tm.ok(create_result)
 
             ensure_pid_dir_result = u.Cli.ensure_dir(pid_path.parent)
-            tm.ok(ensure_pid_dir_result)
+            tests.tm.ok(ensure_pid_dir_result)
             write_pid_result = u.Cli.files_write_text(pid_path, str(process.pid))
-            tm.ok(write_pid_result)
+            tests.tm.ok(write_pid_result)
 
             running_result = meltano_cli.run([
-                c.Meltano.CliCommand.PIPELINE,
-                c.Meltano.PipelineCommand.STATUS,
+                tests.c.Meltano.CliCommand.PIPELINE,
+                tests.c.Meltano.PipelineCommand.STATUS,
                 "--pipeline-name",
                 pipeline_name,
             ])
             running_output = capsys.readouterr().out
             stop_result = meltano_cli.run([
-                c.Meltano.CliCommand.PIPELINE,
-                c.Meltano.PipelineCommand.STOP,
+                tests.c.Meltano.CliCommand.PIPELINE,
+                tests.c.Meltano.PipelineCommand.STOP,
                 "--pipeline-name",
                 pipeline_name,
             ])
@@ -261,8 +268,8 @@ class TestsFlextMeltanoPipelineCliManagers:
             self._stop_process(process)
             self._restore_pipelines_root(previous_root)
 
-        tm.ok(running_result)
-        tm.ok(stop_result)
-        tm.that(running_output, has="running")
-        tm.that(stop_output, has="stopped")
-        tm.fail(pid_path.exists())
+        tests.tm.ok(running_result)
+        tests.tm.ok(stop_result)
+        tests.tm.that(running_output, has="running")
+        tests.tm.that(stop_output, has="stopped")
+        tests.tm.fail(pid_path.exists())

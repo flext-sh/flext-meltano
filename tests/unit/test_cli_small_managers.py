@@ -11,14 +11,22 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
+import flext_infra
+
+import tests
 from flext_meltano import FlextMeltanoCli
-from tests import c, t, tm, u
+from tests import c, u
+
+if TYPE_CHECKING:
+    from tests import t
 
 
 class TestsFlextMeltanoCliSmallManagers:
     """Exercise the public ``run`` contract of the Meltano CLI facade."""
 
-    @u.Tests.fixture
+    @flext_infra.FlextInfraTestRunner.nodes.fixture
     @staticmethod
     def meltano_cli() -> FlextMeltanoCli:
         """Provide a freshly constructed CLI facade for each test.
@@ -37,8 +45,8 @@ class TestsFlextMeltanoCliSmallManagers:
         """Test version command succeeds and prints version string."""
         result = meltano_cli.run([c.Meltano.CliCommand.VERSION])
 
-        tm.ok(result.success)
-        tm.ok("." in capsys.readouterr().out)
+        tests.tm.ok(result.success)
+        tests.tm.ok("." in capsys.readouterr().out)
 
     @staticmethod
     def test_status_show_succeeds_with_ready_status_payload(
@@ -48,10 +56,10 @@ class TestsFlextMeltanoCliSmallManagers:
         """Test status show succeeds with ready status payload."""
         result = meltano_cli.run([c.Meltano.CliCommand.STATUS, "show"])
 
-        tm.ok(result.success)
+        tests.tm.ok(result.success)
 
         payload = u.Cli.JSON_MAPPING_ADAPTER.validate_json(capsys.readouterr().out)
-        tm.that(payload.get("status"), eq=c.Meltano.OperationStatus.READY)
+        tests.tm.that(payload.get("status"), eq=c.Meltano.OperationStatus.READY)
 
     @staticmethod
     def test_status_health_succeeds_with_status_key_in_payload(
@@ -64,13 +72,13 @@ class TestsFlextMeltanoCliSmallManagers:
             c.Meltano.ExecutorCommand.HEALTH,
         ])
 
-        tm.ok(result.success)
+        tests.tm.ok(result.success)
 
         payload = u.Cli.JSON_MAPPING_ADAPTER.validate_json(capsys.readouterr().out)
-        tm.ok("status" in payload)
+        tests.tm.ok("status" in payload)
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         c.HandlerMode.COMMAND,
         [c.Meltano.CliCommand.TAP, c.Meltano.CliCommand.TARGET],
     )
@@ -81,7 +89,7 @@ class TestsFlextMeltanoCliSmallManagers:
         """Test unsupported extractor operation reports failure."""
         result = meltano_cli.run([command, "--operation", "run", "--args", "demo"])
 
-        tm.ok(result.failure)
+        tests.tm.ok(result.failure)
 
     @staticmethod
     def test_plugin_info_without_plugin_type_reports_failure(
@@ -93,7 +101,7 @@ class TestsFlextMeltanoCliSmallManagers:
             c.Meltano.ExecutorCommand.INFO,
         ])
 
-        tm.ok(result.failure)
+        tests.tm.ok(result.failure)
 
     @staticmethod
     def test_plugin_install_is_unsupported_and_reports_failure(
@@ -107,8 +115,8 @@ class TestsFlextMeltanoCliSmallManagers:
             "tap-demo",
         ])
 
-        tm.ok(result.failure)
-        tm.that(result.error, has="not supported")
+        tests.tm.ok(result.failure)
+        tests.tm.that(result.error, has="not supported")
 
     @staticmethod
     def test_dbt_help_option_succeeds_and_prints_dbt_help(
@@ -118,5 +126,5 @@ class TestsFlextMeltanoCliSmallManagers:
         """Test dbt help option succeeds and prints dbt help."""
         result = meltano_cli.run([c.Meltano.CliCommand.DBT, c.Meltano.CMD_HELP_OPTION])
 
-        tm.ok(result.success)
-        tm.that(capsys.readouterr().out, has="DBT")
+        tests.tm.ok(result.success)
+        tests.tm.that(capsys.readouterr().out, has="DBT")

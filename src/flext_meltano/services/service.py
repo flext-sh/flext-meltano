@@ -6,10 +6,15 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from collections.abc import Mapping
-from typing import Self, cast
+from typing import TYPE_CHECKING, Self, cast
 
-from flext_meltano import FlextMeltanoServiceBase, FlextMeltanoSettings, c, p, r, t, u
+import flext_meltano
+from flext_meltano import FlextMeltanoServiceBase, p, u
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
+
+    from flext_meltano import t
 
 
 class FlextMeltanoService(FlextMeltanoServiceBase):
@@ -57,8 +62,10 @@ class FlextMeltanoService(FlextMeltanoServiceBase):
         """
         try:
             instance: Self = cls.model_validate({
-                c.ContextKey.SERVICE_NAME: f"{component_name}_service",
-                c.ContextKey.SERVICE_VERSION: c.Meltano.DEFAULT_SERVICE_VERSION,
+                flext_meltano.c.ContextKey.SERVICE_NAME: f"{component_name}_service",
+                flext_meltano.c.ContextKey.SERVICE_VERSION: (
+                    flext_meltano.c.Meltano
+                ).DEFAULT_SERVICE_VERSION,
                 field_name: component_name,
             })
             settings_payload = cls._settings_payload(config)
@@ -68,20 +75,22 @@ class FlextMeltanoService(FlextMeltanoServiceBase):
                 # the result factory binds its value parameter exactly.
                 copied: Self = instance.model_copy(
                     update={
-                        "runtime_settings": FlextMeltanoSettings.model_validate(
+                        "runtime_settings": (
+                            flext_meltano.FlextMeltanoSettings
+                        ).model_validate(
                             settings_payload,
                         ),
                     },
                 )
                 instance = copied
-            return r.ok(instance)
-        except c.EXC_ATTR_KEY_OS_TYPE_VALUE as ex:
+            return flext_meltano.r.ok(instance)
+        except flext_meltano.c.EXC_ATTR_KEY_OS_TYPE_VALUE as ex:
             # Why: fail() binds its payload type from the result class's own
             # parameter, which no caller-side spelling carries through both
             # checkers; the declared owner contract is cast once here.
             return cast(
                 "p.Result[Self]",
-                r.fail(
+                flext_meltano.r.fail(
                     f"Failed to create {component_label} '{component_name}': {ex}",
                 ),
             )

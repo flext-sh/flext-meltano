@@ -6,35 +6,37 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from tests import c, meltano, tm
+import flext_infra
+
+import tests
 
 
 class TestsFlextMeltanoApi:
     """Behavioral test suite for the public Meltano facade."""
 
-    pytestmark = c.Tests.MARK.unit
+    pytestmark = flext_infra.FlextInfraTestRunner.nodes.mark.unit
 
     @staticmethod
     def test_public_facade_contract() -> None:
         """The public singleton stays callable and stable."""
-        tm.ok(type(meltano).fetch_global() is meltano)
-        tm.ok(callable(meltano.tap))
-        tm.ok(callable(meltano.target))
-        tm.ok(callable(meltano.dbt))
-        tm.that(meltano.service_name, none=False, empty=False)
+        tests.tm.ok(type(tests.meltano).fetch_global() is tests.meltano)
+        tests.tm.ok(callable(tests.meltano.tap))
+        tests.tm.ok(callable(tests.meltano.target))
+        tests.tm.ok(callable(tests.meltano.dbt))
+        tests.tm.that(tests.meltano.service_name, none=False, empty=False)
 
     @staticmethod
     def test_execute_returns_success_payload(meltano_execute_field: str) -> None:
         """The public execute payload exposes the canonical fields."""
-        result = meltano.execute()
-        tm.ok(result)
-        tm.ok(result)
+        result = tests.meltano.execute()
+        tests.tm.ok(result)
+        tests.tm.ok(result)
         payload = result.value
-        tm.that(payload, is_=dict)
-        tm.that(payload, contains=meltano_execute_field)
+        tests.tm.that(payload, is_=dict)
+        tests.tm.that(payload, contains=meltano_execute_field)
 
     @staticmethod
     def test_discover_plugins_requires_active_project() -> None:
         """Plugin discovery fails clearly without an active Meltano project."""
-        error = tm.fail(meltano.discover_plugins())
-        tm.that(error.lower(), has=["project"])
+        error = tests.tm.fail(tests.meltano.discover_plugins())
+        tests.tm.that(error.lower(), has=["project"])

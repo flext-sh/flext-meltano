@@ -14,7 +14,8 @@ from abc import ABC, abstractmethod
 from collections.abc import Sequence
 from typing import Annotated, override
 
-from flext_meltano import FlextMeltanoServiceBase, c, m, p, r, t, u
+import flext_meltano
+from flext_meltano import FlextMeltanoServiceBase, c, m, p, t
 from flext_meltano.services import FlextMeltanoExecutor
 
 
@@ -79,7 +80,9 @@ class FlextMeltanoDbtServiceBase(FlextMeltanoServiceBase, ABC):
             case c.Meltano.DbtCommand.DOCS:
                 return self.generate_docs()
             case _:
-                return r[p.Meltano.CommandExecutionResult].fail(subcommand)
+                return flext_meltano.r[p.Meltano.CommandExecutionResult].fail(
+                    subcommand
+                )
 
     def _finalize_dbt_cli_result(
         self,
@@ -120,7 +123,7 @@ class FlextMeltanoDbtServiceBase(FlextMeltanoServiceBase, ABC):
                 c.Meltano.CMD_HELP_OPTION,
                 c.Meltano.CMD_SHORT_HELP_OPTION,
             }:
-                u.Cli.emit_raw(
+                flext_meltano.u.Cli.emit_raw(
                     f"Usage: {self.dbt_project_name} "
                     "{run,test,compile,docs} [models ...]\n"
                 )
@@ -212,7 +215,7 @@ class FlextMeltanoDbtServiceBase(FlextMeltanoServiceBase, ABC):
             The resulting ``p.Result[t.JsonMapping]``.
 
         """
-        return r[t.JsonMapping].ok({
+        return flext_meltano.r[t.JsonMapping].ok({
             "service": self.dbt_project_name,
             "status": "active",
             "type": c.Meltano.ServiceType.DBT,

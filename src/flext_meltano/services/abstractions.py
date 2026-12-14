@@ -6,22 +6,22 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from collections.abc import Mapping, MutableMapping, Sequence
+from collections.abc import Mapping, MutableMapping
 from pathlib import Path
-from typing import override
+from typing import TYPE_CHECKING, override
 
+import flext_meltano
 from flext_meltano import (
     FlextMeltanoServiceBase,
     FlextMeltanoSettings,
-    c,
-    e,
     m,
     p,
-    r,
+    services,
     t,
-    u,
 )
-from flext_meltano.services import FlextMeltanoExecutorBase
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 
 class FlextMeltanoAbstractions(FlextMeltanoServiceBase):
@@ -57,18 +57,20 @@ class FlextMeltanoAbstractions(FlextMeltanoServiceBase):
         """
         cwd = Path(self._settings().Meltano.project_root)
         run_result: p.Result[p.Meltano.CommandExecutionResult] = (
-            FlextMeltanoExecutorBase().execute_meltano_command(list(args), _cwd=cwd)
+            services.FlextMeltanoExecutorBase().execute_meltano_command(
+                list(args), _cwd=cwd
+            )
         )
         if run_result.failure:
             error_msg = run_result.error or "Unknown error"
-            return r[str].fail_op("Meltano command", error_msg)
+            return flext_meltano.r[str].fail_op("Meltano command", error_msg)
         completed: p.Meltano.CommandExecutionResult = run_result.value
         if completed.exit_code != 0:
             stderr_out = completed.error.strip() or completed.output.strip()
-            return r[str].fail(
+            return flext_meltano.r[str].fail(
                 stderr_out or f"meltano exited with code {completed.exit_code}",
             )
-        return r[str].ok(completed.output.strip())
+        return flext_meltano.r[str].ok(completed.output.strip())
 
     @staticmethod
     def _resolve_project_root(
@@ -81,7 +83,9 @@ class FlextMeltanoAbstractions(FlextMeltanoServiceBase):
 
         """
         if isinstance(project, Mapping):
-            project_mapping = u.Cli.JSON_MAPPING_ADAPTER.validate_python(project)
+            project_mapping = flext_meltano.u.Cli.JSON_MAPPING_ADAPTER.validate_python(
+                project
+            )
             for key in ("root_dir", "root"):
                 mapping_value = project_mapping.get(key)
                 if isinstance(mapping_value, str) and mapping_value:
@@ -101,15 +105,17 @@ class FlextMeltanoAbstractions(FlextMeltanoServiceBase):
         """
         try:
             cwd = self._resolve_project_root(_project)
-            plugins_result = FlextMeltanoExecutorBase().fetch_project_plugins(
-                plugin_type=u.Meltano.normalize_plugin_group(plugin_type),
+            plugins_result = services.FlextMeltanoExecutorBase().fetch_project_plugins(
+                plugin_type=flext_meltano.u.Meltano.normalize_plugin_group(plugin_type),
                 _cwd=cwd,
             )
-        except c.EXC_ATTR_KEY_OS_TYPE_VALUE as exc:
+        except flext_meltano.c.EXC_ATTR_KEY_OS_TYPE_VALUE as exc:
             error_msg = f"Failed to get plugins of type {plugin_type}: {exc}"
-            return r[t.Meltano.NestedStrMapping].fail(error_msg)
+            return flext_meltano.r[t.Meltano.NestedStrMapping].fail(error_msg)
         if plugins_result.failure:
-            return r[t.Meltano.NestedStrMapping].from_failure(plugins_result)
+            return flext_meltano.r[t.Meltano.NestedStrMapping].from_failure(
+                plugins_result
+            )
         plugins: MutableMapping[str, Mapping[str, str]] = {}
         for plugin in plugins_result.value:
             plugin_name = plugin.get("name", "")
@@ -118,9 +124,9 @@ class FlextMeltanoAbstractions(FlextMeltanoServiceBase):
             plugins[plugin_name] = {
                 "name": plugin_name,
                 "type": plugin_type,
-                "status": c.Meltano.OperationStatus.AVAILABLE,
+                "status": flext_meltano.c.Meltano.OperationStatus.AVAILABLE,
             }
-        return r[t.Meltano.NestedStrMapping].ok(plugins)
+        return flext_meltano.r[t.Meltano.NestedStrMapping].ok(plugins)
 
     @staticmethod
     def find_project(project_root: Path) -> p.Result[Path]:
@@ -132,13 +138,13 @@ class FlextMeltanoAbstractions(FlextMeltanoServiceBase):
         """
         try:
             if not project_root.exists() or not project_root.is_dir():
-                return r[Path].fail(
+                return flext_meltano.r[Path].fail(
                     f"Project path is not a valid directory: {project_root}",
                 )
-            return r[Path].ok(project_root)
-        except c.EXC_ATTR_KEY_OS_TYPE_VALUE as exc:
+            return flext_meltano.r[Path].ok(project_root)
+        except flext_meltano.c.EXC_ATTR_KEY_OS_TYPE_VALUE as exc:
             error_msg = f"Failed to load pipeline project: {exc}"
-            return r[Path].fail(error_msg)
+            return flext_meltano.r[Path].fail(error_msg)
 
     @override
     def execute(self) -> p.Result[t.JsonMapping]:
@@ -150,12 +156,12 @@ class FlextMeltanoAbstractions(FlextMeltanoServiceBase):
         """
         meltano_settings = self._settings().Meltano
         payload: t.JsonMapping = {
-            "status": c.Meltano.StreamStatus.COMPLETED,
+            "status": flext_meltano.c.Meltano.StreamStatus.COMPLETED,
             "project_root": meltano_settings.project_root,
             "environment": meltano_settings.environment,
             "meltano_version": meltano_settings.meltano_version,
         }
-        return r[t.JsonMapping].ok(payload)
+        return flext_meltano.r[t.JsonMapping].ok(payload)
 
     def discover_streams(
         self,
@@ -170,35 +176,37 @@ class FlextMeltanoAbstractions(FlextMeltanoServiceBase):
 
         def _run_discover_streams() -> p.Result[t.JsonMapping]:
             cmd_result = self._run_meltano([
-                c.Meltano.CMD_SELECT,
+                flext_meltano.c.Meltano.CMD_SELECT,
                 tap_instance.tap_type,
-                c.Meltano.CMD_LIST_OPTION,
-                c.Meltano.CMD_ALL_OPTION,
+                flext_meltano.c.Meltano.CMD_LIST_OPTION,
+                flext_meltano.c.Meltano.CMD_ALL_OPTION,
             ])
             if cmd_result.failure:
-                return r[t.JsonMapping].from_failure(cmd_result)
+                return flext_meltano.r[t.JsonMapping].from_failure(cmd_result)
             stream_defs: t.JsonValueList = []
             for line in cmd_result.value.splitlines():
                 name = line.strip()
                 if name and not name.startswith("["):
                     stream_defs.append({
-                        c.Meltano.PayloadKey.STREAM_NAME: name,
-                        c.Meltano.PayloadKey.TAP_STREAM_ID: name,
+                        flext_meltano.c.Meltano.PayloadKey.STREAM_NAME: name,
+                        flext_meltano.c.Meltano.PayloadKey.TAP_STREAM_ID: name,
                     })
-            payload: t.JsonDict = {c.Meltano.PayloadKey.STREAMS: stream_defs}
-            return r[t.JsonMapping].ok(payload)
+            payload: t.JsonDict = {
+                flext_meltano.c.Meltano.PayloadKey.STREAMS: stream_defs
+            }
+            return flext_meltano.r[t.JsonMapping].ok(payload)
 
         try:
             return _run_discover_streams()
-        except c.EXC_ATTR_KEY_OS_TYPE_VALUE as exc:
+        except flext_meltano.c.EXC_ATTR_KEY_OS_TYPE_VALUE as exc:
             self.logger.exception(
-                c.Meltano.LOG_MESSAGE_DISCOVER_STREAMS_FAILED,
+                flext_meltano.c.Meltano.LOG_MESSAGE_DISCOVER_STREAMS_FAILED,
                 error=str(exc),
             )
-            return e.fail_operation(
-                c.Meltano.OPERATION_DISCOVER_STREAMS,
+            return flext_meltano.e.fail_operation(
+                flext_meltano.c.Meltano.OPERATION_DISCOVER_STREAMS,
                 exc,
-                result_type=r[t.JsonMapping],
+                result_type=flext_meltano.r[t.JsonMapping],
             )
 
 
