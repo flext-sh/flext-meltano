@@ -6,7 +6,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import Self, override
+from typing import TYPE_CHECKING, Self, override
 
 from flext_meltano import c, p, r, t, u
 from flext_meltano.services import (
@@ -92,7 +92,23 @@ class FlextMeltano(
         return r[t.JsonMapping].ok(payload)
 
 
-meltano: FlextMeltano = FlextMeltano.fetch_global()
-"""Shared FlextMeltano facade instance."""
+if TYPE_CHECKING:
+    meltano: FlextMeltano
+
+
+def __getattr__(name: str) -> FlextMeltano:
+    """Resolve the meltano singleton only when it is read.
+
+    Returns:
+        The validated process-wide singleton.
+
+    Raises:
+        AttributeError: For any other name.
+
+    """
+    if name == "meltano":
+        return FlextMeltano.fetch_global()
+    raise AttributeError(name)
+
 
 __all__: list[str] = ["FlextMeltano", "meltano"]
