@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import flext_infra
 
+import flext_meltano
 import tests
 from tests import c
 
@@ -109,14 +110,16 @@ class TestsFlextMeltanoTypingsUnit:
     @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         "wrapper_name", ["SingerProperty", "SingerStringType"]
     )
-    def test_runtime_singer_sdk_wrappers_live_on_models_not_typings(
+    def test_runtime_singer_sdk_wrappers_use_lazy_export(
         wrapper_name: str,
     ) -> None:
-        """Runtime Singer SDK wrappers are exposed via ``m.Meltano``.
+        """Runtime Singer SDK wrappers belong to the lazy SDK export.
 
         Never on ``t.Meltano``.
         """
-        tests.tm.that(getattr(tests.m.Meltano, wrapper_name), none=False)
+        sdk = flext_meltano.FlextMeltanoSingerSdk
+        tests.tm.that(getattr(sdk, wrapper_name), none=False)
+        tests.tm.that(not hasattr(tests.m.Meltano, wrapper_name), truth=True)
         tests.tm.that(not hasattr(tests.t.Meltano, wrapper_name), truth=True)
 
     @staticmethod
