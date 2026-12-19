@@ -1130,7 +1130,7 @@ rectangle "Developer Workstation" as workstation {
 
     component "Development Tools" as dev_tools [
         VS Code / PyCharm
-        pytest, mypy, ruff
+        pytest, pyrefly, ruff
         Docker Desktop
     ]
 }

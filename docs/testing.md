@@ -390,7 +390,7 @@ def mock_plugin_service():
 
 ```bash
 # Coverage reporting (thresholds configured in pyproject.toml)
-make test
+make tests
 
 # Custom report formats
 pytest --cov \

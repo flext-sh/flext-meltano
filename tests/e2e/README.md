@@ -279,7 +279,7 @@ def test_complete_error_recovery_e2e():
 # E2E test quality validation
 pytest tests/e2e/ --e2e --maxfail=5 --tb=short
 pytest tests/e2e/ --e2e --durations=10 # Show slowest tests
-make test                              # Coverage thresholds in pyproject.toml
+make tests                             # Coverage thresholds in pyproject.toml
 ```
 
 ## 🔍 Test Data Management

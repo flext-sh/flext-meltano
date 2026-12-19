@@ -128,11 +128,7 @@ Convenient Makefile targets for common tasks:
 
 ```bash
 # Architecture validation and maintenance
-make docs # Validate documentation
-make docs # Generate diagrams
-make docs # Update documentation
-make docs # Create status report
-make docs # Run all tasks
+make check # Converge generation, repair and format, then validate
 ```
 
 ### CI/CD Integration
@@ -154,7 +150,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate Architecture
-        run: make docs
+        run: make check
 ```
 
 ## 📝 Creating Architecture Documentation
@@ -365,10 +361,10 @@ Keep documentation synchronized with code:
 
 ```bash
 # Update all timestamps and references
-make docs
+make check
 
 # Validate all cross-references
-make docs
+make check
 ```
 
 ### Custom Validation Rules
@@ -448,7 +444,7 @@ Key metrics tracked:
 
 ```bash
 # Generate comprehensive status report
-make docs
+make check
 
 # Includes:
 # - Documentation completeness metrics
@@ -475,7 +471,7 @@ java -jar plantuml.jar docs/architecture/diagrams.puml
 
 ```bash
 # Validate all links
-make docs
+make check
 
 # Check specific document
 grep -r "broken link" docs/architecture/
@@ -494,7 +490,7 @@ diff docs/architecture/adr/template.md docs/architecture/adr/001-example.md
 ### Getting Help
 
 1. **Check This Guide**: Comprehensive troubleshooting section
-1. **Run Diagnostics**: `make docs`
+1. **Run Diagnostics**: `make check`
 1. **Review Reports**: Check `docs/architecture/architecture-report.md`
 1. **Team Consultation**: Reach out to architecture team
 1. **GitHub Issues**: Report framework bugs or request features
