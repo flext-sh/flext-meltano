@@ -80,10 +80,9 @@ categorization, and integration with quality gates.
 
 ```bash
 # Mandatory pre-commit testing
-make test             # Run all core tests
-make test-coverage    # Generate coverage report (90% minimum)
-make test-integration # Run integration tests
-make test-e2e         # Run end-to-end tests (CI/CD only)
+make tests                        # Run the incremental test selection
+make tests TESTS=tests/unit       # Run one path or node id
+make tests-full                   # Run the complete suite once
 
 # Development workflow
 pytest tests/unit/        # Fast unit tests only
@@ -246,11 +245,10 @@ pytest tests/ --collect-only         # Show available tests
 pytest tests/ --durations=10         # Show slowest tests
 
 # Coverage analysis (thresholds configured in pyproject.toml)
-make test
+make tests
 
 # Quality validation
 pytest tests/ --doctest-modules # Validate docstring examples
-pytest tests/ --mypy
 ```
 
 ## Integration with Quality Gates

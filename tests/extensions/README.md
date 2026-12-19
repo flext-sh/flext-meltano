@@ -233,7 +233,7 @@ from tests import ComplianceExtension
 ```bash
 # Extension test quality validation
 pytest tests/extensions/ -m "extension and not slow" --maxfail=5
-make test                               # Coverage thresholds in pyproject.toml
+make tests                              # Coverage thresholds in pyproject.toml
 pytest tests/extensions/ --timeout=1800 # 30 minute timeout for complex extensions
 ```
 
