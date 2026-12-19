@@ -128,23 +128,22 @@ else:
 ```bash
 # Run before any commit
 make check           # Complete validation pipeline
-make lint               # Code linting
-make type-check         # Type safety validation
-make test               # Test execution
+make lints              # Ruff + Pyrefly (fast checks)
+make tests              # Test execution
 ```
 
 ### **Common Commands**
 
 ```bash
 # Development setup
-make install-dev        # Install development dependencies
+make setup              # Install the locked environment
 
 # Testing
-make test               # Run test suite
+make tests              # Run test suite
 pytest tests/unit/      # Unit tests only
 
 # Code quality
-make format             # Auto-format code
+make check              # Converge generation, repair and format
 make check-imports      # Validate import compliance
 ```
 
