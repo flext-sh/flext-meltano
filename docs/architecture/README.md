@@ -112,20 +112,8 @@ following industry best practices and modern tooling.
 ### Maintenance Commands
 
 ```bash
-# Validate all architecture documentation
-make docs
-
-# Generate diagrams from code analysis
-make docs
-
-# Update documentation timestamps and references
-make docs
-
-# Create comprehensive architecture status report
-make docs
-
-# Run all architecture maintenance tasks
-make docs
+# Converge generation, repair and format, then validate documentation
+make check
 ```
 
 ## 📈 Quality Metrics
