@@ -20,7 +20,6 @@ sourced from code and docstrings.
 - [Integration](integration.md)
 - [Lazy adapter pattern](lazy-adapter-pattern.md)
 - [Maintenance guide](maintenance-guide.md)
-- [Maintenance quickstart](maintenance-quickstart.md)
 - [Make commands](make-commands.md)
 - [Migration to v0.13.0](migration-to-v0.13.0.md)
 - [Onboarding](onboarding.md)

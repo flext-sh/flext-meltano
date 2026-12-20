@@ -96,8 +96,8 @@ class FlextMeltano(
         return flext_meltano.r[t.JsonMapping].ok(payload)
 
 
-if TYPE_CHECKING:
-    meltano: FlextMeltano
+meltano: FlextMeltano
+"""The process-wide meltano facade singleton; resolved on first read."""
 
 
 def __getattr__(name: str) -> FlextMeltano:
