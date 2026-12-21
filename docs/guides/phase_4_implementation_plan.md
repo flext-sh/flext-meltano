@@ -177,7 +177,7 @@ inheritance changes) **Dependencies**: Understanding of flext-core v1.0.0 model 
 make setup
 
 # Step 2: Execute the test suite
-make test
+make tests
 ```
 
 **Estimated Effort**: 2 hours **Risk Level**: Low (environment configuration)
@@ -575,7 +575,7 @@ earlier fixture-based simulation pattern was removed from this plan.
 
 # Quality gate validation
 make check
-make test
+make tests
 ```
 
 ---

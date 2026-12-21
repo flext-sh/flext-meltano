@@ -141,8 +141,8 @@ class FlextMeltanoSettings(FlextSettings):
         )
 
 
-if TYPE_CHECKING:
-    settings: FlextMeltanoSettings
+settings: FlextMeltanoSettings
+"""The process-wide validated settings singleton; resolved on first read."""
 
 
 def __getattr__(name: str) -> FlextMeltanoSettings:

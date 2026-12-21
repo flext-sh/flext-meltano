@@ -183,8 +183,6 @@ make check
   Project overview and getting started
 - **[AGENTS.md](https://github.com/flext-sh/flext/blob/0.12.0-dev/flext-meltano/AGENTS.md)** -
   Development guidelines and standards
-- **[../guides/maintenance-quickstart.md](../guides/maintenance-quickstart.md)** -
-  Quality assurance processes
 
 ## 🎯 Architecture Evolution
 
