@@ -63,20 +63,26 @@ class FlextMeltanoDeclarativeTap:
 
     @staticmethod
     def _precedes(stream: Stream, value: t.JsonValue, start: t.JsonValue) -> bool:
-        """Tell whether a replication key is surely older than the saved position.
+        """Tell whether a replication key is surely older than the starting value.
 
-        A null key, or one of another type, has no order and is sent again.
+        Only instants and numbers have a sure order. Any other key is sent again,
+        because a repeated record is harmless and a missing one is not.
 
         Returns:
             True only when the record was already delivered.
 
         """
-        if isinstance(value, str) and isinstance(start, str):
-            if stream.is_timestamp_replication_key:
-                return stream.compare_start_date(value, start) != value
-            return value < start
         if isinstance(value, int | float) and isinstance(start, int | float):
             return value < start
+        if (
+            isinstance(value, str)
+            and isinstance(start, str)
+            and stream.is_timestamp_replication_key
+        ):
+            try:
+                return stream.compare_start_date(value, start) != value
+            except ValueError:
+                return False
         return False
 
     @classmethod
@@ -86,10 +92,10 @@ class FlextMeltanoDeclarativeTap:
         records: Iterable[t.JsonMapping],
         context: flext_meltano.FlextMeltanoSingerSdk.SingerContext | None,
     ) -> list[dict[str, Any]]:
-        """Drop the records that precede the saved position of the stream.
+        """Drop the records that precede the starting value of the stream.
 
         Returns:
-            The records to send, including the one at the saved position.
+            The records to send, including the one at the starting value.
 
         """
         key = stream.replication_key
@@ -97,7 +103,7 @@ class FlextMeltanoDeclarativeTap:
         return [
             dict(record)
             for record in records
-            if key is None or not cls._precedes(stream, record[key], start)
+            if key is None or not cls._precedes(stream, record.get(key), start)
         ]
 
     @classmethod

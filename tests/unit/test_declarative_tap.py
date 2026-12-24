@@ -173,6 +173,7 @@ class TestsFlextMeltanoDeclarativeTap:
             ("2026-07-17T00:00:00+00:00", 1),
             ("2026-07-17T00:00:00.500Z", 1),
             ("2026-07-17T01:00:00+02:00", 0),
+            ("n/a", 1),
             (None, 1),
         ],
     )
@@ -198,6 +199,62 @@ class TestsFlextMeltanoDeclarativeTap:
                 ["--config", str(config_path), "--state", str(state_path)],
                 "tap-sample",
             )
+        messages: list[t.JsonMapping] = [
+            u.json_dict_adapter().validate_json(line)
+            for line in buffer.getvalue().splitlines()
+        ]
+        tests.tm.that(exit_code, eq=0)
+        tests.tm.that(
+            sum(message.get("type") == "RECORD" for message in messages), eq=emitted
+        )
+
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        ("key_schema", "value", "emitted"),
+        [
+            ({"type": "string", "format": "date-time"}, "2026-07-16T00:00:00Z", 0),
+            ({"type": "string", "format": "date-time"}, "2026-07-17T00:00:00Z", 1),
+            ({"type": "string", "format": "date"}, "2026-07-17", 1),
+            ({"type": "string"}, "1000", 1),
+        ],
+    )
+    def test_start_date_positions_only_a_date_time_key(
+        self, tmp_path: Path, key_schema: t.JsonDict, value: str, emitted: int
+    ) -> None:
+        """A first run with ``start_date`` never loses a key without a sure order."""
+        spec = self._spec()
+        stream = spec.streams[0]
+        schema: t.JsonDict = {
+            "type": "object",
+            "properties": {"dn": {"type": "string"}, "updated_at": key_schema},
+        }
+        instance = services.FlextMeltanoDeclarativeTap.build(
+            tests.m.Meltano.TapSpec(
+                tap_name=spec.tap_name,
+                config_jsonschema={
+                    "type": "object",
+                    "properties": {
+                        "base_dn": {"type": "string"},
+                        "start_date": {"type": "string"},
+                    },
+                },
+                streams=(
+                    tests.m.Meltano.StreamSpec(
+                        name=stream.name,
+                        json_schema=schema,
+                        primary_keys=("dn",),
+                        replication_key="updated_at",
+                    ),
+                ),
+            ),
+            self._Fetcher(value),
+        )
+        config_path = tmp_path / "config.json"
+        config_path.write_text(
+            tests.tm.ok(u.Cli.json_dumps({"start_date": "2026-07-17T00:00:00Z"}))
+        )
+        buffer = io.StringIO()
+        with contextlib.redirect_stdout(buffer):
+            exit_code = instance.run_cli(["--config", str(config_path)], "tap-sample")
         messages: list[t.JsonMapping] = [
             u.json_dict_adapter().validate_json(line)
             for line in buffer.getvalue().splitlines()
