@@ -61,6 +61,45 @@ class FlextMeltanoDeclarativeTap:
                     signal.signal(signum, handler)
             return 0
 
+    @staticmethod
+    def _precedes(stream: Stream, value: t.JsonValue, start: t.JsonValue) -> bool:
+        """Tell whether a replication key is surely older than the saved position.
+
+        A null key, or one of another type, has no order and is sent again.
+
+        Returns:
+            True only when the record was already delivered.
+
+        """
+        if isinstance(value, str) and isinstance(start, str):
+            if stream.is_timestamp_replication_key:
+                return stream.compare_start_date(value, start) != value
+            return value < start
+        if isinstance(value, int | float) and isinstance(start, int | float):
+            return value < start
+        return False
+
+    @classmethod
+    def _resume(
+        cls,
+        stream: Stream,
+        records: Iterable[t.JsonMapping],
+        context: flext_meltano.FlextMeltanoSingerSdk.SingerContext | None,
+    ) -> list[dict[str, Any]]:
+        """Drop the records that precede the saved position of the stream.
+
+        Returns:
+            The records to send, including the one at the saved position.
+
+        """
+        key = stream.replication_key
+        start = stream.get_starting_replication_key_value(context)
+        return [
+            dict(record)
+            for record in records
+            if key is None or not cls._precedes(stream, record[key], start)
+        ]
+
     @classmethod
     def build(
         cls,
@@ -75,6 +114,7 @@ class FlextMeltanoDeclarativeTap:
         defaults to the tap name when the distribution shares its name.
         """
         stream_specs = tuple(spec.streams)
+        resume = cls._resume
 
         class _DeclarativeStream(flext_meltano.FlextMeltanoSingerSdk.SingerStreamBase):
             """A Singer stream whose records come from the FLEXT fetcher."""
@@ -123,7 +163,6 @@ class FlextMeltanoDeclarativeTap:
                 self,
                 context: flext_meltano.FlextMeltanoSingerSdk.SingerContext | None,
             ) -> Iterable[dict[str, Any]]:
-                _ = context
                 request = flext_meltano.m.Meltano.FetchRequest(
                     stream_name=self.name,
                     config=self._stream_config,
@@ -135,7 +174,7 @@ class FlextMeltanoDeclarativeTap:
                         f"{result.error}"
                     )
                     raise RuntimeError(msg)
-                return [dict(record) for record in result.value.records]
+                return resume(self, result.value.records, context)
 
         class _DeclarativeTap(flext_meltano.FlextMeltanoSingerSdk.SingerTapBase):
             """A Singer tap that discovers the declared streams."""
