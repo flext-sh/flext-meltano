@@ -11,6 +11,8 @@ import io
 import signal
 from typing import TYPE_CHECKING
 
+import flext_infra
+
 import flext_meltano
 import tests
 from flext_meltano import services
@@ -26,14 +28,18 @@ class TestsFlextMeltanoDeclarativeTap:
     class _Fetcher:
         """A record fetcher that echoes one record derived from the config."""
 
-        @staticmethod
+        def __init__(self, updated_at: str | None = "2026-07-17T00:00:00Z") -> None:
+            """Keep the replication key value of the echoed record."""
+            self._updated_at = updated_at
+
         def fetch(
+            self,
             request: p.Meltano.FetchRequest,
         ) -> p.Result[p.Meltano.FetchResult]:
             base_dn = request.config.get("base_dn", "")
             record: t.JsonMapping = {
                 "dn": f"cn={request.stream_name},{base_dn}",
-                "updated_at": "2026-07-17T00:00:00Z",
+                "updated_at": self._updated_at,
             }
             return tests.r[p.Meltano.FetchResult].ok(
                 tests.m.Meltano.FetchResult(records=(record,))
@@ -47,7 +53,10 @@ class TestsFlextMeltanoDeclarativeTap:
                 "type": "object",
                 "properties": {
                     "dn": {"type": "string"},
-                    "updated_at": {"type": "string", "format": "date-time"},
+                    "updated_at": {
+                        "type": ["string", "null"],
+                        "format": "date-time",
+                    },
                 },
             },
             primary_keys=("dn",),
@@ -65,6 +74,7 @@ class TestsFlextMeltanoDeclarativeTap:
     def _setup(
         self,
         tmp_path: Path,
+        updated_at: str | None = "2026-07-17T00:00:00Z",
     ) -> tuple[p.Meltano.SingerTapInstance, Path, io.StringIO]:
         """Build the tap instance and write the CLI config for one flat run.
 
@@ -74,7 +84,7 @@ class TestsFlextMeltanoDeclarativeTap:
         """
         instance = services.FlextMeltanoDeclarativeTap.build(
             self._spec(),
-            self._Fetcher(),
+            self._Fetcher(updated_at),
         )
         config_path = tmp_path / "config.json"
         config_result = u.Cli.json_dumps({"base_dn": "dc=example"})
@@ -152,4 +162,104 @@ class TestsFlextMeltanoDeclarativeTap:
         tests.tm.that(
             records,
             has={"dn": "cn=users,dc=example", "updated_at": "2026-07-17T00:00:00Z"},
+        )
+
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        ("updated_at", "emitted"),
+        [
+            ("2026-07-16T23:59:59Z", 0),
+            ("2026-07-16T21:30:00-03:00", 1),
+            ("2026-07-17T00:00:00Z", 1),
+            ("2026-07-17T00:00:00+00:00", 1),
+            ("2026-07-17T00:00:00.500Z", 1),
+            ("2026-07-17T01:00:00+02:00", 0),
+            ("n/a", 1),
+            (None, 1),
+        ],
+    )
+    def test_sync_resumes_from_the_saved_bookmark(
+        self, tmp_path: Path, updated_at: str | None, emitted: int
+    ) -> None:
+        """Only a record surely older than the ``--state`` bookmark is left out."""
+        instance, config_path, buffer = self._setup(tmp_path, updated_at)
+        state_path = tmp_path / "state.json"
+        state = tests.tm.ok(
+            u.Cli.json_dumps({
+                "bookmarks": {
+                    "users": {
+                        "replication_key": "updated_at",
+                        "replication_key_value": "2026-07-17T00:00:00Z",
+                    }
+                }
+            })
+        )
+        state_path.write_text(state)
+        with contextlib.redirect_stdout(buffer):
+            exit_code = instance.run_cli(
+                ["--config", str(config_path), "--state", str(state_path)],
+                "tap-sample",
+            )
+        messages: list[t.JsonMapping] = [
+            u.json_dict_adapter().validate_json(line)
+            for line in buffer.getvalue().splitlines()
+        ]
+        tests.tm.that(exit_code, eq=0)
+        tests.tm.that(
+            sum(message.get("type") == "RECORD" for message in messages), eq=emitted
+        )
+
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        ("key_schema", "value", "emitted"),
+        [
+            ({"type": "string", "format": "date-time"}, "2026-07-16T00:00:00Z", 0),
+            ({"type": "string", "format": "date-time"}, "2026-07-17T00:00:00Z", 1),
+            ({"type": "string", "format": "date"}, "2026-07-17", 1),
+            ({"type": "string"}, "1000", 1),
+        ],
+    )
+    def test_start_date_positions_only_a_date_time_key(
+        self, tmp_path: Path, key_schema: t.JsonDict, value: str, emitted: int
+    ) -> None:
+        """A first run with ``start_date`` never loses a key without a sure order."""
+        spec = self._spec()
+        stream = spec.streams[0]
+        schema: t.JsonDict = {
+            "type": "object",
+            "properties": {"dn": {"type": "string"}, "updated_at": key_schema},
+        }
+        instance = services.FlextMeltanoDeclarativeTap.build(
+            tests.m.Meltano.TapSpec(
+                tap_name=spec.tap_name,
+                config_jsonschema={
+                    "type": "object",
+                    "properties": {
+                        "base_dn": {"type": "string"},
+                        "start_date": {"type": "string"},
+                    },
+                },
+                streams=(
+                    tests.m.Meltano.StreamSpec(
+                        name=stream.name,
+                        json_schema=schema,
+                        primary_keys=("dn",),
+                        replication_key="updated_at",
+                    ),
+                ),
+            ),
+            self._Fetcher(value),
+        )
+        config_path = tmp_path / "config.json"
+        config_path.write_text(
+            tests.tm.ok(u.Cli.json_dumps({"start_date": "2026-07-17T00:00:00Z"}))
+        )
+        buffer = io.StringIO()
+        with contextlib.redirect_stdout(buffer):
+            exit_code = instance.run_cli(["--config", str(config_path)], "tap-sample")
+        messages: list[t.JsonMapping] = [
+            u.json_dict_adapter().validate_json(line)
+            for line in buffer.getvalue().splitlines()
+        ]
+        tests.tm.that(exit_code, eq=0)
+        tests.tm.that(
+            sum(message.get("type") == "RECORD" for message in messages), eq=emitted
         )
