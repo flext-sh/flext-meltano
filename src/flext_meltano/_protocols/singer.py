@@ -228,6 +228,7 @@ class FlextMeltanoProtocolsSinger:
 
         stream_name: str
         config: t.JsonMapping
+        start_value: t.JsonValue | None
 
     @runtime_checkable
     class FetchResult(FlextCliProtocols.BaseModel, Protocol):

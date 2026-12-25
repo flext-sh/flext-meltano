@@ -176,6 +176,14 @@ class FlextMeltanoModelsSinger:
             default_factory=lambda: MappingProxyType[str, t.JsonValue]({}),
             description="Runtime tap configuration",
         )
+        start_value: Annotated[
+            t.JsonValue | None,
+            m.Field(
+                description="Replication key value to start from, itself included. "
+                "A source that can filter returns no older record; any other "
+                "returns all, and the tap base leaves the older ones out.",
+            ),
+        ] = None
 
         @m.field_validator("config", mode="after")
         @classmethod
