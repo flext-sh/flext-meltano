@@ -11,8 +11,7 @@ from typing import TYPE_CHECKING
 
 from flext_cli import cli
 
-import flext_meltano
-from flext_meltano import t, u
+from flext_meltano import FlextMeltano, FlextMeltanoPipelineManager, c, e, m, r, t, u
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -29,8 +28,8 @@ class FlextMeltanoCli:
 
     def __init__(self) -> None:
         """Initialize the CLI with service and pipeline manager facades."""
-        self._service = flext_meltano.FlextMeltano.fetch_global()
-        self._pipeline_mgr = flext_meltano.FlextMeltanoPipelineManager()
+        self._service = FlextMeltano.fetch_global()
+        self._pipeline_mgr = FlextMeltanoPipelineManager()
         self._app = cli.create_app_with_common_params(
             name=self.app_name,
             help_text=self.app_help,
@@ -50,112 +49,112 @@ class FlextMeltanoCli:
         cli.register_result_routes(
             self._app,
             (
-                flext_meltano.m.Cli.ResultCommandRoute(
-                    name=flext_meltano.c.Meltano.CliCommand.VERSION,
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.CliCommand.VERSION,
                     help_text="Show the FLEXT Meltano version",
-                    model_cls=flext_meltano.m.Meltano.VersionInput,
+                    model_cls=m.Meltano.VersionInput,
                     handler=self._handle_version,
                 ),
-                flext_meltano.m.Cli.ResultCommandRoute(
-                    name=flext_meltano.c.Meltano.CliCommand.TAP,
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.CliCommand.TAP,
                     help_text="Tap operations",
-                    model_cls=flext_meltano.m.Meltano.TapInput,
+                    model_cls=m.Meltano.TapInput,
                     handler=self._handle_tap,
                 ),
-                flext_meltano.m.Cli.ResultCommandRoute(
-                    name=flext_meltano.c.Meltano.CliCommand.TARGET,
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.CliCommand.TARGET,
                     help_text="Target operations",
-                    model_cls=flext_meltano.m.Meltano.TargetInput,
+                    model_cls=m.Meltano.TargetInput,
                     handler=self._handle_target,
                 ),
-                flext_meltano.m.Cli.ResultCommandRoute(
-                    name=flext_meltano.c.Meltano.CliCommand.DBT,
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.CliCommand.DBT,
                     help_text="Run DBT subcommands",
-                    model_cls=flext_meltano.m.Meltano.DbtInput,
+                    model_cls=m.Meltano.DbtInput,
                     handler=self._handle_dbt,
                 ),
             ),
         )
         self._register_group(
-            flext_meltano.c.Meltano.CliCommand.STATUS,
+            c.Meltano.CliCommand.STATUS,
             "Meltano status operations",
             (
-                flext_meltano.m.Cli.ResultCommandRoute(
+                m.Cli.ResultCommandRoute(
                     name="show",
                     help_text="Show Meltano runtime status",
-                    model_cls=flext_meltano.m.Meltano.StatusShowInput,
+                    model_cls=m.Meltano.StatusShowInput,
                     handler=self._handle_status_show,
                 ),
-                flext_meltano.m.Cli.ResultCommandRoute(
-                    name=flext_meltano.c.Meltano.ExecutorCommand.HEALTH,
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.ExecutorCommand.HEALTH,
                     help_text="Check Meltano service health",
-                    model_cls=flext_meltano.m.Meltano.StatusHealthInput,
+                    model_cls=m.Meltano.StatusHealthInput,
                     handler=self._handle_status_health,
                 ),
             ),
         )
         self._register_group(
-            flext_meltano.c.Meltano.CliCommand.PLUGIN,
+            c.Meltano.CliCommand.PLUGIN,
             "Meltano plugin operations",
             (
-                flext_meltano.m.Cli.ResultCommandRoute(
-                    name=flext_meltano.c.Meltano.ExecutorCommand.LIST,
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.ExecutorCommand.LIST,
                     help_text="List discovered plugins",
-                    model_cls=flext_meltano.m.Meltano.PluginListInput,
+                    model_cls=m.Meltano.PluginListInput,
                     handler=self._handle_plugin_list,
                 ),
-                flext_meltano.m.Cli.ResultCommandRoute(
-                    name=flext_meltano.c.Meltano.ExecutorCommand.INFO,
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.ExecutorCommand.INFO,
                     help_text="Fetch information about a plugin",
-                    model_cls=flext_meltano.m.Meltano.PluginInfoInput,
+                    model_cls=m.Meltano.PluginInfoInput,
                     handler=self._handle_plugin_info,
                 ),
-                flext_meltano.m.Cli.ResultCommandRoute(
-                    name=flext_meltano.c.Meltano.ExecutorCommand.INSTALL,
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.ExecutorCommand.INSTALL,
                     help_text="Install a plugin",
-                    model_cls=flext_meltano.m.Meltano.PluginInstallInput,
+                    model_cls=m.Meltano.PluginInstallInput,
                     handler=self._handle_plugin_install,
                 ),
             ),
         )
         self._register_group(
-            flext_meltano.c.Meltano.CliCommand.PIPELINE,
+            c.Meltano.CliCommand.PIPELINE,
             "Pipeline operations",
             (
-                flext_meltano.m.Cli.ResultCommandRoute(
-                    name=flext_meltano.c.Meltano.PipelineCommand.CREATE,
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.PipelineCommand.CREATE,
                     help_text="Create a persisted pipeline",
-                    model_cls=flext_meltano.m.Meltano.PipelineCreateInput,
+                    model_cls=m.Meltano.PipelineCreateInput,
                     handler=self._handle_pipeline_create,
                 ),
-                flext_meltano.m.Cli.ResultCommandRoute(
-                    name=flext_meltano.c.Meltano.PipelineCommand.RUN,
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.PipelineCommand.RUN,
                     help_text="Run a persisted pipeline",
-                    model_cls=flext_meltano.m.Meltano.PipelineRunInput,
+                    model_cls=m.Meltano.PipelineRunInput,
                     handler=self._handle_pipeline_run,
                 ),
-                flext_meltano.m.Cli.ResultCommandRoute(
-                    name=flext_meltano.c.Meltano.PipelineCommand.LIST,
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.PipelineCommand.LIST,
                     help_text="List persisted pipelines",
-                    model_cls=flext_meltano.m.Meltano.PipelineListInput,
+                    model_cls=m.Meltano.PipelineListInput,
                     handler=self._handle_pipeline_list,
                 ),
-                flext_meltano.m.Cli.ResultCommandRoute(
-                    name=flext_meltano.c.Meltano.PipelineCommand.STATUS,
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.PipelineCommand.STATUS,
                     help_text="Show pipeline status",
-                    model_cls=flext_meltano.m.Meltano.PipelineNameInput,
+                    model_cls=m.Meltano.PipelineNameInput,
                     handler=self._handle_pipeline_status,
                 ),
-                flext_meltano.m.Cli.ResultCommandRoute(
-                    name=flext_meltano.c.Meltano.PipelineCommand.STOP,
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.PipelineCommand.STOP,
                     help_text="Stop a running pipeline",
-                    model_cls=flext_meltano.m.Meltano.PipelineNameInput,
+                    model_cls=m.Meltano.PipelineNameInput,
                     handler=self._handle_pipeline_stop,
                 ),
-                flext_meltano.m.Cli.ResultCommandRoute(
-                    name=flext_meltano.c.Meltano.PipelineCommand.DELETE,
+                m.Cli.ResultCommandRoute(
+                    name=c.Meltano.PipelineCommand.DELETE,
                     help_text="Delete a persisted pipeline",
-                    model_cls=flext_meltano.m.Meltano.PipelineNameInput,
+                    model_cls=m.Meltano.PipelineNameInput,
                     handler=self._handle_pipeline_delete,
                 ),
             ),
@@ -202,24 +201,18 @@ class FlextMeltanoCli:
     @staticmethod
     def _operation_help(kind: str, operation: str | None) -> p.Result[str]:
         if operation is None or u.Meltano.requests_help([operation]):
-            return flext_meltano.r[str].ok(
-                flext_meltano.c.Meltano.ExecutorCommand.HELP.value
-            )
-        return flext_meltano.r[str].fail(
-            f"{kind} operation '{operation}' is not supported"
-        )
+            return r[str].ok(c.Meltano.ExecutorCommand.HELP.value)
+        return r[str].fail(f"{kind} operation '{operation}' is not supported")
 
     def _handle_dbt(self, model: p.Meltano.DbtInput) -> p.Result[str]:
         if u.Meltano.requests_help([model.subcommand]):
-            return flext_meltano.r[str].ok(
-                flext_meltano.c.Meltano.ExecutorCommand.HELP.value
-            )
+            return r[str].ok(c.Meltano.ExecutorCommand.HELP.value)
         result = self._service.execute_dbt_command(model.subcommand, model.args)
         if result.failure:
-            return flext_meltano.r[str].from_failure(result)
+            return r[str].from_failure(result)
         if not result.value.success:
-            return flext_meltano.r[str].fail(result.value.error or result.value.output)
-        return flext_meltano.r[str].ok(result.value.output)
+            return r[str].fail(result.value.error or result.value.output)
+        return r[str].ok(result.value.output)
 
     def _handle_plugin_list(self, model: p.Meltano.PluginListInput) -> p.Result[str]:
         plugin_type = (
@@ -247,7 +240,7 @@ class FlextMeltanoCli:
     def _handle_plugin_info(self, model: p.Meltano.PluginInfoInput) -> p.Result[str]:
         plugin_type = u.Meltano.normalize_plugin_group(model.plugin_type)
         if plugin_type is None:
-            return flext_meltano.r[str].fail("Plugin info requires a valid plugin type")
+            return r[str].fail("Plugin info requires a valid plugin type")
         return self._service.fetch_plugin_info(model.plugin_name, plugin_type).flat_map(
             lambda payload: u.Cli.json_dumps(
                 u.json_dict_adapter().validate_python(payload),
@@ -258,7 +251,7 @@ class FlextMeltanoCli:
     def _handle_plugin_install(
         _model: p.Meltano.PluginInstallInput,
     ) -> p.Result[str]:
-        return flext_meltano.r[str].fail("Plugin install is not supported by this CLI")
+        return r[str].fail("Plugin install is not supported by this CLI")
 
     def _handle_pipeline_create(
         self,
@@ -269,19 +262,17 @@ class FlextMeltanoCli:
             # CLI entry: parse pipeline config JSON via flext-cli u.Cli helper
             loaded_config_result = u.Cli.json_loads(model.config_json)
             if loaded_config_result.failure:
-                return flext_meltano.r[str].from_failure(loaded_config_result)
+                return r[str].from_failure(loaded_config_result)
             parsed_values = loaded_config_result.value
             try:
-                config_payload = (
-                    flext_meltano.m.Meltano.ConfigMappingPayload.model_validate({
-                        "values": parsed_values,
-                    }).values
-                )
+                config_payload = m.Meltano.ConfigMappingPayload.model_validate({
+                    "values": parsed_values,
+                }).values
             except ValueError as exc:
-                return flext_meltano.e.fail_validation(
+                return e.fail_validation(
                     "pipeline configuration JSON",
                     error=exc,
-                    result_type=flext_meltano.r[str],
+                    result_type=r[str],
                 )
         return self._pipeline_mgr.create_pipeline(model.pipeline_name, config_payload)
 

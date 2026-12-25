@@ -1,12 +1,12 @@
 # flext-meltano API Overview
 
+<!-- @flext-generated: full -->
+
 <!-- TOC START -->
 
 - [Next Pages](#next-pages)
 
 <!-- TOC END -->
-
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
 - Package: `flext_meltano`
 - Version: `0.12.0`
@@ -20,13 +20,13 @@
 - Keywords: `data-integration`, `enterprise`, `etl`, `flext`, `meltano`, `typed`
 - Main facades: `FlextMeltanoVersion`, `FlextMeltanoConfig`, `FlextMeltanoSettings`,
   `FlextMeltano`, `FlextMeltanoServiceBase`, `FlextMeltanoCli`, `FlextMeltanoConstants`,
-  `FlextMeltanoModels` (+12 more)
+  `FlextMeltanoModels` (+14 more)
 - Alias exports: `s`, `c`, `m`, `p`, `t`, `u`, `d`, `e`, `h`, `r`, `x`
 - Public symbol exports: `FlextMeltanoVersion`, `FlextMeltanoConfig`, `config`,
   `FlextMeltanoSettings`, `settings`, `FlextMeltano`, `meltano`,
-  `FlextMeltanoServiceBase`, `FlextMeltanoCli`, `main` (+14 more)
+  `FlextMeltanoServiceBase`, `FlextMeltanoCli`, `main` (+16 more)
 - Exported module shortcuts: *none*
-- Generated module pages: `11`
+- Generated module pages: `12`
 
 ## Next Pages
 

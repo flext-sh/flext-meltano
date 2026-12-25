@@ -199,6 +199,13 @@ class MyTapService(FlextMeltanoTapServiceBase):
         return self.build_declarative_tap(spec, self.Fetcher())
 ```
 
+A tap test module certifies the tap with one declaration: it assigns
+`FlextMeltanoSingerTesting.tap_tests(spec, fetcher, config)` to a `Tests*` name. Pytest
+then runs the standard tests of the SDK and one incremental case: run, save the state,
+run again. Each incremental stream needs a record older than its last one; without it
+the case fails, because a second run would prove nothing.
+`tests/unit/test_singer_testing.py` certifies the declarative base this way.
+
 `examples/simple_working.py` (`make examples`) exercises the facade end to end.
 
 ## Related Documentation

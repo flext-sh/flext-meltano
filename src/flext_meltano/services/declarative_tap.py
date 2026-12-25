@@ -11,11 +11,10 @@ import threading
 from collections.abc import Iterable, Sequence
 from typing import TYPE_CHECKING, Any, override
 
+from flext_meltano import FlextMeltanoSingerSdk, m, t
+
 if TYPE_CHECKING:
     from singer_sdk import Stream, Tap
-
-import flext_meltano
-from flext_meltano import t
 
 if TYPE_CHECKING:
     from flext_meltano import p
@@ -118,10 +117,26 @@ class FlextMeltanoDeclarativeTap:
         Singer resolves distribution metadata from ``package_name`` and
         defaults to the tap name when the distribution shares its name.
         """
+        return cls.Instance(cls.tap_class(spec, fetcher, package_name=package_name))
+
+    @classmethod
+    def tap_class(
+        cls,
+        spec: p.Meltano.TapSpec,
+        fetcher: p.Meltano.RecordFetcher,
+        *,
+        package_name: str | None = None,
+    ) -> type[Tap]:
+        """Return the native Singer class that ``build`` runs.
+
+        Returns:
+            The Singer tap class with the declared streams.
+
+        """
         stream_specs = tuple(spec.streams)
         resume = cls._resume
 
-        class _DeclarativeStream(flext_meltano.FlextMeltanoSingerSdk.SingerStreamBase):
+        class _DeclarativeStream(FlextMeltanoSingerSdk.SingerStreamBase):
             """A Singer stream whose records come from the FLEXT fetcher."""
 
             def __init__(
@@ -166,9 +181,9 @@ class FlextMeltanoDeclarativeTap:
             @override
             def get_records(
                 self,
-                context: flext_meltano.FlextMeltanoSingerSdk.SingerContext | None,
+                context: FlextMeltanoSingerSdk.SingerContext | None,
             ) -> Iterable[dict[str, Any]]:
-                request = flext_meltano.m.Meltano.FetchRequest(
+                request = m.Meltano.FetchRequest(
                     stream_name=self.name,
                     config=self._stream_config,
                     start_value=self.get_starting_replication_key_value(context),
@@ -182,7 +197,7 @@ class FlextMeltanoDeclarativeTap:
                     raise RuntimeError(msg)
                 return resume(self, result.value.records, request.start_value)
 
-        class _DeclarativeTap(flext_meltano.FlextMeltanoSingerSdk.SingerTapBase):
+        class _DeclarativeTap(FlextMeltanoSingerSdk.SingerTapBase):
             """A Singer tap that discovers the declared streams."""
 
             @override
@@ -196,7 +211,7 @@ class FlextMeltanoDeclarativeTap:
         _DeclarativeTap.name = spec.tap_name
         _DeclarativeTap.package_name = package_name
         _DeclarativeTap.config_jsonschema = dict(spec.config_jsonschema)
-        return cls.Instance(_DeclarativeTap)
+        return _DeclarativeTap
 
 
 __all__: list[str] = ["FlextMeltanoDeclarativeTap"]

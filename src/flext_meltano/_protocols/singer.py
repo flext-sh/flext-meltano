@@ -85,9 +85,10 @@ class FlextMeltanoProtocolsSinger:
             *,
             stream_name: str,
             schema: t.JsonMapping,
+            key_properties: t.StrSequence,
             target_config: t.JsonMapping,
         ) -> FlextMeltanoProtocolsSinger.SingerDrainSink:
-            """Build the drain sink for one stream from its target config."""
+            """Build the drain sink of one stream from its SCHEMA and the config."""
             ...
 
     @runtime_checkable

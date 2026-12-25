@@ -12,8 +12,7 @@ from typing import TYPE_CHECKING
 
 from flext_cli import u
 
-import flext_meltano
-from flext_meltano import t
+from flext_meltano import c, m, t
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -48,15 +47,15 @@ class FlextMeltanoUtilitiesRuntime:
 
         """
         normalized = FlextMeltanoUtilitiesRuntime._normalized_parts(command)
-        if normalized and normalized[0] == flext_meltano.c.Meltano.CMD_BINARY:
+        if normalized and normalized[0] == c.Meltano.CMD_BINARY:
             normalized = normalized[1:]
         if not normalized:
             return normalized
         match normalized[0]:
-            case flext_meltano.c.Meltano.ExecutorCommand.VERSION:
-                return [flext_meltano.c.Meltano.CMD_VERSION_OPTION, *normalized[1:]]
-            case flext_meltano.c.Meltano.ExecutorCommand.HELP:
-                return [flext_meltano.c.Meltano.CMD_HELP_OPTION, *normalized[1:]]
+            case c.Meltano.ExecutorCommand.VERSION:
+                return [c.Meltano.CMD_VERSION_OPTION, *normalized[1:]]
+            case c.Meltano.ExecutorCommand.HELP:
+                return [c.Meltano.CMD_HELP_OPTION, *normalized[1:]]
             case _:
                 return normalized
 
@@ -71,7 +70,7 @@ class FlextMeltanoUtilitiesRuntime:
         if plugin_type is None:
             return None
         normalized = u.normalize(u.to_str(plugin_type), case="lower").strip()
-        resolved = flext_meltano.c.Meltano.PLUGIN_GROUP_ALIASES.get(normalized)
+        resolved = c.Meltano.PLUGIN_GROUP_ALIASES.get(normalized)
         return resolved.value if resolved is not None else normalized
 
     @staticmethod
@@ -79,8 +78,8 @@ class FlextMeltanoUtilitiesRuntime:
         """Return whether the provided args request CLI help."""
         normalized_args = FlextMeltanoUtilitiesRuntime._normalized_parts(args)
         return not normalized_args or normalized_args[0] in {
-            flext_meltano.c.Meltano.CMD_HELP_OPTION,
-            flext_meltano.c.Meltano.CMD_SHORT_HELP_OPTION,
+            c.Meltano.CMD_HELP_OPTION,
+            c.Meltano.CMD_SHORT_HELP_OPTION,
         }
 
     @staticmethod
@@ -93,7 +92,7 @@ class FlextMeltanoUtilitiesRuntime:
         """
         if isinstance(settings, Mapping):
             raw = settings.get("project_root")
-        elif isinstance(settings, flext_meltano.m.BaseModel):
+        elif isinstance(settings, m.BaseModel):
             model_data = settings.model_dump()
             raw = model_data.get("project_root")
         elif isinstance(settings, (Path, str)):
@@ -105,7 +104,7 @@ class FlextMeltanoUtilitiesRuntime:
         if isinstance(raw, Path):
             return raw
         if isinstance(raw, str) and raw:
-            return flext_meltano.m.Meltano.PathPayload(value=Path(raw)).value
+            return m.Meltano.PathPayload(value=Path(raw)).value
         return None
 
     @staticmethod
@@ -121,9 +120,7 @@ class FlextMeltanoUtilitiesRuntime:
             u.to_str(raw_environment_name, default=""),
             case="lower",
         ).strip()
-        runtime_alias = flext_meltano.c.Meltano.ENVIRONMENT_RUNTIME_ALIASES.get(
-            normalized
-        )
+        runtime_alias = c.Meltano.ENVIRONMENT_RUNTIME_ALIASES.get(normalized)
         return runtime_alias if runtime_alias is not None else normalized
 
     @staticmethod
@@ -138,8 +135,8 @@ class FlextMeltanoUtilitiesRuntime:
 
         """
         command = [
-            flext_meltano.c.Meltano.CMD_INVOKE,
-            f"{flext_meltano.c.Meltano.PLUGIN_DBT_DEFAULT_NAME}:{dbt_command}",
+            c.Meltano.CMD_INVOKE,
+            f"{c.Meltano.PLUGIN_DBT_DEFAULT_NAME}:{dbt_command}",
         ]
         if args:
             command.extend(FlextMeltanoUtilitiesRuntime._normalized_parts(args))
@@ -233,7 +230,7 @@ class FlextMeltanoUtilitiesRuntime:
             if source.variants
             else ""
         )
-        item = flext_meltano.m.Meltano.PluginDiscoveryItem.model_validate({
+        item = m.Meltano.PluginDiscoveryItem.model_validate({
             "name": plugin_name,
             "type": plugin_type,
             "default_variant": source.default_variant,

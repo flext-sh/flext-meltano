@@ -37,6 +37,7 @@ if TYPE_CHECKING:
     from flext_meltano.service_bases import (
         FlextMeltanoAbstractions,
         FlextMeltanoDbtServiceBase,
+        FlextMeltanoDeclarativeTap,
         FlextMeltanoLibraryRunner,
         FlextMeltanoSingerTapAdapter,
         FlextMeltanoTapServiceBase,
@@ -44,6 +45,7 @@ if TYPE_CHECKING:
         FlextMeltanoTargetServiceBase,
     )
     from flext_meltano.singer_sdk import FlextMeltanoSingerSdk
+    from flext_meltano.singer_testing import FlextMeltanoSingerTesting
     from flext_meltano.typings import FlextMeltanoTypes, t
     from flext_meltano.utilities import FlextMeltanoUtilities, u
 
@@ -55,6 +57,7 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "FlextMeltanoConfig": "._config",
     "FlextMeltanoConstants": ".constants",
     "FlextMeltanoDbtServiceBase": ".service_bases",
+    "FlextMeltanoDeclarativeTap": ".service_bases",
     "FlextMeltanoLibraryRunner": ".service_bases",
     "FlextMeltanoModels": ".models",
     "FlextMeltanoPipelineManager": ".pipeline_mgr",
@@ -63,6 +66,7 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "FlextMeltanoSettings": "._settings",
     "FlextMeltanoSingerSdk": ".singer_sdk",
     "FlextMeltanoSingerTapAdapter": ".service_bases",
+    "FlextMeltanoSingerTesting": ".singer_testing",
     "FlextMeltanoTapServiceBase": ".service_bases",
     "FlextMeltanoTargetAbstractions": ".service_bases",
     "FlextMeltanoTargetServiceBase": ".service_bases",
@@ -100,6 +104,7 @@ __all__ = (
     "FlextMeltanoConfig",
     "FlextMeltanoConstants",
     "FlextMeltanoDbtServiceBase",
+    "FlextMeltanoDeclarativeTap",
     "FlextMeltanoLibraryRunner",
     "FlextMeltanoModels",
     "FlextMeltanoPipelineManager",
@@ -108,6 +113,7 @@ __all__ = (
     "FlextMeltanoSettings",
     "FlextMeltanoSingerSdk",
     "FlextMeltanoSingerTapAdapter",
+    "FlextMeltanoSingerTesting",
     "FlextMeltanoTapServiceBase",
     "FlextMeltanoTargetAbstractions",
     "FlextMeltanoTargetServiceBase",

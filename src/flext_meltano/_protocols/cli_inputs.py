@@ -9,6 +9,7 @@ SPDX-License-Identifier: MIT
 from __future__ import annotations
 
 from collections.abc import Sequence
+from pathlib import Path
 from typing import Protocol, runtime_checkable
 
 from flext_cli import FlextCliProtocols
@@ -30,6 +31,12 @@ class FlextMeltanoProtocolsCliInputs:
 
         pipeline_name: str
         args: Sequence[str]
+
+    @runtime_checkable
+    class TargetLoadInput(FlextCliProtocols.BaseModel, Protocol):
+        """Structural data contract projected from the owning model."""
+
+        config: Path | None
 
     @runtime_checkable
     class PipelineNameInput(FlextCliProtocols.BaseModel, Protocol):
