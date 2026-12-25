@@ -20,11 +20,11 @@
 - Keywords: `data-integration`, `enterprise`, `etl`, `flext`, `meltano`, `typed`
 - Main facades: `FlextMeltanoVersion`, `FlextMeltanoConfig`, `FlextMeltanoSettings`,
   `FlextMeltano`, `FlextMeltanoServiceBase`, `FlextMeltanoCli`, `FlextMeltanoConstants`,
-  `FlextMeltanoModels` (+13 more)
+  `FlextMeltanoModels` (+14 more)
 - Alias exports: `s`, `c`, `m`, `p`, `t`, `u`, `d`, `e`, `h`, `r`, `x`
 - Public symbol exports: `FlextMeltanoVersion`, `FlextMeltanoConfig`, `config`,
   `FlextMeltanoSettings`, `settings`, `FlextMeltano`, `meltano`,
-  `FlextMeltanoServiceBase`, `FlextMeltanoCli`, `main` (+15 more)
+  `FlextMeltanoServiceBase`, `FlextMeltanoCli`, `main` (+16 more)
 - Exported module shortcuts: *none*
 - Generated module pages: `12`
 
