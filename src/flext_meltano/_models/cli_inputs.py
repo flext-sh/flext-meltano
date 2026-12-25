@@ -7,6 +7,7 @@ SPDX-License-Identifier: MIT
 from __future__ import annotations
 
 from collections.abc import Sequence
+from pathlib import Path
 from typing import Annotated
 
 from flext_cli import m
@@ -46,6 +47,14 @@ class FlextMeltanoModelsCliInputs:
                 description="Extra arguments forwarded to the pipeline command",
             ),
         ]
+
+    class TargetLoadInput(m.BaseModel):
+        """Store the Singer messages on standard input."""
+
+        config: Annotated[
+            Path | None,
+            m.Field(default=None, description="JSON file with the target settings"),
+        ] = None
 
     class PipelineNameInput(m.BaseModel):
         """Reference one persisted pipeline by name."""

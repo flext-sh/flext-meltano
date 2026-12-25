@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-import tests
+from tests import c, u
 
 if TYPE_CHECKING:
     from collections.abc import Generator
@@ -24,19 +24,17 @@ def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
         if "docker_services" in getattr(item, "fixturenames", ()):
             item.add_marker(pytest.mark.docker)
         for fixture, port in (
-            ("postgres_service", tests.c.Tests.POSTGRES_PORT),
-            ("redis_service", tests.c.Tests.REDIS_PORT),
+            ("postgres_service", c.Tests.POSTGRES_PORT),
+            ("redis_service", c.Tests.REDIS_PORT),
         ):
             if fixture in getattr(item, "fixturenames", ()):
-                item.add_marker(
-                    pytest.mark.connectivity(host=tests.c.Tests.HOST, port=port)
-                )
+                item.add_marker(pytest.mark.connectivity(host=c.Tests.HOST, port=port))
 
 
 @pytest.fixture
 def set_test_environment() -> Generator[None]:
     """Set test environment variables."""
-    with tests.u.Tests.env_vars_context({
+    with u.Tests.env_vars_context({
         "FLEXT_ENV": "test",
         "FLEXT_LOG_LEVEL": "DEBUG",
         "MELTANO_ENVIRONMENT": "test",

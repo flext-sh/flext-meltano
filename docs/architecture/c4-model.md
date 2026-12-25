@@ -293,7 +293,7 @@ Package "Consumer Bases" as bases {
 
     Class FlextMeltanoTargetServiceBase {
         +cli_main()
-        +fetch_or_create_sink()
+        +load()
         +flush()
     }
 

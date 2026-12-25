@@ -14,7 +14,7 @@ from pathlib import Path
 
 from flext_tests import FlextTestsTypes
 
-from flext_meltano import FlextMeltanoTypes
+from tests import FlextMeltanoTypes
 
 
 class TestsFlextMeltanoTypes(FlextTestsTypes, FlextMeltanoTypes):

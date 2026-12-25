@@ -12,7 +12,8 @@ from typing import Annotated
 
 from flext_cli import m
 
-from flext_meltano import _models, t
+from flext_meltano import t
+from flext_meltano._models import FlextMeltanoModelsCore
 
 
 class FlextMeltanoModelsDiscovery:
@@ -58,7 +59,7 @@ class FlextMeltanoModelsDiscovery:
                 The resulting ``t.FlatContainerMapping``.
 
             """
-            return _models.FlextMeltanoModelsCore.normalize_json_mapping(value)
+            return FlextMeltanoModelsCore.normalize_json_mapping(value)
 
         @m.field_validator("variants", mode="after")
         @classmethod
@@ -138,7 +139,7 @@ class FlextMeltanoModelsDiscovery:
                 The resulting ``t.FlatContainerMapping``.
 
             """
-            return _models.FlextMeltanoModelsCore.normalize_json_mapping(value)
+            return FlextMeltanoModelsCore.normalize_json_mapping(value)
 
         @m.field_validator("plugins", mode="after")
         @classmethod

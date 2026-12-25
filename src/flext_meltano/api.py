@@ -8,8 +8,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, override
 
-import flext_meltano
-from flext_meltano import p, t
+from flext_meltano import c, p, r, t, u
 from flext_meltano.services import (
     FlextMeltanoAbstractions,
     FlextMeltanoExecutor,
@@ -84,16 +83,16 @@ class FlextMeltano(
 
         """
         handlers_payload: t.JsonValueList = [
-            handler.value for handler in flext_meltano.c.Meltano.HANDLER_ALL
+            handler.value for handler in c.Meltano.HANDLER_ALL
         ]
         payload: t.JsonDict = {
-            flext_meltano.c.ContextKey.SERVICE_NAME: self.service_name,
+            c.ContextKey.SERVICE_NAME: self.service_name,
             "version": self.service_version,
             "status": "active",
-            "timestamp": flext_meltano.u.generate_iso_timestamp(),
+            "timestamp": u.generate_iso_timestamp(),
             "handlers": handlers_payload,
         }
-        return flext_meltano.r[t.JsonMapping].ok(payload)
+        return r[t.JsonMapping].ok(payload)
 
 
 meltano: FlextMeltano

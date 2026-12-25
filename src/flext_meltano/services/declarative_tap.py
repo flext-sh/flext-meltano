@@ -11,11 +11,10 @@ import threading
 from collections.abc import Iterable, Sequence
 from typing import TYPE_CHECKING, Any, override
 
+from flext_meltano import FlextMeltanoSingerSdk, m, t
+
 if TYPE_CHECKING:
     from singer_sdk import Stream, Tap
-
-import flext_meltano
-from flext_meltano import t
 
 if TYPE_CHECKING:
     from flext_meltano import p
@@ -121,7 +120,7 @@ class FlextMeltanoDeclarativeTap:
         stream_specs = tuple(spec.streams)
         resume = cls._resume
 
-        class _DeclarativeStream(flext_meltano.FlextMeltanoSingerSdk.SingerStreamBase):
+        class _DeclarativeStream(FlextMeltanoSingerSdk.SingerStreamBase):
             """A Singer stream whose records come from the FLEXT fetcher."""
 
             def __init__(
@@ -166,9 +165,9 @@ class FlextMeltanoDeclarativeTap:
             @override
             def get_records(
                 self,
-                context: flext_meltano.FlextMeltanoSingerSdk.SingerContext | None,
+                context: FlextMeltanoSingerSdk.SingerContext | None,
             ) -> Iterable[dict[str, Any]]:
-                request = flext_meltano.m.Meltano.FetchRequest(
+                request = m.Meltano.FetchRequest(
                     stream_name=self.name,
                     config=self._stream_config,
                     start_value=self.get_starting_replication_key_value(context),
@@ -182,7 +181,7 @@ class FlextMeltanoDeclarativeTap:
                     raise RuntimeError(msg)
                 return resume(self, result.value.records, request.start_value)
 
-        class _DeclarativeTap(flext_meltano.FlextMeltanoSingerSdk.SingerTapBase):
+        class _DeclarativeTap(FlextMeltanoSingerSdk.SingerTapBase):
             """A Singer tap that discovers the declared streams."""
 
             @override
