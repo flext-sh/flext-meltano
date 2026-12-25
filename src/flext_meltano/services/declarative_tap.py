@@ -34,7 +34,7 @@ class FlextMeltanoDeclarativeTap:
             """Run the Singer flat CLI (``--config/--discover/--catalog/--state``).
 
             Returns:
-                The resulting ``int``.
+                The code that the command chose, or zero when it ran to its end.
 
             """
             command = self._tap_class.get_singer_command()
@@ -47,7 +47,7 @@ class FlextMeltanoDeclarativeTap:
                 else {}
             )
             try:
-                _ = command.main(
+                code = command.main(
                     args=list(args),
                     prog_name=prog_name,
                     standalone_mode=False,
@@ -58,7 +58,7 @@ class FlextMeltanoDeclarativeTap:
                 # Singer installs process handlers even for an embedded CLI call.
                 for signum, handler in handlers.items():
                     signal.signal(signum, handler)
-            return 0
+            return code if isinstance(code, int) else 0
 
     @staticmethod
     def _precedes(stream: Stream, value: t.JsonValue, start: t.JsonValue) -> bool:
