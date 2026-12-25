@@ -17,7 +17,7 @@ from flext_meltano import FlextMeltanoTargetServiceBase
 
 
 class ExamplesFlextMeltanoTargetService(FlextMeltanoTargetServiceBase):
-    """Example target: per-stream in-memory sinks built by the declared factory."""
+    """Example target: one file per stream, written by the declared factory."""
 
     target_name: Annotated[
         t.NonEmptyStr,

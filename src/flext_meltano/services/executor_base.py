@@ -21,8 +21,17 @@ from meltano.cli.utils import CliError
 from meltano.core.error import EmptyMeltanoFileException, MeltanoError, ProjectNotFound
 from meltano.core.project import Project
 
-import flext_meltano
-from flext_meltano import FlextMeltanoServiceBase, c, m, p, t
+from flext_meltano import (
+    FlextMeltanoServiceBase,
+    FlextMeltanoSettings,
+    c,
+    m,
+    p,
+    r,
+    settings,
+    t,
+    u,
+)
 
 
 class FlextMeltanoExecutorBase(FlextMeltanoServiceBase):
@@ -41,20 +50,18 @@ class FlextMeltanoExecutorBase(FlextMeltanoServiceBase):
         """The project root directory - delegates to settings."""
         active_settings = (
             self.runtime_settings
-            if isinstance(self.runtime_settings, flext_meltano.FlextMeltanoSettings)
-            else flext_meltano.settings
+            if isinstance(self.runtime_settings, FlextMeltanoSettings)
+            else settings
         )
         return (
-            flext_meltano.u.Meltano.resolve_project_root(
-                active_settings.Meltano.project_root
-            )
+            u.Meltano.resolve_project_root(active_settings.Meltano.project_root)
             or Path.cwd()
         )
 
     @staticmethod
     def fetch_version() -> p.Result[str]:
         """Return the installed Meltano distribution version."""
-        return flext_meltano.u.try_(
+        return u.try_(
             lambda: metadata.version("meltano"),
             catch=(
                 ValueError,
@@ -76,10 +83,10 @@ class FlextMeltanoExecutorBase(FlextMeltanoServiceBase):
         """
         active_settings = (
             self.runtime_settings
-            if isinstance(self.runtime_settings, flext_meltano.FlextMeltanoSettings)
-            else flext_meltano.settings
+            if isinstance(self.runtime_settings, FlextMeltanoSettings)
+            else settings
         )
-        configured_root = flext_meltano.u.Meltano.resolve_project_root(
+        configured_root = u.Meltano.resolve_project_root(
             active_settings.Meltano.project_root,
         )
         if configured_root is not None:
@@ -96,7 +103,7 @@ class FlextMeltanoExecutorBase(FlextMeltanoServiceBase):
 
         """
         search_root = self._project_search_root(_cwd)
-        return flext_meltano.u.try_(
+        return u.try_(
             lambda: Project.find(search_root, activate=False),
             catch=(
                 ProjectNotFound,
@@ -119,18 +126,16 @@ class FlextMeltanoExecutorBase(FlextMeltanoServiceBase):
         """Return the project-scoped plugin definitions from Meltano runtime state."""
         project_result = self.load_project(_cwd)
         if project_result.failure:
-            return flext_meltano.r[Sequence[Mapping[str, str]]].from_failure(
-                project_result
-            )
-        selected_type = flext_meltano.u.Meltano.normalize_plugin_group(plugin_type)
+            return r[Sequence[Mapping[str, str]]].from_failure(project_result)
+        selected_type = u.Meltano.normalize_plugin_group(plugin_type)
         current_plugins_raw = project_result.value.plugins.plugins_by_type(
             ensure_parent=False,
         )
-        discovered = flext_meltano.u.Meltano.discover_project_plugins(
+        discovered = u.Meltano.discover_project_plugins(
             current_plugins_raw,
             selected_type=selected_type,
         )
-        return flext_meltano.r[Sequence[Mapping[str, str]]].ok(discovered)
+        return r[Sequence[Mapping[str, str]]].ok(discovered)
 
     def discover_installed_plugins(self) -> p.Result[Sequence[str]]:
         """Discover installed Meltano plugins from the active project runtime.
@@ -154,10 +159,10 @@ class FlextMeltanoExecutorBase(FlextMeltanoServiceBase):
         """
         active_settings = (
             self.runtime_settings
-            if isinstance(self.runtime_settings, flext_meltano.FlextMeltanoSettings)
-            else flext_meltano.settings
+            if isinstance(self.runtime_settings, FlextMeltanoSettings)
+            else settings
         )
-        selected_environment = flext_meltano.u.Meltano.normalize_environment_name(
+        selected_environment = u.Meltano.normalize_environment_name(
             active_settings.Meltano.environment,
         )
         if not selected_environment:
@@ -185,10 +190,10 @@ class FlextMeltanoExecutorBase(FlextMeltanoServiceBase):
             "status": c.Meltano.OperationStatus.READY,
             "executor_type": "flext_meltano_executor",
             "execution_timestamp": str(time.time()),
-            "settings": flext_meltano.settings.model_dump(mode="json"),
+            "settings": settings.model_dump(mode="json"),
         }
         self.logger.info("FlextMeltanoExecutor executed successfully")
-        return flext_meltano.r[t.JsonMapping].ok(config_data)
+        return r[t.JsonMapping].ok(config_data)
 
     def execute_meltano_command(
         self,
@@ -203,7 +208,7 @@ class FlextMeltanoExecutorBase(FlextMeltanoServiceBase):
 
         """
         if timeout <= 0:
-            return flext_meltano.r[p.Meltano.CommandExecutionResult].fail(
+            return r[p.Meltano.CommandExecutionResult].fail(
                 "Command timeout must be greater than zero",
             )
 
@@ -212,10 +217,10 @@ class FlextMeltanoExecutorBase(FlextMeltanoServiceBase):
         ]:
             start_time = time.monotonic()
             normalized_command: list[str] = list(
-                flext_meltano.u.Meltano.normalize_runtime_command(command),
+                u.Meltano.normalize_runtime_command(command),
             )
             if not normalized_command:
-                return flext_meltano.r[p.Meltano.CommandExecutionResult].fail(
+                return r[p.Meltano.CommandExecutionResult].fail(
                     "Command cannot be empty",
                 )
             needs_project_context = normalized_command[0] not in {
@@ -291,7 +296,7 @@ class FlextMeltanoExecutorBase(FlextMeltanoServiceBase):
                 error=error_output,
                 execution_time=execution_time,
             )
-            return flext_meltano.r[p.Meltano.CommandExecutionResult].ok(result)
+            return r[p.Meltano.CommandExecutionResult].ok(result)
 
         try:
             return _run_execute_meltano_command()
@@ -305,9 +310,7 @@ class FlextMeltanoExecutorBase(FlextMeltanoServiceBase):
             ImportError,
         ) as e:
             self.logger.exception("Command execution failed", error=str(e))
-            return flext_meltano.r[p.Meltano.CommandExecutionResult].fail(
-                str(e), exception=e
-            )
+            return r[p.Meltano.CommandExecutionResult].fail(str(e), exception=e)
 
     def execute_dbt_command(
         self,
@@ -322,12 +325,10 @@ class FlextMeltanoExecutorBase(FlextMeltanoServiceBase):
         """
         try:
             return self.execute_meltano_command(
-                flext_meltano.u.Meltano.build_dbt_runtime_command(dbt_command, args),
+                u.Meltano.build_dbt_runtime_command(dbt_command, args),
             )
         except c.EXC_ATTR_KEY_OS_TYPE_VALUE as e:
-            return flext_meltano.r[p.Meltano.CommandExecutionResult].fail(
-                str(e), exception=e
-            )
+            return r[p.Meltano.CommandExecutionResult].fail(str(e), exception=e)
 
 
 __all__: list[str] = ["FlextMeltanoExecutorBase"]

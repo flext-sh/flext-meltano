@@ -8,8 +8,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, override
 
-import tests
-from tests import FlextMeltanoDbtServiceBase, m, p
+from tests import FlextMeltanoDbtServiceBase, m, p, tm
 
 if TYPE_CHECKING:
     from tests import t
@@ -46,7 +45,7 @@ class TestsFlextMeltanoDbtConnectionProfile:
 
         accepted = TestsFlextMeltanoDbtConnectionProfile._accept_profile(profile)
 
-        tests.tm.that(accepted.model_dump(), eq={"type": "test", "project": "dbt-test"})
+        tm.that(accepted.model_dump(), eq={"type": "test", "project": "dbt-test"})
 
     class DbtServiceFixture(FlextMeltanoDbtServiceBase):
         """A concrete dbt consumer with a typed profile."""
@@ -67,10 +66,10 @@ class TestsFlextMeltanoDbtConnectionProfile:
         """The consumer console documents its commands without running dbt."""
         service = TestsFlextMeltanoDbtConnectionProfile.DbtServiceFixture()
         for args in ((), ("-h",), ("--help",)):
-            tests.tm.that(service.cli_main(args), eq=0)
+            tm.that(service.cli_main(args), eq=0)
             captured = capsys.readouterr()
-            tests.tm.that(
+            tm.that(
                 captured.out,
                 eq="Usage: dbt {run,test,compile,docs} [models ...]\n",
             )
-            tests.tm.that(captured.err, eq="")
+            tm.that(captured.err, eq="")

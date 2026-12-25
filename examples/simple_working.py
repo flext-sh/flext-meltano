@@ -14,9 +14,8 @@ from typing import cast
 from jsonschema import Draft202012Validator, ValidationError
 from typing_extensions import TypeForm
 
-import examples
-import flext_meltano
-from examples import p, u
+from examples import c, m, meltano, p, t, u
+from flext_meltano import FlextMeltanoSettings
 
 
 class ExamplesFlextMeltanoSimple:
@@ -45,15 +44,15 @@ class ExamplesFlextMeltanoSimple:
             "database": {"password": marker, "name": "serialization-consumer"},
             "options": [{"token": marker, "enabled": True}],
         }
-        tap = examples.m.Meltano.TapConfig.model_validate({
+        tap = m.Meltano.TapConfig.model_validate({
             "tap_type": "tap-serialization-consumer",
             "connection_config": connection,
         })
-        target = examples.m.Meltano.TargetConfig.model_validate({
+        target = m.Meltano.TargetConfig.model_validate({
             "target_type": "target-serialization-consumer",
             "connection_config": connection,
         })
-        adapter = u.type_adapter(TypeForm(examples.t.JsonMapping))
+        adapter = u.type_adapter(TypeForm(t.JsonMapping))
         for config in (tap, target):
             payloads = (
                 adapter.validate_python(config.model_dump(mode="json")),
@@ -68,9 +67,9 @@ class ExamplesFlextMeltanoSimple:
                     msg = "Serialization changed a non-sensitive input"
                     raise ValueError(msg)
                 database = adapter.validate_python(exported["database"])
-                options = u.type_adapter(
-                    TypeForm(examples.t.JsonValue)
-                ).validate_python(exported["options"])
+                options = u.type_adapter(TypeForm(t.JsonValue)).validate_python(
+                    exported["options"]
+                )
                 if database["password"] == marker:
                     msg = "Serialized nested configuration exposed sensitive input"
                     raise ValueError(msg)
@@ -103,8 +102,8 @@ class ExamplesFlextMeltanoSimple:
             ValueError: The serialized schema accepted an invalid record.
 
         """
-        adapter = u.type_adapter(TypeForm(examples.t.JsonMapping))
-        stream = examples.m.Meltano.StreamDefinition.model_validate({
+        adapter = u.type_adapter(TypeForm(t.JsonMapping))
+        stream = m.Meltano.StreamDefinition.model_validate({
             "stream_name": "serialization-consumer",
             "source_type": "serialization-consumer",
             "stream_schema": {
@@ -135,9 +134,9 @@ class ExamplesFlextMeltanoSimple:
     @staticmethod
     def simple_api_example() -> None:
         """Demonstrate the public Meltano facade."""
-        version = examples.meltano.fetch_version().unwrap()
+        version = meltano.fetch_version().unwrap()
         ExamplesFlextMeltanoSimple.logger.info("Meltano version", version=version)
-        plugins = examples.meltano.discover_installed_plugins().unwrap()
+        plugins = meltano.discover_installed_plugins().unwrap()
         ExamplesFlextMeltanoSimple.logger.info(
             "Installed plugins discovered", count=len(plugins)
         )
@@ -145,9 +144,9 @@ class ExamplesFlextMeltanoSimple:
     @staticmethod
     def simple_component_example() -> None:
         """Demonstrate canonical component factories."""
-        tap = examples.meltano.tap("tap-csv").unwrap()
-        target = examples.meltano.target("target-jsonl").unwrap()
-        dbt = examples.meltano.dbt("analytics").unwrap()
+        tap = meltano.tap("tap-csv").unwrap()
+        target = meltano.target("target-jsonl").unwrap()
+        dbt = meltano.dbt("analytics").unwrap()
         ExamplesFlextMeltanoSimple.logger.info("Tap source", name=tap.source_name)
         ExamplesFlextMeltanoSimple.logger.info("Target sink", name=target.sink_name)
         ExamplesFlextMeltanoSimple.logger.info(
@@ -162,9 +161,9 @@ class ExamplesFlextMeltanoSimple:
             RuntimeError: If The actual Meltano runtime command failed.
 
         """
-        command = examples.meltano.execute_meltano_command([
-            examples.c.Meltano.CMD_BINARY,
-            examples.c.Meltano.CMD_VERSION_OPTION,
+        command = meltano.execute_meltano_command([
+            c.Meltano.CMD_BINARY,
+            c.Meltano.CMD_VERSION_OPTION,
         ]).unwrap()
         if not command.success or command.exit_code != 0:
             msg = "The actual Meltano runtime command failed"
@@ -176,7 +175,7 @@ class ExamplesFlextMeltanoSimple:
     @staticmethod
     def simple_config_example() -> None:
         """Demonstrate typed settings through the public facade."""
-        typed_settings = flext_meltano.FlextMeltanoSettings.fetch_global()
+        typed_settings = FlextMeltanoSettings.fetch_global()
         ExamplesFlextMeltanoSimple.logger.info(
             "Config created",
             project_root=typed_settings.Meltano.project_root,

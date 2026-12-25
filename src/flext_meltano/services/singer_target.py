@@ -8,8 +8,7 @@ from __future__ import annotations
 
 from typing import override
 
-import flext_meltano
-from flext_meltano import FlextMeltanoServiceBase, p, t
+from flext_meltano import FlextMeltanoServiceBase, p, r, settings, t
 
 
 class FlextMeltanoTargetAbstractions(FlextMeltanoServiceBase):
@@ -23,9 +22,7 @@ class FlextMeltanoTargetAbstractions(FlextMeltanoServiceBase):
             The resulting ``p.Result[t.JsonMapping]``.
 
         """
-        return flext_meltano.r[t.JsonMapping].ok(
-            flext_meltano.settings.model_dump(mode="json")
-        )
+        return r[t.JsonMapping].ok(settings.model_dump(mode="json"))
 
 
 __all__: list[str] = ["FlextMeltanoTargetAbstractions"]

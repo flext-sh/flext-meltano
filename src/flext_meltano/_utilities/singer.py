@@ -16,8 +16,7 @@ from typing import TYPE_CHECKING
 
 from flext_cli import u
 
-import flext_meltano
-from flext_meltano import p, t
+from flext_meltano import c, e, m, p, r, t
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -32,7 +31,8 @@ class FlextMeltanoUtilitiesSinger:
 
         Template method: parses JSON lines from stdin, identifies message
         type (SCHEMA/RECORD/STATE), validates via Pydantic models, and
-        routes to the appropriate handler method.
+        routes to the appropriate handler method. ACTIVATE_VERSION carries no record
+        and is accepted; any other message fails, so no record is dropped in silence.
 
         Args:
             handler: Implementation of SingerTargetHandler protocol.
@@ -46,11 +46,9 @@ class FlextMeltanoUtilitiesSinger:
                 result = FlextMeltanoUtilitiesSinger._process_stdin_line(line, handler)
                 if result.failure:
                     return result
-            return flext_meltano.r[bool].ok(value=True)
-        except flext_meltano.c.Meltano.SINGER_SAFE_EXCEPTIONS as exc:
-            return flext_meltano.e.fail_operation(
-                "Stdin processing", exc, result_type=flext_meltano.r[bool]
-            )
+            return r[bool].ok(value=True)
+        except c.Meltano.SINGER_SAFE_EXCEPTIONS as exc:
+            return e.fail_operation("Stdin processing", exc, result_type=r[bool])
 
     @staticmethod
     def _process_stdin_line(
@@ -65,10 +63,10 @@ class FlextMeltanoUtilitiesSinger:
         """
         stripped = line.strip()
         if not stripped:
-            return flext_meltano.r[bool].ok(value=True)
+            return r[bool].ok(value=True)
         raw_value: t.JsonValue = u.Cli.json_loads(stripped).unwrap()
         if not isinstance(raw_value, dict):
-            return flext_meltano.r[bool].ok(value=True)
+            return r[bool].fail("a Singer message must be a JSON object")
         raw = u.json_dict_adapter().validate_python(raw_value)
         return FlextMeltanoUtilitiesSinger._dispatch_singer_message(raw, handler)
 
@@ -84,13 +82,15 @@ class FlextMeltanoUtilitiesSinger:
 
         """
         msg_type = raw.get("type", "")
-        if msg_type == flext_meltano.c.Meltano.SingerMessageType.SCHEMA:
+        if msg_type == c.Meltano.SingerMessageType.SCHEMA:
             return FlextMeltanoUtilitiesSinger._handle_schema_message(raw, handler)
-        if msg_type == flext_meltano.c.Meltano.SingerMessageType.RECORD:
+        if msg_type == c.Meltano.SingerMessageType.RECORD:
             return FlextMeltanoUtilitiesSinger._handle_record_message(raw, handler)
-        if msg_type == flext_meltano.c.Meltano.SingerMessageType.STATE:
+        if msg_type == c.Meltano.SingerMessageType.STATE:
             return FlextMeltanoUtilitiesSinger._handle_state_message(raw, handler)
-        return flext_meltano.r[bool].ok(value=True)
+        if msg_type == c.Meltano.SingerMessageType.ACTIVATE_VERSION:
+            return r[bool].ok(value=True)
+        return r[bool].fail(f"unsupported Singer message: {msg_type!r}")
 
     @staticmethod
     def _handle_schema_message(
@@ -103,15 +103,15 @@ class FlextMeltanoUtilitiesSinger:
             The resulting ``p.Result[bool]``.
 
         """
-        schema_msg = flext_meltano.m.Meltano.SingerSchemaMessage.model_validate(raw)
+        schema_msg = m.Meltano.SingerSchemaMessage.model_validate(raw)
         result = handler.handle_schema(schema_msg)
         if result.failure:
-            return flext_meltano.e.fail_operation(
+            return e.fail_operation(
                 f"SCHEMA handler for {schema_msg.stream}",
                 result.error,
-                result_type=flext_meltano.r[bool],
+                result_type=r[bool],
             )
-        return flext_meltano.r[bool].ok(value=True)
+        return r[bool].ok(value=True)
 
     @staticmethod
     def _handle_record_message(
@@ -124,15 +124,15 @@ class FlextMeltanoUtilitiesSinger:
             The resulting ``p.Result[bool]``.
 
         """
-        record_msg = flext_meltano.m.Meltano.SingerRecordMessage.model_validate(raw)
+        record_msg = m.Meltano.SingerRecordMessage.model_validate(raw)
         result = handler.handle_record(record_msg)
         if result.failure:
-            return flext_meltano.e.fail_operation(
+            return e.fail_operation(
                 f"RECORD handler for {record_msg.stream}",
                 result.error,
-                result_type=flext_meltano.r[bool],
+                result_type=r[bool],
             )
-        return flext_meltano.r[bool].ok(value=True)
+        return r[bool].ok(value=True)
 
     @staticmethod
     def _handle_state_message(
@@ -145,13 +145,11 @@ class FlextMeltanoUtilitiesSinger:
             The resulting ``p.Result[bool]``.
 
         """
-        state_msg = flext_meltano.m.Meltano.SingerStateMessage.model_validate(raw)
+        state_msg = m.Meltano.SingerStateMessage.model_validate(raw)
         result = handler.handle_state(state_msg)
         if result.failure:
-            return flext_meltano.e.fail_operation(
-                "STATE handler", result.error, result_type=flext_meltano.r[bool]
-            )
-        return flext_meltano.r[bool].ok(value=True)
+            return e.fail_operation("STATE handler", result.error, result_type=r[bool])
+        return r[bool].ok(value=True)
 
     @staticmethod
     def build_catalog_entry(
@@ -180,12 +178,12 @@ class FlextMeltanoUtilitiesSinger:
 
         """
         replication_method = (
-            flext_meltano.c.Meltano.SingerReplicationMethod.INCREMENTAL
+            c.Meltano.SingerReplicationMethod.INCREMENTAL
             if replication_key
-            else flext_meltano.c.Meltano.SingerReplicationMethod.FULL_TABLE
+            else c.Meltano.SingerReplicationMethod.FULL_TABLE
         )
         try:
-            metadata_entry = flext_meltano.m.Meltano.SingerCatalogMetadata(
+            metadata_entry = m.Meltano.SingerCatalogMetadata(
                 breadcrumb=(),
                 metadata={
                     "selected": is_selected,
@@ -193,21 +191,21 @@ class FlextMeltanoUtilitiesSinger:
                     "replication-method": replication_method,
                 },
             )
-            entry = flext_meltano.m.Meltano.SingerCatalogEntry.model_validate({
+            entry = m.Meltano.SingerCatalogEntry.model_validate({
                 "tap_stream_id": stream_name,
-                flext_meltano.c.ProcessingMode.STREAM: stream_name,
+                c.ProcessingMode.STREAM: stream_name,
                 "schema": schema,
                 "key_properties": list(key_properties),
                 "metadata": [metadata_entry],
                 "replication_key": replication_key,
                 "replication_method": replication_method,
             })
-            return flext_meltano.r[p.Meltano.SingerCatalogEntry].ok(entry)
-        except flext_meltano.c.Meltano.SINGER_SAFE_EXCEPTIONS as exc:
-            return flext_meltano.e.fail_operation(
+            return r[p.Meltano.SingerCatalogEntry].ok(entry)
+        except c.Meltano.SINGER_SAFE_EXCEPTIONS as exc:
+            return e.fail_operation(
                 f"build catalog entry for {stream_name}",
                 exc,
-                result_type=flext_meltano.r[p.Meltano.SingerCatalogEntry],
+                result_type=r[p.Meltano.SingerCatalogEntry],
             )
 
 

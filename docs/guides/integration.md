@@ -76,22 +76,22 @@ Taps that already own a `singer_sdk` tap class (subclassing
 The runnable example lives in `examples/target_service.py`: the service declares
 `sink_factory: ClassVar[p.Meltano.SinkFactory]` and defines no method, and
 `examples/target_sink.py` provides a drain sink whose constructor
-`(*, stream_name, schema, target_config)` is the factory. A connector binds its
+`(*, stream_name, schema, key_properties, target_config)` is the factory. A connector binds its
 stateless `u.<Namespace>.create_sink` the same way.
 
 ```python
 from examples import ExamplesFlextMeltanoTargetService
 
-service = ExamplesFlextMeltanoTargetService()
-created = service.fetch_or_create_sink("orders", {"properties": {}})
-if created.failure:
-    raise RuntimeError(created.error)
+exit_code = ExamplesFlextMeltanoTargetService().cli_main(["--config", "target.json"])
 ```
 
 `cli_main()` routes SCHEMA/RECORD/STATE messages through
-`u.Meltano.process_stdin`, creates sinks on demand through `sink_factory` (with
-`target_config` taken from the service settings overrides) and flushes them at STATE
-boundaries and at end of input.
+`u.Meltano.process_stdin` and creates one sink per SCHEMA through `sink_factory`.
+`target_config` is the `--config` file merged with the service settings overrides. Each
+STATE flushes the sinks and then goes to standard output, so the runner saves only a
+position whose records are stored. The command exits with 1 when a sink raises, when a
+RECORD comes before its SCHEMA, when a schema changes during the run and when a message
+is not supported.
 
 ---
 

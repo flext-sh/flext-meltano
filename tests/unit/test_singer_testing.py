@@ -8,9 +8,7 @@ from __future__ import annotations
 
 from typing import ClassVar
 
-import flext_meltano
-import tests
-from tests import p, t
+from tests import FlextMeltanoSingerTesting, m, p, r, t
 
 
 class _Fetcher:
@@ -32,16 +30,14 @@ class _Fetcher:
     ) -> p.Result[p.Meltano.FetchResult]:
         """Return every record, as a source that cannot filter does."""
         _ = request
-        return tests.r[p.Meltano.FetchResult].ok(
-            tests.m.Meltano.FetchResult(records=self.records)
-        )
+        return r[p.Meltano.FetchResult].ok(m.Meltano.FetchResult(records=self.records))
 
 
-_SPEC = tests.m.Meltano.TapSpec(
+_SPEC = m.Meltano.TapSpec(
     tap_name="tap-sample",
     config_jsonschema={"type": "object", "properties": {}},
     streams=(
-        tests.m.Meltano.StreamSpec(
+        m.Meltano.StreamSpec(
             name="orders",
             json_schema={
                 "type": "object",
@@ -58,6 +54,6 @@ _SPEC = tests.m.Meltano.TapSpec(
     ),
 )
 
-TestsFlextMeltanoDeclarativeTapCertification = (
-    flext_meltano.FlextMeltanoSingerTesting.tap_tests(_SPEC, _Fetcher(), {})
+TestsFlextMeltanoDeclarativeTapCertification = FlextMeltanoSingerTesting.tap_tests(
+    _SPEC, _Fetcher(), {}
 )
