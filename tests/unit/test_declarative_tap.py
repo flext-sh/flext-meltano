@@ -143,6 +143,15 @@ class TestsFlextMeltanoDeclarativeTap:
         tm.that(metadata["name"], eq="tap-sample")
         tm.that(metadata["version"], eq=__version__)
 
+    def test_a_refused_configuration_is_no_success(self, tmp_path: Path) -> None:
+        """A setting of the wrong type ends the command with a failure code."""
+        instance, config_path, buffer = self._setup(tmp_path)
+        config_path.write_text('{"base_dn": 1}')
+        with contextlib.redirect_stdout(buffer):
+            exit_code = instance.run_cli(["--config", str(config_path)], "tap-sample")
+        tm.that(exit_code, eq=1)
+        tm.that(buffer.getvalue(), eq="")
+
     def test_sync_emits_fetched_record(self, tmp_path: Path) -> None:
         """A flat ``--config`` run emits the fetcher's validated Singer record."""
         instance, config_path, buffer = self._setup(tmp_path)
