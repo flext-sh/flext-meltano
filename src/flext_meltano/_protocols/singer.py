@@ -16,8 +16,6 @@ from flext_meltano import c, t
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-
-if TYPE_CHECKING:
     from flext_cli import p
 
 
