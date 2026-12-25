@@ -17,5 +17,6 @@ These pages are generated from public modules and their docstrings.
 - [flext_meltano.protocols](protocols.md)
 - [flext_meltano.service_bases](service_bases.md)
 - [flext_meltano.singer_sdk](singer_sdk.md)
+- [flext_meltano.singer_testing](singer_testing.md)
 - [flext_meltano.typings](typings.md)
 - [flext_meltano.utilities](utilities.md)
