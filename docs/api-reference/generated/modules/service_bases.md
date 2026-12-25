@@ -1,10 +1,10 @@
 # flext_meltano.service_bases
 
+<!-- @flext-generated: full -->
+
 <!-- TOC START -->
 
 <!-- TOC END -->
-
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
 ::: flext_meltano.service_bases
 

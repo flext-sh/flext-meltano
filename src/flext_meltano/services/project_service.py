@@ -11,8 +11,8 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-import flext_meltano
-from flext_meltano import FlextMeltanoServiceBase, services, t
+from flext_meltano import FlextMeltanoServiceBase, c, e, r, t, u
+from flext_meltano.services import FlextMeltanoAbstractions
 
 if TYPE_CHECKING:
     from flext_meltano import p
@@ -33,11 +33,11 @@ class FlextMeltanoProjectService(FlextMeltanoServiceBase):
 
         """
         if not prefix or not prefix.strip():
-            return flext_meltano.e.fail_validation(
+            return e.fail_validation(
                 "Project prefix cannot be empty",
-                result_type=flext_meltano.r[Mapping[str, str]],
+                result_type=r[Mapping[str, str]],
             )
-        return flext_meltano.r[Mapping[str, str]].ok({
+        return r[Mapping[str, str]].ok({
             "project_id": project_id or "flext-meltano-project",
             "prefix": prefix.strip(),
         })
@@ -55,22 +55,18 @@ class FlextMeltanoProjectService(FlextMeltanoServiceBase):
         """
         params_r = self._validate_project_parameters(project_id, prefix)
         if params_r.failure:
-            return flext_meltano.r[t.Meltano.DbtProject].from_failure(params_r)
+            return r[t.Meltano.DbtProject].from_failure(params_r)
 
         params = params_r.value
         try:
             temp_path = Path(tempfile.mkdtemp(prefix=params["prefix"]))
             settings: t.JsonMapping = {
-                "requires_meltano": flext_meltano.c.Meltano.VERSION_MELTANO_REQUIREMENT,
-                "default_environment": (
-                    flext_meltano.c.Meltano
-                ).METADATA_DEFAULT_ENVIRONMENTS[0],
+                "requires_meltano": c.Meltano.VERSION_MELTANO_REQUIREMENT,
+                "default_environment": (c.Meltano).METADATA_DEFAULT_ENVIRONMENTS[0],
                 "project_id": params["project_id"],
                 "environments": [
                     {
-                        "name": flext_meltano.c.Meltano.METADATA_DEFAULT_ENVIRONMENTS[
-                            0
-                        ],
+                        "name": c.Meltano.METADATA_DEFAULT_ENVIRONMENTS[0],
                         "settings": {
                             "plugins": {
                                 "extractors": [],
@@ -81,24 +77,24 @@ class FlextMeltanoProjectService(FlextMeltanoServiceBase):
                     },
                 ],
             }
-            config_file = temp_path / flext_meltano.c.Meltano.PATH_MELTANO_PROJECT_FILE
-            dump_result = flext_meltano.u.Cli.yaml_dump(config_file, settings)
+            config_file = temp_path / c.Meltano.PATH_MELTANO_PROJECT_FILE
+            dump_result = u.Cli.yaml_dump(config_file, settings)
             if dump_result.failure:
-                return flext_meltano.r[t.Meltano.DbtProject].from_failure(dump_result)
+                return r[t.Meltano.DbtProject].from_failure(dump_result)
         except OSError as exc:
-            return flext_meltano.e.fail_operation(
+            return e.fail_operation(
                 "Temp project creation",
                 exc,
-                result_type=flext_meltano.r[t.Meltano.DbtProject],
+                result_type=r[t.Meltano.DbtProject],
             )
 
-        inst_r = services.FlextMeltanoAbstractions.find_project(temp_path)
+        inst_r = FlextMeltanoAbstractions.find_project(temp_path)
         if inst_r.failure:
-            return flext_meltano.r[t.Meltano.DbtProject].from_failure(inst_r)
+            return r[t.Meltano.DbtProject].from_failure(inst_r)
 
-        return flext_meltano.r[t.Meltano.DbtProject].ok({
+        return r[t.Meltano.DbtProject].ok({
             "name": "meltano_project",
-            "root": flext_meltano.c.IDENTIFIER_UNKNOWN,
+            "root": c.IDENTIFIER_UNKNOWN,
             "settings": "",
             "meltano_version": "",
         })

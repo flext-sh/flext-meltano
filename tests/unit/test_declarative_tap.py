@@ -11,12 +11,19 @@ import io
 import signal
 from typing import TYPE_CHECKING
 
-import flext_infra
+from flext_infra import FlextInfraTestRunner
 
-import flext_meltano
-import tests
-from flext_meltano import services
-from tests import p, t, u
+from flext_meltano import __title__, __version__
+from tests import (
+    FlextMeltanoDeclarativeTap,
+    FlextMeltanoTapServiceBase,
+    m,
+    p,
+    r,
+    t,
+    tm,
+    u,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -41,13 +48,11 @@ class TestsFlextMeltanoDeclarativeTap:
                 "dn": f"cn={request.stream_name},{base_dn}",
                 "updated_at": self._updated_at,
             }
-            return tests.r[p.Meltano.FetchResult].ok(
-                tests.m.Meltano.FetchResult(records=(record,))
-            )
+            return r[p.Meltano.FetchResult].ok(m.Meltano.FetchResult(records=(record,)))
 
     @staticmethod
     def _spec() -> p.Meltano.TapSpec:
-        stream = tests.m.Meltano.StreamSpec(
+        stream = m.Meltano.StreamSpec(
             name="users",
             json_schema={
                 "type": "object",
@@ -62,7 +67,7 @@ class TestsFlextMeltanoDeclarativeTap:
             primary_keys=("dn",),
             replication_key="updated_at",
         )
-        return tests.m.Meltano.TapSpec(
+        return m.Meltano.TapSpec(
             tap_name="tap-sample",
             config_jsonschema={
                 "type": "object",
@@ -82,13 +87,13 @@ class TestsFlextMeltanoDeclarativeTap:
             The resulting ``tuple[p.Meltano.SingerTapInstance, Path, io.StringIO]``.
 
         """
-        instance = services.FlextMeltanoDeclarativeTap.build(
+        instance = FlextMeltanoDeclarativeTap.build(
             self._spec(),
             self._Fetcher(updated_at),
         )
         config_path = tmp_path / "config.json"
         config_result = u.Cli.json_dumps({"base_dn": "dc=example"})
-        tests.tm.ok(config_result)
+        tm.ok(config_result)
         config_path.write_text(config_result.value)
         return instance, config_path, io.StringIO()
 
@@ -103,7 +108,7 @@ class TestsFlextMeltanoDeclarativeTap:
                 ["--config", str(config_path), "--discover"],
                 "tap-sample",
             )
-        tests.tm.that(
+        tm.that(
             tuple(
                 signal.getsignal(signum) for signum in (signal.SIGINT, signal.SIGTERM)
             ),
@@ -111,30 +116,30 @@ class TestsFlextMeltanoDeclarativeTap:
         )
 
         catalog_result = u.Cli.json_loads(buffer.getvalue())
-        tests.tm.ok(catalog_result)
+        tm.ok(catalog_result)
         catalog = u.json_dict_adapter().validate_python(catalog_result.value)
         streams = u.json_list_adapter().validate_python(catalog["streams"])
         stream = u.json_dict_adapter().validate_python(streams[0])
-        tests.tm.that(exit_code, eq=0)
-        tests.tm.that(stream["tap_stream_id"], eq="users")
-        tests.tm.that(stream["key_properties"], eq=["dn"])
-        tests.tm.that(stream["replication_key"], eq="updated_at")
+        tm.that(exit_code, eq=0)
+        tm.that(stream["tap_stream_id"], eq="users")
+        tm.that(stream["key_properties"], eq=["dn"])
+        tm.that(stream["replication_key"], eq="updated_at")
 
     def test_about_reports_the_installed_distribution_version(self) -> None:
         """Resolve the version by package name while retaining the tap alias."""
-        instance = flext_meltano.FlextMeltanoTapServiceBase.build_declarative_tap(
+        instance = FlextMeltanoTapServiceBase.build_declarative_tap(
             self._spec(),
             self._Fetcher(),
-            package_name=flext_meltano.__title__,
+            package_name=__title__,
         )
         buffer = io.StringIO()
         with contextlib.redirect_stdout(buffer):
             exit_code = instance.run_cli(["--about", "--format", "json"], "tap-sample")
 
         metadata = u.json_dict_adapter().validate_json(buffer.getvalue())
-        tests.tm.that(exit_code, eq=0)
-        tests.tm.that(metadata["name"], eq="tap-sample")
-        tests.tm.that(metadata["version"], eq=flext_meltano.__version__)
+        tm.that(exit_code, eq=0)
+        tm.that(metadata["name"], eq="tap-sample")
+        tm.that(metadata["version"], eq=__version__)
 
     def test_sync_emits_fetched_record(self, tmp_path: Path) -> None:
         """A flat ``--config`` run emits the fetcher's validated Singer record."""
@@ -144,7 +149,7 @@ class TestsFlextMeltanoDeclarativeTap:
         )
         with contextlib.redirect_stdout(buffer):
             exit_code = instance.run_cli(["--config", str(config_path)], "tap-sample")
-        tests.tm.that(
+        tm.that(
             tuple(
                 signal.getsignal(signum) for signum in (signal.SIGINT, signal.SIGTERM)
             ),
@@ -158,13 +163,13 @@ class TestsFlextMeltanoDeclarativeTap:
         records = [
             message["record"] for message in messages if message.get("type") == "RECORD"
         ]
-        tests.tm.that(exit_code, eq=0)
-        tests.tm.that(
+        tm.that(exit_code, eq=0)
+        tm.that(
             records,
             has={"dn": "cn=users,dc=example", "updated_at": "2026-07-17T00:00:00Z"},
         )
 
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         ("updated_at", "emitted"),
         [
             ("2026-07-16T23:59:59Z", 0),
@@ -183,7 +188,7 @@ class TestsFlextMeltanoDeclarativeTap:
         """Only a record surely older than the ``--state`` bookmark is left out."""
         instance, config_path, buffer = self._setup(tmp_path, updated_at)
         state_path = tmp_path / "state.json"
-        state = tests.tm.ok(
+        state = tm.ok(
             u.Cli.json_dumps({
                 "bookmarks": {
                     "users": {
@@ -203,12 +208,12 @@ class TestsFlextMeltanoDeclarativeTap:
             u.json_dict_adapter().validate_json(line)
             for line in buffer.getvalue().splitlines()
         ]
-        tests.tm.that(exit_code, eq=0)
-        tests.tm.that(
+        tm.that(exit_code, eq=0)
+        tm.that(
             sum(message.get("type") == "RECORD" for message in messages), eq=emitted
         )
 
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         ("key_schema", "value", "emitted"),
         [
             ({"type": "string", "format": "date-time"}, "2026-07-16T00:00:00Z", 0),
@@ -227,8 +232,8 @@ class TestsFlextMeltanoDeclarativeTap:
             "type": "object",
             "properties": {"dn": {"type": "string"}, "updated_at": key_schema},
         }
-        instance = services.FlextMeltanoDeclarativeTap.build(
-            tests.m.Meltano.TapSpec(
+        instance = FlextMeltanoDeclarativeTap.build(
+            m.Meltano.TapSpec(
                 tap_name=spec.tap_name,
                 config_jsonschema={
                     "type": "object",
@@ -238,7 +243,7 @@ class TestsFlextMeltanoDeclarativeTap:
                     },
                 },
                 streams=(
-                    tests.m.Meltano.StreamSpec(
+                    m.Meltano.StreamSpec(
                         name=stream.name,
                         json_schema=schema,
                         primary_keys=("dn",),
@@ -250,7 +255,7 @@ class TestsFlextMeltanoDeclarativeTap:
         )
         config_path = tmp_path / "config.json"
         config_path.write_text(
-            tests.tm.ok(u.Cli.json_dumps({"start_date": "2026-07-17T00:00:00Z"}))
+            tm.ok(u.Cli.json_dumps({"start_date": "2026-07-17T00:00:00Z"}))
         )
         buffer = io.StringIO()
         with contextlib.redirect_stdout(buffer):
@@ -259,7 +264,7 @@ class TestsFlextMeltanoDeclarativeTap:
             u.json_dict_adapter().validate_json(line)
             for line in buffer.getvalue().splitlines()
         ]
-        tests.tm.that(exit_code, eq=0)
-        tests.tm.that(
+        tm.that(exit_code, eq=0)
+        tm.that(
             sum(message.get("type") == "RECORD" for message in messages), eq=emitted
         )

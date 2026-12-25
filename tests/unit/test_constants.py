@@ -12,17 +12,16 @@ from __future__ import annotations
 
 from enum import StrEnum
 
-import flext_infra
+from flext_infra import FlextInfraTestRunner
 
-import tests
-from tests import c
+from tests import c, tm
 
 
 class TestsFlextMeltanoConstantsUnit:
     """Public-contract test suite for c.Meltano constants."""
 
     @staticmethod
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         ("member", "expected"),
         [
             ("EXTRACTORS", "extractors"),
@@ -37,19 +36,19 @@ class TestsFlextMeltanoConstantsUnit:
     ) -> None:
         """Each PluginType member maps to its documented plugin folder name."""
         value = getattr(c.Meltano.PluginType, member)
-        tests.tm.that(value, is_=StrEnum)
-        tests.tm.that(value, eq=expected)
+        tm.that(value, is_=StrEnum)
+        tm.that(value, eq=expected)
 
     @staticmethod
     def test_plugin_type_members_are_unique() -> None:
         """PluginType values form a distinct, collision-free set."""
         values = [member.value for member in c.Meltano.PluginType]
-        tests.tm.that(len(values), eq=len(set(values)))
+        tm.that(len(values), eq=len(set(values)))
 
     @staticmethod
     def test_plugin_type_enum_is_immutable() -> None:
         """PluginType members cannot be reassigned through the public enum."""
-        tests.tm.rejects_assignment(
+        tm.rejects_assignment(
             c.Meltano.PluginType,
             "EXTRACTORS",
             "mutated",
