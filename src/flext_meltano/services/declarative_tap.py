@@ -118,6 +118,22 @@ class FlextMeltanoDeclarativeTap:
         Singer resolves distribution metadata from ``package_name`` and
         defaults to the tap name when the distribution shares its name.
         """
+        return cls.Instance(cls.tap_class(spec, fetcher, package_name=package_name))
+
+    @classmethod
+    def tap_class(
+        cls,
+        spec: p.Meltano.TapSpec,
+        fetcher: p.Meltano.RecordFetcher,
+        *,
+        package_name: str | None = None,
+    ) -> type[Tap]:
+        """Return the native Singer class that ``build`` runs.
+
+        Returns:
+            The Singer tap class with the declared streams.
+
+        """
         stream_specs = tuple(spec.streams)
         resume = cls._resume
 
@@ -196,7 +212,7 @@ class FlextMeltanoDeclarativeTap:
         _DeclarativeTap.name = spec.tap_name
         _DeclarativeTap.package_name = package_name
         _DeclarativeTap.config_jsonschema = dict(spec.config_jsonschema)
-        return cls.Instance(_DeclarativeTap)
+        return _DeclarativeTap
 
 
 __all__: list[str] = ["FlextMeltanoDeclarativeTap"]
