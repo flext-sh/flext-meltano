@@ -30,6 +30,10 @@ class FlextMeltanoTargetServiceBase(FlextMeltanoServiceBase):
     - CLI dispatch (``cli_main``)
     - Sink management (``fetch_or_create_sink``, ``flush``)
     - Record processing
+    - The loaded position, on standard output, after each STATE message
+
+    A driver never reads, writes or logs state. Its sink raises when it cannot store
+    a record: a sink that hides a failure makes the next run skip those records.
     """
 
     target_name: Annotated[
@@ -98,14 +102,25 @@ class FlextMeltanoTargetServiceBase(FlextMeltanoServiceBase):
         return self.process_record(message.stream, message.record, {})
 
     def handle_state(self, message: p.Meltano.SingerStateMessage) -> p.Result[bool]:
-        """Persist every pending sink batch at a STATE boundary.
+        """Store every pending batch, then return the position to the runner.
+
+        The runner saves what a target writes to standard output, so the value goes
+        out only after every sink stored the records received before it (ADR-006).
 
         Returns:
-            The resulting ``p.Result[bool]``.
+            Success once the position is written, or the failure of the store.
 
         """
-        _ = message
-        return self.flush()
+        flush_result = self.flush()
+        if flush_result.failure:
+            return flush_result
+        position = flext_meltano.u.Cli.json_dumps(
+            flext_meltano.u.json_dict_adapter().validate_python(message.value),
+        )
+        if position.failure:
+            return flext_meltano.r[bool].from_failure(position)
+        flext_meltano.u.Cli.emit_raw(f"{position.value}\n")
+        return flext_meltano.r[bool].ok(value=True)
 
     # ------------------------------------------------------------------
     # Sink management
