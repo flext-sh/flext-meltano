@@ -88,15 +88,15 @@ class FlextMeltanoSingerTesting:
                 if saved is None:
                     msg = f"{stream.name}: the first run saved no position"
                     raise AssertionError(msg)
+                ordered = stream.is_timestamp_replication_key or isinstance(
+                    saved, int | float
+                )
                 records = self.runner.records[stream.name]
                 due = [
                     record
                     for record in records
-                    if not self._older(record.get(key), saved)
+                    if not ordered or not self._older(record.get(key), saved)
                 ]
-                ordered = stream.is_timestamp_replication_key or isinstance(
-                    saved, int | float
-                )
                 if ordered and len(due) == len(records):
                     msg = f"{stream.name}: the source has no record before {saved}"
                     raise AssertionError(msg)

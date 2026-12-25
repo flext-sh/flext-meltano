@@ -95,7 +95,9 @@ TestsFlextMeltanoInstantKeyCertification = FlextMeltanoSingerTesting.tap_tests(
     {},
 )
 TestsFlextMeltanoTextKeyCertification = FlextMeltanoSingerTesting.tap_tests(
-    _spec({"type": "string"}), _Source("a", "b", "c"), {}
+    _spec({"type": "string", "format": "date"}),
+    _Source("2026-12-01", "2026-12-02", "2026-12-03"),
+    {},
 )
 
 
