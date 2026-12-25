@@ -21,6 +21,7 @@ if TYPE_CHECKING:
         FlextMeltanoConfig,
         FlextMeltanoConstants,
         FlextMeltanoDbtServiceBase,
+        FlextMeltanoDeclarativeTap,
         FlextMeltanoLibraryRunner,
         FlextMeltanoModels,
         FlextMeltanoPipelineManager,
@@ -41,7 +42,6 @@ if TYPE_CHECKING:
         settings,
     )
     from flext_meltano.services import (
-        FlextMeltanoDeclarativeTap,
         FlextMeltanoExecutor,
         FlextMeltanoExecutorBase,
         FlextMeltanoPluginDiscovery,
@@ -66,7 +66,7 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "FlextMeltanoConstants": "flext_meltano",
     "FlextMeltanoConsumerBases": "flext_meltano.services.consumer_bases",
     "FlextMeltanoDbtServiceBase": "flext_meltano",
-    "FlextMeltanoDeclarativeTap": "flext_meltano.services",
+    "FlextMeltanoDeclarativeTap": "flext_meltano",
     "FlextMeltanoExecutor": "flext_meltano.services",
     "FlextMeltanoExecutorBase": "flext_meltano.services",
     "FlextMeltanoLibraryRunner": "flext_meltano",

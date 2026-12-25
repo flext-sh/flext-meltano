@@ -37,6 +37,7 @@ if TYPE_CHECKING:
     from flext_meltano.service_bases import (
         FlextMeltanoAbstractions,
         FlextMeltanoDbtServiceBase,
+        FlextMeltanoDeclarativeTap,
         FlextMeltanoLibraryRunner,
         FlextMeltanoSingerTapAdapter,
         FlextMeltanoTapServiceBase,
@@ -55,6 +56,7 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "FlextMeltanoConfig": "._config",
     "FlextMeltanoConstants": ".constants",
     "FlextMeltanoDbtServiceBase": ".service_bases",
+    "FlextMeltanoDeclarativeTap": ".service_bases",
     "FlextMeltanoLibraryRunner": ".service_bases",
     "FlextMeltanoModels": ".models",
     "FlextMeltanoPipelineManager": ".pipeline_mgr",
@@ -100,6 +102,7 @@ __all__ = (
     "FlextMeltanoConfig",
     "FlextMeltanoConstants",
     "FlextMeltanoDbtServiceBase",
+    "FlextMeltanoDeclarativeTap",
     "FlextMeltanoLibraryRunner",
     "FlextMeltanoModels",
     "FlextMeltanoPipelineManager",

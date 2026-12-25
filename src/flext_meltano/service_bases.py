@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from flext_meltano.services import (
     FlextMeltanoAbstractions,
+    FlextMeltanoDeclarativeTap,
     FlextMeltanoLibraryRunner,
     FlextMeltanoSingerTapAdapter,
     FlextMeltanoTargetAbstractions,
@@ -24,6 +25,7 @@ from flext_meltano.services.consumer_bases import (
 __all__: list[str] = [
     "FlextMeltanoAbstractions",
     "FlextMeltanoDbtServiceBase",
+    "FlextMeltanoDeclarativeTap",
     "FlextMeltanoLibraryRunner",
     "FlextMeltanoSingerTapAdapter",
     "FlextMeltanoTapServiceBase",
