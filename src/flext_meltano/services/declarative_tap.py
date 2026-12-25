@@ -90,7 +90,7 @@ class FlextMeltanoDeclarativeTap:
         cls,
         stream: Stream,
         records: Iterable[t.JsonMapping],
-        context: flext_meltano.FlextMeltanoSingerSdk.SingerContext | None,
+        start: t.JsonValue | None,
     ) -> list[dict[str, Any]]:
         """Drop the records that precede the starting value of the stream.
 
@@ -99,7 +99,6 @@ class FlextMeltanoDeclarativeTap:
 
         """
         key = stream.replication_key
-        start = stream.get_starting_replication_key_value(context)
         return [
             dict(record)
             for record in records
@@ -172,6 +171,7 @@ class FlextMeltanoDeclarativeTap:
                 request = flext_meltano.m.Meltano.FetchRequest(
                     stream_name=self.name,
                     config=self._stream_config,
+                    start_value=self.get_starting_replication_key_value(context),
                 )
                 result = fetcher.fetch(request)
                 if result.failure:
@@ -180,7 +180,7 @@ class FlextMeltanoDeclarativeTap:
                         f"{result.error}"
                     )
                     raise RuntimeError(msg)
-                return resume(self, result.value.records, context)
+                return resume(self, result.value.records, request.start_value)
 
         class _DeclarativeTap(flext_meltano.FlextMeltanoSingerSdk.SingerTapBase):
             """A Singer tap that discovers the declared streams."""
