@@ -57,7 +57,7 @@ required validation.
   classes listed under Module Map above.
 - Public extensions exposed by this project: `FlextMeltanoVersion`,
   `FlextMeltanoConfig`, `FlextMeltanoSettings`, `FlextMeltano`,
-  `FlextMeltanoServiceBase`, `FlextMeltanoCli` (+14 more).
+  `FlextMeltanoServiceBase`, `FlextMeltanoCli` (+15 more).
 - Library abstraction boundaries: see the project `AGENTS.md` and the referenced parent
   architecture rules.
 

@@ -28,7 +28,7 @@ This section is generated from public exports and real docstrings.
 ## Surface Summary
 
 - Primary facades: `FlextMeltanoVersion`, `FlextMeltanoConfig`, `FlextMeltanoSettings`,
-  `FlextMeltano`, `FlextMeltanoServiceBase`, `FlextMeltanoCli` (+14 more)
-- Generated module pages: `11`
+  `FlextMeltano`, `FlextMeltanoServiceBase`, `FlextMeltanoCli` (+15 more)
+- Generated module pages: `12`
 
 Back to [project docs](../index.md).
