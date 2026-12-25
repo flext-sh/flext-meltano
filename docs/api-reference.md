@@ -100,6 +100,10 @@ drivers over these bases (ADR-006):
   an `m.Meltano.TapSpec` plus a `p.Meltano.RecordFetcher` into a real Singer tap.
   Pass `package_name` when the tap alias differs from the installed distribution.
   Singer uses that distribution to report the version in `--about` and `--version`.
+  The base passes the saved position as `request.start_value`, or `None` on a first
+  run. A source that can filter uses it, inclusive, and must not leave out a record
+  whose order is unsure. A source that cannot filter ignores it: the base leaves the
+  older records out in both cases, and only the base reads or writes state.
 - `FlextMeltanoTargetServiceBase` — declare `sink_factory:
   ClassVar[p.Meltano.SinkFactory]` bound to the member's stateless
   `u.<Namespace>.create_sink` (no method in `api.py`); the base drains

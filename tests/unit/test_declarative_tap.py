@@ -31,11 +31,13 @@ class TestsFlextMeltanoDeclarativeTap:
         def __init__(self, updated_at: str | None = "2026-07-17T00:00:00Z") -> None:
             """Keep the replication key value of the echoed record."""
             self._updated_at = updated_at
+            self.start_values: list[t.JsonValue] = []
 
         def fetch(
             self,
             request: p.Meltano.FetchRequest,
         ) -> p.Result[p.Meltano.FetchResult]:
+            self.start_values.append(request.start_value)
             base_dn = request.config.get("base_dn", "")
             record: t.JsonMapping = {
                 "dn": f"cn={request.stream_name},{base_dn}",
@@ -263,3 +265,30 @@ class TestsFlextMeltanoDeclarativeTap:
         tests.tm.that(
             sum(message.get("type") == "RECORD" for message in messages), eq=emitted
         )
+
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        "saved", ["2026-07-17T00:00:00Z", None]
+    )
+    def test_fetch_request_carries_the_saved_position(
+        self, tmp_path: Path, saved: str | None
+    ) -> None:
+        """The fetcher learns where to start, or that there is no position yet."""
+        fetcher = self._Fetcher()
+        instance = services.FlextMeltanoDeclarativeTap.build(self._spec(), fetcher)
+        config_path, state_path = tmp_path / "config.json", tmp_path / "state.json"
+        config_path.write_text(tests.tm.ok(u.Cli.json_dumps({"base_dn": "dc=x"})))
+        bookmark: t.JsonDict = (
+            {"replication_key": "updated_at", "replication_key_value": saved}
+            if saved
+            else {}
+        )
+        state_path.write_text(
+            tests.tm.ok(u.Cli.json_dumps({"bookmarks": {"users": bookmark}}))
+        )
+        with contextlib.redirect_stdout(io.StringIO()):
+            exit_code = instance.run_cli(
+                ["--config", str(config_path), "--state", str(state_path)],
+                "tap-sample",
+            )
+        tests.tm.that(exit_code, eq=0)
+        tests.tm.that(fetcher.start_values, eq=[saved])
