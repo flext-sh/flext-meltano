@@ -24,21 +24,17 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextMeltanoConsumerBases": ".facade",
+    "FlextMeltanoDbtServiceBase": ".dbt_service_base",
+    "FlextMeltanoTapServiceBase": ".tap_service_base",
+    "FlextMeltanoTargetServiceBase": ".target_service_base",
+}
+__all__ = (
     "FlextMeltanoConsumerBases",
     "FlextMeltanoDbtServiceBase",
     "FlextMeltanoTapServiceBase",
     "FlextMeltanoTargetServiceBase",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextMeltanoConsumerBases": ".facade",
-        "FlextMeltanoDbtServiceBase": ".dbt_service_base",
-        "FlextMeltanoTapServiceBase": ".tap_service_base",
-        "FlextMeltanoTargetServiceBase": ".target_service_base",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
